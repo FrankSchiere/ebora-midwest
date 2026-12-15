@@ -1,0 +1,596 @@
+/* Mid-West drukverschilmeter-configurator van Ebora (Frank 15-12-2026, "net zoals de ACI-configurator").
+ * Data: data/configurator.json (scripts/midwest_configurator_publiceer.py): modellen, segmenten met NL/EN/DE-labels,
+ * beperkingen uit het Mid-West PRICEBOOK en het prijsmodel (lijstprijs = som van onderdeelprijzen, exact volgens de
+ * EZ Quote 2027). Een prijs wordt alleen getoond als hij eenduidig uit de prijslijst volgt (rijruimte-toets), anders
+ * "prijs op aanvraag". Aanvragen gaan via het Logic4-contactformulier van ebora.nl (iframe, zoals de ACI-configurator).
+ */
+(function () {
+  "use strict";
+  const S = window.MIDWEST || {};
+  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]];
+  const T = {
+    nl: {
+      opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Drukverschilmeter-configurator",
+      sub: "Stel uw Mid-West drukverschilmanometer samen — met bestelcode en prijs", vorige: "← Vorige stap",
+      voet: "Productgegevens: Mid-West Instrument, prijsboek 2027", offlineTitel: "Tijdelijk niet beschikbaar",
+      offline: "De configurator kon niet laden. Mail ons gerust: ", bestelcode: "Bestelcode", prijsNu: "Prijs", verder: "Verder",
+      geenOpties: "Geen opties", meerKeuze: "Meerdere opties mogelijk. Klik op Verder als u klaar bent.",
+      alleenBij: "Niet mogelijk met de huidige keuze", opAanvraag: "prijs op aanvraag", exBtw: "excl. btw",
+      prijsNoot: "Ebora-prijs {j} voor een standaard meetbereik, excl. btw en verzending. Levertijd {l}.",
+      prijsAanvraagNoot: "Deze combinatie staat niet eenduidig in het prijsboek: u ontvangt een offerte op maat.",
+      bereikUitleg: "Welk meetbereik heeft u nodig? Bijvoorbeeld 0-1,6 bar, 0-500 mbar of een dubbele schaal 0-25 PSID & 0-1,75 bar.",
+      bereikPh: "bijv. 0-1,6 bar", bereikVerder: "Naar overzicht", configuratie: "Uw configuratie", model: "Model",
+      direct: "Dit artikel staat in onze webshop", directKnop: "Direct bestellen", aanvraagTitel: "Offerte aanvragen",
+      aanvraagIntro: "Vul uw gegevens in; u ontvangt zo snel mogelijk een offerte van Ebora.",
+      aanhef: "Aanhef", aanhefOpties: ["Dhr.", "Mevr.", "-"], voornaam: "Voornaam", achternaam: "Achternaam", bedrijf: "Bedrijf",
+      land: "Land", landPh: "bijv. Nederland", email: "E-mail", emailPh: "naam@bedrijf.nl", telefoon: "Telefoon", telPh: "optioneel",
+      aantal: "Aantal", bericht: "Bericht", berichtPh: "Toepassing, medium, setpoint schakelaar, tagnummer …",
+      akkoord: ["Ik ga akkoord met de verwerking van mijn gegevens volgens de ", "privacyverklaring", " van Ebora."],
+      knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
+      bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
+      mislukt: "Versturen is niet gelukt", mailtoKnop: "Aanvraag mailen", stap: "Stap", groepen: "Soort meter",
+      werkdruk: "Werkdruk", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
+    },
+    en: {
+      opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Differential pressure gauge configurator",
+      sub: "Configure your Mid-West differential pressure gauge — with order code and price", vorige: "← Previous step",
+      voet: "Product data: Mid-West Instrument, price book 2027", offlineTitel: "Temporarily unavailable",
+      offline: "The configurator could not load. Please mail us: ", bestelcode: "Order code", prijsNu: "Price", verder: "Continue",
+      geenOpties: "No options", meerKeuze: "Several options possible. Click Continue when you are done.",
+      alleenBij: "Not possible with the current choice", opAanvraag: "price on request", exBtw: "excl. VAT",
+      prijsNoot: "Ebora price {j} for a standard range, excl. VAT and shipping. Delivery time {l}.",
+      prijsAanvraagNoot: "This combination is not listed unambiguously in the price book: you will receive a tailored quotation.",
+      bereikUitleg: "Which range do you need? For example 0-1.6 bar, 0-500 mbar or a dual scale 0-25 PSID & 0-1.75 bar.",
+      bereikPh: "e.g. 0-1.6 bar", bereikVerder: "To overview", configuratie: "Your configuration", model: "Model",
+      direct: "This item is available in our web shop", directKnop: "Order directly", aanvraagTitel: "Request a quotation",
+      aanvraagIntro: "Enter your details; you will receive a quotation from Ebora as soon as possible.",
+      aanhef: "Salutation", aanhefOpties: ["Mr", "Ms", "-"], voornaam: "First name", achternaam: "Last name", bedrijf: "Company",
+      land: "Country", landPh: "e.g. Germany", email: "E-mail", emailPh: "name@company.com", telefoon: "Phone", telPh: "optional",
+      aantal: "Quantity", bericht: "Message", berichtPh: "Application, medium, switch set point, tag number …",
+      akkoord: ["I agree to the processing of my data according to Ebora's ", "privacy statement", "."],
+      knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
+      bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.",
+      mislukt: "Sending failed", mailtoKnop: "Mail request", stap: "Step", groepen: "Gauge type",
+      werkdruk: "Working pressure", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
+    },
+    de: {
+      opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Differenzdruckmanometer-Konfigurator",
+      sub: "Konfigurieren Sie Ihr Mid-West-Differenzdruckmanometer — mit Bestellcode und Preis", vorige: "← Vorheriger Schritt",
+      voet: "Produktdaten: Mid-West Instrument, Preisbuch 2027", offlineTitel: "Vorübergehend nicht verfügbar",
+      offline: "Der Konfigurator konnte nicht geladen werden. Mailen Sie uns gerne: ", bestelcode: "Bestellcode", prijsNu: "Preis",
+      verder: "Weiter", geenOpties: "Keine Optionen", meerKeuze: "Mehrere Optionen möglich. Klicken Sie auf Weiter, wenn Sie fertig sind.",
+      alleenBij: "Mit der aktuellen Auswahl nicht möglich", opAanvraag: "Preis auf Anfrage", exBtw: "zzgl. MwSt.",
+      prijsNoot: "Ebora-Preis {j} für einen Standard-Messbereich, zzgl. MwSt. und Versand. Lieferzeit {l}.",
+      prijsAanvraagNoot: "Diese Kombination steht nicht eindeutig im Preisbuch: Sie erhalten ein individuelles Angebot.",
+      bereikUitleg: "Welchen Messbereich benötigen Sie? Zum Beispiel 0-1,6 bar, 0-500 mbar oder eine Doppelskala 0-25 PSID & 0-1,75 bar.",
+      bereikPh: "z. B. 0-1,6 bar", bereikVerder: "Zur Übersicht", configuratie: "Ihre Konfiguration", model: "Modell",
+      direct: "Dieser Artikel ist in unserem Webshop erhältlich", directKnop: "Direkt bestellen", aanvraagTitel: "Angebot anfordern",
+      aanvraagIntro: "Geben Sie Ihre Daten ein; Sie erhalten schnellstmöglich ein Angebot von Ebora.",
+      aanhef: "Anrede", aanhefOpties: ["Herr", "Frau", "-"], voornaam: "Vorname", achternaam: "Nachname", bedrijf: "Firma",
+      land: "Land", landPh: "z. B. Deutschland", email: "E-Mail", emailPh: "name@firma.de", telefoon: "Telefon", telPh: "optional",
+      aantal: "Menge", bericht: "Nachricht", berichtPh: "Anwendung, Medium, Schaltpunkt, Messstellennummer …",
+      akkoord: ["Ich bin mit der Verarbeitung meiner Daten gemäß der ", "Datenschutzerklärung", " von Ebora einverstanden."],
+      knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
+      bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
+      mislukt: "Senden fehlgeschlagen", mailtoKnop: "Anfrage mailen", stap: "Schritt", groepen: "Manometertyp",
+      werkdruk: "Betriebsdruck", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
+    },
+  };
+  const BEREIK_VOORBEELD = {
+    zuiger: ["0-0,6 bar", "0-1 bar", "0-1,6 bar", "0-2,5 bar", "0-4 bar", "0-6 bar", "0-25 PSID & 0-1,75 bar"],
+    ex: ["0-0,6 bar", "0-1 bar", "0-1,6 bar", "0-2,5 bar", "0-4 bar", "0-25 PSID & 0-1,75 bar"],
+    membraan: ["0-50 mbar", "0-100 mbar", "0-250 mbar", "0-500 mbar", "0-1 bar", "0-1,6 bar"],
+    balg: ["0-25 mbar", "0-50 mbar", "0-100 mbar", "0-250 mbar", "0-500 mbar", "0-1 bar"],
+    bourdon: ["0-1 bar", "0-4 bar", "0-10 bar", "0-25 bar", "0-60 bar", "0-100 bar"],
+    tank: ["0-100 cm H2O", "0-250 cm H2O", "0-500 mbar", "0-1000 mm H2O", "0-2000 mm H2O"],
+  };
+
+  let data = null, taal = "nl", model = null, keuzes = {}, stapNr = 0;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
+  const t = (k, v) => { let s = (T[taal] || T.nl)[k]; if (s == null) s = T.nl[k]; if (typeof s === "string" && v) Object.keys(v).forEach((x) => { s = s.replace("{" + x + "}", v[x]); }); return s; };
+  const lab = (o) => (o && (o[taal] || o.nl || o.en)) || "";
+  const euro = (x) => "€ " + x.toLocaleString(taal === "en" ? "en-GB" : "nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // ── taal ───────────────────────────────────────────────────────────────────────────────────────
+  function begintaal() {
+    const u = new URLSearchParams(location.search);
+    const q = u.get("taal") || u.get("lang") || (navigator.language || "nl").slice(0, 2);
+    return T[q] ? q : "nl";
+  }
+  function vasteTeksten() {
+    document.documentElement.lang = taal;
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.getAttribute("data-t")); });
+    $("taal-code").textContent = taal.toUpperCase();
+  }
+  function taalMenu() {
+    const m = $("taal-menu");
+    m.textContent = "";
+    TALEN.forEach(([c, n]) => {
+      const b = el("button", c === taal ? "actief" : "");
+      b.type = "button";
+      b.append(el("span", "taal-code", c.toUpperCase()), n);
+      b.onclick = () => { taal = c; m.hidden = true; vasteTeksten(); taalMenu(); teken(); };
+      m.append(b);
+    });
+  }
+
+  // ── stappen ────────────────────────────────────────────────────────────────────────────────────
+  const seg = (key) => model && model.segmenten.find((s) => s.key === key);
+  function stappen() {
+    const lijst = ["model"];
+    if (!model) return lijst;
+    ["md_mat", "md_dial", "s", "c", "o", "e1"].forEach((k) => { if (seg(k)) lijst.push(k); });
+    if (keuzes.e1 && keuzes.e1 !== "O") ["e2", "e3"].forEach((k) => { if (seg(k)) lijst.push(k); });
+    lijst.push("bereik", "klaar");
+    return lijst;
+  }
+  function gekozen(key) {
+    if (key === "model") return !!model;
+    if (key === "o") return keuzes.o !== undefined;
+    if (key === "bereik") return keuzes.bereik !== undefined;
+    if (key === "klaar") return false;
+    return !!keuzes[key];
+  }
+
+  // ── geldigheid (regels uit het PRICEBOOK) ──────────────────────────────────────────────────────
+  function waardeVan(sec) { return sec === "o" ? Array.from(keuzes.o || []) : (keuzes[sec] ? [keuzes[sec]] : []); }
+  function regelBotst(regel, zelfSec) {
+    const [soort, inhoud] = Object.entries(regel)[0];
+    for (const [sec, codes] of Object.entries(inhoud)) {
+      if (sec === zelfSec) continue;
+      const w = waardeVan(sec);
+      if (!w.length || (sec === "e1" && w[0] === "O")) continue;
+      if (soort === "niet" && w.some((x) => codes.includes(x))) return true;
+      if (soort === "alleen" && !w.some((x) => codes.includes(x))) return true;
+    }
+    return false;
+  }
+  function optieVan(sec, code) { const s = seg(sec); return s && s.opties.find((o) => o.code === code); }
+  function blokkade(sec, optie) {
+    // eigen regels
+    if ((optie.regels || []).some((r) => regelBotst(r, sec))) return true;
+    // regels van eerder gekozen opties die deze optie uitsluiten
+    for (const s of model.segmenten) {
+      if (s.key === sec) continue;
+      for (const c of waardeVan(s.key)) {
+        const o = optieVan(s.key, c);
+        if (!o) continue;
+        for (const r of o.regels || []) {
+          const [soort, inhoud] = Object.entries(r)[0];
+          if (!(sec in inhoud)) continue;
+          if (soort === "niet" && inhoud[sec].includes(optie.code)) return true;
+          if (soort === "alleen" && !inhoud[sec].includes(optie.code)) return true;
+        }
+      }
+    }
+    if (sec === "md_mat" && keuzes.md_dial && !model.geldigMd.includes(optie.code + keuzes.md_dial)) return true;
+    if (sec === "md_dial" && keuzes.md_mat && !model.geldigMd.includes(keuzes.md_mat + optie.code)) return true;
+    if (sec === "e3" && keuzes.e2 && model.ingangUitgang[keuzes.e2] && !model.ingangUitgang[keuzes.e2].includes(optie.code)) return true;
+    return false;
+  }
+
+  // ── code en prijs ──────────────────────────────────────────────────────────────────────────────
+  function codeDelen() {
+    if (!model) return null;
+    const o = Array.from(keuzes.o || []).sort().join("") || "O";
+    const e = !keuzes.e1 || keuzes.e1 === "O" ? "O" : keuzes.e1 + (keuzes.e2 || "") + (keuzes.e3 || "");
+    return [model.id + (keuzes.md_mat || "?") + (keuzes.md_dial || "?"), (keuzes.s || "?") + (keuzes.c || "?"), keuzes.o === undefined ? "?" : o,
+      keuzes.e1 === undefined ? "?" : e];
+  }
+  function code() { const d = codeDelen(); return d ? d.join("-") : ""; }
+  function compleet() { return model && !code().includes("?"); }
+  function prijs() {
+    if (!compleet()) return null;
+    const p = model.prijs, ix = {};
+    p.kolommen.forEach((k, i) => { ix[k] = i; });
+    const x = new Array(p.kolommen.length).fill(0);
+    const feat = ["md:" + keuzes.md_mat + keuzes.md_dial, "s:" + keuzes.s, "c:" + keuzes.c];
+    Array.from(keuzes.o || []).forEach((c) => feat.push("o:" + c));
+    if (keuzes.e1 && keuzes.e1 !== "O") (keuzes.e1 + (keuzes.e2 || "") + (keuzes.e3 || "")).split("").forEach((ch, i) => feat.push("e" + (i + 1) + ":" + ch));
+    for (const f of feat) {
+      if (f in ix) x[ix[f]] = 1;
+      else if (f !== "s:0" && f !== "c:" + p.connRef) return { aanvraag: true };
+    }
+    // rijruimte-toets: alleen een prijs als de combinatie eenduidig uit de prijslijst volgt
+    for (let i = 0; i < x.length; i++) {
+      let s = 0;
+      for (let j = 0; j < x.length; j++) s += p.P[i][j] * x[j];
+      if (Math.abs(s - x[i]) > 1e-4) return { aanvraag: true };
+    }
+    let som = 0;
+    x.forEach((v, i) => { if (v) som += p.coef[i]; });
+    return { bedrag: Math.round(som * (model.factor || 1) * 100) / 100 };
+  }
+
+  // ── tekenen ────────────────────────────────────────────────────────────────────────────────────
+  function teken() {
+    const st = stappen();
+    if (stapNr >= st.length) stapNr = st.length - 1;
+    tekenStappen(st);
+    tekenBestelcode();
+    tekenHeld();
+    const key = st[stapNr];
+    $("terug").hidden = stapNr === 0;
+    $("stap-uitleg").hidden = true;
+    const doos = $("opties");
+    doos.textContent = "";
+    doos.className = "opties";
+    if (key === "model") return tekenModellen(doos);
+    if (key === "bereik") return tekenBereik(doos);
+    if (key === "klaar") return tekenKlaar(doos);
+    tekenSegment(doos, seg(key));
+  }
+  function tekenStappen(st) {
+    const nav = $("stappen");
+    nav.textContent = "";
+    st.forEach((k, i) => {
+      const b = el("button", "stapblok" + (i === stapNr ? " actief" : "") + (gekozen(k) ? " klaar" : ""));
+      b.type = "button";
+      b.title = k === "model" ? lab(data.stapTitel.model) : k === "klaar" ? t("configuratie") : lab(data.stapTitel[k]);
+      b.append(el("span", null, String(i + 1)));
+      b.disabled = i > 0 && !st.slice(0, i).every((x) => gekozen(x));
+      b.onclick = () => { stapNr = i; teken(); };
+      nav.append(b);
+    });
+  }
+  function tekenBestelcode() {
+    const b = $("bestelcode");
+    if (!model) { b.hidden = true; return; }
+    b.hidden = false;
+    b.textContent = "";
+    const c = el("span", "bestelcode-code");
+    codeDelen().forEach((d, i) => {
+      if (i) c.append(el("span", "bc-streep", "-"));
+      d.split("").forEach((ch) => c.append(el("span", ch === "?" ? "bc-open" : "bc-gekozen", ch === "?" ? "·" : ch)));
+    });
+    b.append(el("span", "bestelcode-label", t("bestelcode") + ":"), c);
+    const p = prijs();
+    if (p && S.toonPrijs) b.append(el("span", "bestelcode-noot", p.aanvraag ? t("opAanvraag") : t("prijsNu") + ": " + euro(p.bedrag) + " " + t("exBtw")));
+  }
+  function tekenHeld() {
+    const h = $("held");
+    h.textContent = "";
+    if (model && model.foto) {
+      const img = el("img", "actief");
+      img.src = model.foto; img.alt = "Mid-West " + model.id;
+      h.append(img);
+    }
+  }
+  function kaart(titel, oms, gekozenNu, klik, extra) {
+    const k = el("button", "kaart" + (gekozenNu ? " gekozen" : ""));
+    k.type = "button";
+    if (extra && extra.media) { const m = el("div", "media"); const i = el("img"); i.src = extra.media; i.alt = ""; m.append(i); k.append(m); }
+    if (extra && extra.vinkje) k.append(el("span", "vinkje"));
+    const d = el("div", "details");
+    const n = el("div", "naam");
+    if (extra && extra.code) n.append(el("span", "code-chip", extra.code));
+    n.append(titel);
+    d.append(n);
+    if (oms) d.append(el("div", "oms", oms));
+    if (extra && extra.meta) d.append(el("div", "model-meta", extra.meta));
+    if (extra && extra.blok) { k.classList.add("geblokkeerd"); d.append(el("div", "blokkade", extra.blok)); k.title = extra.blok; }
+    k.append(d);
+    k.onclick = () => { if (!(extra && extra.blok)) klik(); };
+    return k;
+  }
+  function tekenModellen(doos) {
+    $("stap-titel").textContent = lab(data.stapTitel.model);
+    doos.classList.add("raster-2");
+    data.groepen.forEach((g) => {
+      const ms = data.modellen.filter((m) => m.soort === g.id);
+      if (!ms.length) return;
+      doos.append(el("div", "groep", lab(g.naam)));
+      ms.forEach((m) => doos.append(kaart("Mid-West " + m.id, lab(m.toepassing), model && model.id === m.id, () => kiesModel(m),
+        { media: m.foto, meta: lab(m.bereik) + " · " + lab(m.nauwkeurigheid) })));
+    });
+  }
+  function kiesModel(m) {
+    if (!model || model.id !== m.id) { model = m; keuzes = {}; vulStandaard(); }
+    volgende();
+  }
+  function vulStandaard() {
+    // segmenten met één mogelijkheid direct invullen; standaard basis (goedkoopste EZ-code) alleen als hint
+    model.segmenten.forEach((s) => { if (s.key !== "o" && s.key !== "e1" && s.opties.length === 1) keuzes[s.key] = s.opties[0].code; });
+  }
+  function tekenSegment(doos, s) {
+    $("stap-titel").textContent = lab(s.titel);
+    if (s.meer) {
+      const uitleg = $("stap-uitleg");
+      uitleg.hidden = false; uitleg.textContent = t("meerKeuze");
+      if (!keuzes.o) keuzes.o = new Set();
+    }
+    s.opties.forEach((o) => {
+      const blok = blokkade(s.key, o) ? t("alleenBij") : "";
+      const isGekozen = s.meer ? keuzes.o.has(o.code) : keuzes[s.key] === o.code;
+      const info = (o.info || []).length ? "Mid-West: " + o.info.join("; ") : "";
+      doos.append(kaart(lab(o.label), info, isGekozen, () => kies(s, o), { code: o.code === "O" ? "" : o.code, vinkje: s.meer,
+        blok: isGekozen ? "" : blok }));
+      if (s.meer) doos.lastChild.classList.add("meer");
+    });
+    if (s.meer) {
+      const v = el("button", "knop-verder", t("verder"));
+      v.type = "button";
+      v.onclick = volgende;
+      doos.append(v);
+    }
+  }
+  function wisNa(key) {
+    const st = stappen(), i = st.indexOf(key);
+    st.slice(i + 1).forEach((k) => {
+      if (k === "o") { if (keuzes.o) keuzes.o.forEach((c) => { const o = optieVan("o", c); if (o && blokkade("o", o)) keuzes.o.delete(c); }); }
+      else if (keuzes[k] && k !== "bereik") { const o = optieVan(k, keuzes[k]); if (o && blokkade(k, o)) delete keuzes[k]; }
+    });
+    if (key === "e1" && keuzes.e1 === "O") { delete keuzes.e2; delete keuzes.e3; }
+    if (key === "e2") delete keuzes.e3;
+  }
+  function kies(s, o) {
+    if (s.meer) {
+      if (keuzes.o.has(o.code)) keuzes.o.delete(o.code); else keuzes.o.add(o.code);
+      wisNa("o");
+      return teken();
+    }
+    keuzes[s.key] = o.code;
+    wisNa(s.key);
+    if (s.key === "e1" && o.code !== "O") {   // enige mogelijkheid voor specificatie meteen invullen
+      ["e2", "e3"].forEach((k) => { const sg = seg(k); if (!sg) return; const vrij = sg.opties.filter((x) => !blokkade(k, x)); if (vrij.length === 1) keuzes[k] = vrij[0].code; });
+    }
+    volgende();
+  }
+  function volgende() {
+    const st = stappen();
+    let i = stapNr + 1;
+    while (i < st.length - 1 && gekozen(st[i]) && st[i] !== "o" && st[i] !== "bereik" && seg(st[i]) && seg(st[i]).opties.length === 1) i++;
+    stapNr = Math.min(i, st.length - 1);
+    teken();
+    document.querySelector(".configpaneel").scrollTop = 0;
+  }
+  function tekenBereik(doos) {
+    $("stap-titel").textContent = lab(data.stapTitel.bereik);
+    const u = $("stap-uitleg"); u.hidden = false; u.textContent = t("bereikUitleg");
+    const inv = el("input", "form-invoer bereik-invoer");
+    inv.type = "text"; inv.placeholder = t("bereikPh"); inv.value = keuzes.bereik || "";
+    const sug = el("div", "bereik-suggesties");
+    (BEREIK_VOORBEELD[model.soort] || []).forEach((b) => {
+      const k = el("button", null, b); k.type = "button";
+      k.onclick = () => { inv.value = b; };
+      sug.append(k);
+    });
+    const v = el("button", "knop-verder", t("bereikVerder"));
+    v.type = "button";
+    v.onclick = () => { keuzes.bereik = inv.value.trim(); volgende(); };
+    inv.addEventListener("keydown", (e) => { if (e.key === "Enter") v.click(); });
+    doos.append(inv, sug, v);
+  }
+  function samenvatting() {
+    const rijen = [[t("model"), "Mid-West " + model.id + " — " + lab(model.soortNaam)]];
+    model.segmenten.forEach((s) => {
+      if (s.key === "o") {
+        const os = Array.from(keuzes.o || []).sort().map((c) => lab(optieVan("o", c).label));
+        rijen.push([lab(s.titel), os.length ? os.join("; ") : t("geenOpties")]);
+      } else if (keuzes[s.key] && !(s.key !== "e1" && s.key.startsWith("e") && keuzes.e1 === "O")) {
+        const o = optieVan(s.key, keuzes[s.key]);
+        if (o) rijen.push([lab(s.titel), lab(o.label)]);
+      }
+    });
+    rijen.push([t("nauwkeurigheid"), lab(model.nauwkeurigheid)]);
+    if (keuzes.bereik) rijen.push([t("meetbereik"), keuzes.bereik]);
+    return rijen;
+  }
+  function tekenKlaar(doos) {
+    $("stap-titel").textContent = t("configuratie");
+    doos.className = "laatste-stap";
+    const kaartS = el("div", "samenvatting-kaart");
+    kaartS.append(el("h3", null, t("bestelcode") + ": " + code()));
+    const ul = el("ul", "samenvatting-lijst");
+    samenvatting().forEach(([k, v]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", k), el("span", "samenvatting-waarde", v)); ul.append(li); });
+    kaartS.append(ul);
+    const p = prijs();
+    const pt = el("div", "prijs-totaal");
+    if (S.toonPrijs && p && !p.aanvraag) {
+      const b = el("span", "prijs-vast", euro(p.bedrag)); b.append(el("small", null, t("exBtw")));
+      pt.append(b);
+      kaartS.append(pt, el("p", "prijs-noot", t("prijsNoot", { j: data.prijsjaar, l: lab(S.levertijd) })));
+    } else {
+      pt.append(el("span", "prijs-aanvraag", t("opAanvraag")));
+      kaartS.append(pt, el("p", "prijs-noot", t("prijsAanvraagNoot")));
+    }
+    const ws = data.webshop[code()];
+    if (ws && S.artikelUrl) {
+      const blok = el("div", "webshop-blok");
+      blok.append(el("p", null, t("direct") + " (" + ws.code + ")."));
+      const a = el("a", "knop-bestellen", t("directKnop"));
+      a.href = S.artikelUrl.replace("{id}", ws.id); a.target = "_top";
+      blok.append(a);
+      kaartS.append(blok);
+    }
+    if (model.datablad) {
+      const p2 = el("p", "prijs-noot");
+      const a = el("a", null, t("datablad"));
+      a.href = model.datablad; a.target = "_blank"; a.rel = "noopener";
+      p2.append(a);
+      kaartS.append(p2);
+    }
+    doos.append(kaartS, S.intern ? internKaart() : aanvraagKaart());
+  }
+
+  // ── Interne versie (dashboard op de Ebora-pc): artikel direct in Logic4 aanmaken ───────────────
+  function internKaart() {
+    const k = el("div", "aanvraag-kaart");
+    k.append(el("h3", null, "Artikel aanmaken in Logic4"),
+      el("p", null, "Maakt een nieuw Mid-West-artikel aan met het eerst vrije 1…-artikelnummer: naam = bestelcode + meetbereik, " +
+        "prijs 2027 (inkoop volgens de Midwest-korting), leverancier Mid-West, foto, datablad (Vrijveld 4), SEO NL/EN/DE en kenmerken."));
+    const uit = el("div", "uitkomst-intern");
+    const knop = el("button", "knop-aanvraag", "Artikel aanmaken in Logic4");
+    knop.type = "button";
+    if (!keuzes.bereik) uit.textContent = "Tip: vul bij Meetbereik het bereik in, dat komt in de artikelnaam.";
+    knop.onclick = async () => {
+      knop.disabled = true; knop.textContent = "Bezig…"; uit.textContent = "";
+      try {
+        const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: code(), bereik: keuzes.bereik || "", model: model.id, bevestig: knop.dataset.bevestig === "1" }) });
+        const d = await r.json();
+        if (d.bestaat && !d.ok) {
+          uit.textContent = "Bestaat al in Logic4: " + d.bestaat.map((x) => x.code + " (" + x.naam + ")").join("; ") +
+            ". Klik nogmaals om tóch een nieuw artikel aan te maken.";
+          knop.dataset.bevestig = "1"; knop.disabled = false; knop.textContent = "Toch nieuw aanmaken";
+          return;
+        }
+        if (!d.ok) throw new Error(d.fout || r.statusText);
+        uit.textContent = "Aangemaakt: artikel " + d.artikelcode + " (ProductId " + d.product_id + "). " +
+          (d.todos && d.todos.length ? "Nog handmatig: " + d.todos.join("; ") : "");
+        knop.textContent = "Aangemaakt ✓";
+      } catch (e) {
+        uit.textContent = "Niet gelukt: " + e.message;
+        knop.disabled = false; knop.textContent = "Artikel aanmaken in Logic4";
+      }
+    };
+    k.append(knop, uit);
+    return k;
+  }
+
+  // ── aanvraag ───────────────────────────────────────────────────────────────────────────────────
+  function veld(label, invoer, verplicht) {
+    const g = el("div", "form-groep");
+    const l = el("label", null, label + (verplicht ? " *" : ""));
+    l.htmlFor = invoer.id;
+    if (verplicht) invoer.required = true;
+    g.append(l, invoer);
+    return g;
+  }
+  function invoer(naam, type, ph) {
+    const i = el(type === "textarea" ? "textarea" : "input", "form-invoer");
+    if (type !== "textarea") i.type = type;
+    i.name = naam; i.id = "f-" + naam; if (ph) i.placeholder = ph;
+    return i;
+  }
+  function aanvraagTekst(c, referentie) {
+    const p = prijs();
+    const r = ["Drukverschilmeter-configurator Mid-West — aanvraag " + referentie, "", "Bestelcode: " + code()];
+    const oud = taal; taal = "nl";
+    samenvatting().forEach(([k, v]) => r.push(k + ": " + v));
+    taal = oud;
+    r.push("Prijs " + data.prijsjaar + ": " + (p && !p.aanvraag ? euro(p.bedrag) + " excl. btw (Ebora-verkoopprijs)" : "op aanvraag"));
+    if (data.webshop[code()]) r.push("Staat in de webshop: artikel " + data.webshop[code()].code);
+    r.push("", "Aantal: " + (c.aantal || "1"), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "),
+      "Land: " + (c.land || "-"), "Taal klant: " + taal.toUpperCase(), "Privacy-akkoord: " + (c.akkoord === "ja" ? "ja" : "nee"));
+    const q = new URLSearchParams(location.search);
+    if (q.get("artikel") || q.get("pagina")) {
+      r.push("", "Vanaf artikel: " + [q.get("artikel"), q.get("artikelnaam")].filter(Boolean).join(" — "));
+      if (q.get("pagina")) r.push(q.get("pagina"));
+    }
+    if (c.toelichting) r.push("", "Bericht van de klant:", c.toelichting);
+    return r.join("\n");
+  }
+  function referentie() {
+    const n = new Date(), p = (x) => String(x).padStart(2, "0");
+    return "MW-" + n.getFullYear() + p(n.getMonth() + 1) + p(n.getDate()) + "-" + p(n.getHours()) + p(n.getMinutes()) + p(n.getSeconds());
+  }
+  function viaOuderpagina(c, ref) {
+    const doel = new URLSearchParams(location.search).get("ouder") || "";
+    if (window.parent === window || !(S.ouderOrigins || []).includes(doel)) return null;
+    return new Promise((klaar, fout) => {
+      let wacht;
+      const wachtOp = (ms) => { clearTimeout(wacht); wacht = setTimeout(() => { window.removeEventListener("message", ontvang); fout(new Error("geen antwoord van de pagina")); }, ms); };
+      wachtOp(5000);
+      function ontvang(ev) {
+        if (ev.origin !== doel || ev.source !== window.parent) return;
+        const m = ev.data || {};
+        if (m.referentie !== ref) return;
+        if (m.type === "ebora-midwest-bezig") { const k = document.querySelector(".knop-aanvraag"); if (k) k.textContent = t("bezig"); return wachtOp(45000); }
+        if (m.type !== "ebora-midwest-antwoord") return;
+        clearTimeout(wacht);
+        window.removeEventListener("message", ontvang);
+        if (m.ok) klaar(); else fout(new Error(m.fout || "formulier niet gevonden"));
+      }
+      window.addEventListener("message", ontvang);
+      window.parent.postMessage({ type: "ebora-midwest-aanvraag", referentie: ref, taal,
+        naam: [c.voornaam, c.achternaam].filter(Boolean).join(" "), bedrijf: c.bedrijf || "", email: c.email || "",
+        telefoon: c.telefoon || "", land: c.land || "", bericht: aanvraagTekst(c, ref) }, doel);
+    });
+  }
+  function aanvraagKaart() {
+    const k = el("div", "aanvraag-kaart");
+    k.append(el("h3", null, t("aanvraagTitel")), el("p", null, t("aanvraagIntro")));
+    const f = el("form", "aanvraag-form");
+    const sel = el("select", "form-invoer"); sel.name = "aanhef"; sel.id = "f-aanhef";
+    t("aanhefOpties").forEach((o) => sel.append(el("option", null, o)));
+    const namen = el("div", "form-rij");
+    namen.append(veld(t("voornaam"), invoer("voornaam", "text"), true), veld(t("achternaam"), invoer("achternaam", "text"), true));
+    const rij2 = el("div", "form-rij");
+    const aantal = invoer("aantal", "number"); aantal.min = "1"; aantal.value = "1";
+    rij2.append(veld(t("telefoon"), invoer("telefoon", "tel", t("telPh")), false), veld(t("aantal"), aantal, true));
+    const akk = el("div", "form-akkoord");
+    const v = el("input"); v.type = "checkbox"; v.name = "akkoord"; v.id = "f-akkoord"; v.required = true; v.value = "ja";
+    const l = el("label"); l.htmlFor = "f-akkoord";
+    const [a1, a2, a3] = t("akkoord");
+    l.append(a1);
+    if (S.privacyUrl) { const a = el("a", null, a2); a.href = S.privacyUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; l.append(a); } else l.append(a2);
+    l.append(a3);
+    akk.append(v, l);
+    const knop = el("button", "knop-aanvraag", t("knop")); knop.type = "submit";
+    const uit = el("p", "uitkomst");
+    f.append(veld(t("aanhef"), sel, true), namen, veld(t("bedrijf"), invoer("bedrijf", "text"), true),
+      veld(t("land"), invoer("land", "text", t("landPh")), true), veld(t("email"), invoer("email", "email", t("emailPh")), true),
+      rij2, veld(t("bericht"), invoer("toelichting", "textarea", t("berichtPh")), false), akk, knop, uit);
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const c = Object.fromEntries(new FormData(f).entries());
+      const ref = referentie();
+      const via = viaOuderpagina(c, ref);
+      if (!via) {   // los geopend (geen ebora.nl eromheen): aanvraag via de mailclient
+        location.href = "mailto:" + (S.contactEmail || "info@ebora.nl") + "?subject=" + encodeURIComponent("Aanvraag Mid-West " + code() + " (" + ref + ")") +
+          "&body=" + encodeURIComponent(aanvraagTekst(c, ref));
+        return;
+      }
+      knop.disabled = true; uit.textContent = "";
+      try {
+        await via;
+        const klaar = el("div", "aanvraag-klaar");
+        klaar.append(el("div", "klaar-vink"), el("h4", null, t("bedankt")), el("p", null, t("bedanktTekst", { r: ref })));
+        f.replaceWith(klaar);
+      } catch (e) {
+        knop.disabled = false; knop.textContent = t("knop");
+        uit.textContent = t("mislukt") + " (" + e.message + "). " + (S.contactEmail || "");
+      }
+    });
+    k.append(f);
+    if (window.parent !== window) {
+      const ouder = new URLSearchParams(location.search).get("ouder") || "";
+      if ((S.ouderOrigins || []).includes(ouder)) window.parent.postMessage({ type: "ebora-midwest-laatste-stap" }, ouder);
+    }
+    return k;
+  }
+
+  if (window.parent !== window) {
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") window.parent.postMessage({ type: "ebora-midwest-esc" }, "*"); });
+    const meld = () => window.parent.postMessage({ type: "ebora-midwest-hoogte", hoogte: document.documentElement.scrollHeight, smal: window.innerWidth <= 760 }, "*");
+    try { new ResizeObserver(meld).observe(document.body); } catch (e) { /* oude browser */ }
+    window.addEventListener("load", meld);
+  }
+
+  // ── start ──────────────────────────────────────────────────────────────────────────────────────
+  async function start() {
+    taal = begintaal();
+    vasteTeksten();
+    taalMenu();
+    $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
+    $("opnieuw").onclick = () => { model = null; keuzes = {}; stapNr = 0; teken(); };
+    $("terug").onclick = () => { stapNr = Math.max(0, stapNr - 1); teken(); };
+    $("zij-mail").href = "mailto:" + (S.contactEmail || "info@ebora.nl");
+    try {
+      const r = await fetch(S.dataUrl, { cache: "no-cache" });
+      data = await r.json();
+    } catch (e) {
+      $("offline").hidden = false;
+      $("offline-contact").textContent = t("offline") + (S.contactEmail || "info@ebora.nl");
+      return;
+    }
+    const vast = new URLSearchParams(location.search).get("model");
+    const m = vast && data.modellen.find((x) => x.id === vast);
+    if (m) { model = m; vulStandaard(); stapNr = 1; }
+    $("app").hidden = false;
+    teken();
+  }
+  start();
+})();
