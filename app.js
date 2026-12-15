@@ -433,8 +433,7 @@
         if (d.bestaat && !d.ok) {
           uit.textContent = "Deze bestelcode staat al " + d.bestaat.length + "x in Logic4 (vaak met een ander meetbereik):\n" +
             d.bestaat.slice(0, 8).map((x) => "• " + x.code + " — " + x.naam).join("\n") + (d.bestaat.length > 8 ? "\n• …" : "") +
-            "\nGebruik zo mogelijk een bestaand artikel met hetzelfde bereik." +
-            ". Klik nogmaals om tóch een nieuw artikel aan te maken.";
+            "\nGebruik zo mogelijk een bestaand artikel met hetzelfde bereik. Klik nogmaals om tóch een nieuw artikel aan te maken.";
           knop.dataset.bevestig = "1"; knop.disabled = false; knop.textContent = "Toch nieuw aanmaken";
           return;
         }
