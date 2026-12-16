@@ -60,10 +60,11 @@
     Array.prototype.forEach.call(document.querySelectorAll("tr"), function (tr) {
       var c = tr.children;
       if (c.length < 2) return;
-      var label = c[0].textContent.trim().toLowerCase(), waarde = c[1].textContent.trim();
+      /* label en waarde = de laatste twee kolommen (ebora.nl zet soms een uitlegkolom ervoor) */
+      var label = c[c.length - 2].textContent.trim().toLowerCase(), waarde = c[c.length - 1].textContent.trim();
       if (/^(brand|merk|marke)$/.test(label)) merk = waarde;
       else if (/^(model|modell)$/.test(label)) model = waarde;
-      else if (/^(product code|productcode|artikelnummer|produktcode)$/.test(label)) code = waarde;
+      else if (/^(product code|productcode|artikelnummer|artikelcode|produktcode|artikelnummer|item code)$/.test(label)) code = waarde;
     });
     if (!/mid-?west/i.test(merk) || !/^\d{3}$/.test(model.trim())) return null;
     var h1 = document.querySelector("h1");
