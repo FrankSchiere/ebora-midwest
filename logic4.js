@@ -66,7 +66,7 @@
       else if (/^(model|modell)$/.test(label)) model = waarde;
       else if (/^(product code|productcode|artikelnummer|artikelcode|produktcode|artikelnummer|item code)$/.test(label)) code = waarde;
     });
-    if (!/mid-?west/i.test(merk) || !/^\d{3}$/.test(model.trim())) return null;
+    if (!/mid-?west/i.test(merk) || !/^\d{3}[A-Z]?$/.test(model.trim())) return null;
     var h1 = document.querySelector("h1");
     return {
       type: model.trim(),

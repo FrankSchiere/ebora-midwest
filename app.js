@@ -29,7 +29,7 @@
       knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
       bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       mislukt: "Versturen is niet gelukt", mailtoKnop: "Aanvraag mailen", stap: "Stap", groepen: "Soort meter",
-      werkdruk: "Werkdruk", bereikUitleg2: "Kies de eenheid en daarna een standaard meetbereik uit het Mid-West-prijsboek.", eenheid: "Eenheid", standaardBereiken: "Standaard meetbereiken", tweezijdigNaam: "Tweezijdig (±)", dubbelNaam: "Dubbele schaal", anderBereik: "Ander bereik", biNoot: "Tweezijdige bereiken zijn alleen mogelijk met een tweezijdige wijzerplaat (kies die bij Wijzerplaat).", afwijkendNoot: "Een afwijkend bereik (of schaal, kleuren, logo) maakt Mid-West op maat: prijs en levertijd op aanvraag.", customNoot: "Ander bereik, dubbele schaal, kleurvlakken of uw logo op de wijzerplaat zijn op aanvraag mogelijk (custom dial).", afwijkend: "afwijkend bereik, op aanvraag", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
+      werkdruk: "Werkdruk", bereik555: "Kies het meetbereik. De kleurgrenzen staan erbij (groen = schoon, geel = vervangen, rood = vervuild).", kleuren: "groen {g} · geel {y} · rood {r} PSID", bereikUitleg2: "Kies de eenheid en daarna een standaard meetbereik uit het Mid-West-prijsboek.", eenheid: "Eenheid", standaardBereiken: "Standaard meetbereiken", tweezijdigNaam: "Tweezijdig (±)", dubbelNaam: "Dubbele schaal", anderBereik: "Ander bereik", biNoot: "Tweezijdige bereiken zijn alleen mogelijk met een tweezijdige wijzerplaat (kies die bij Wijzerplaat).", afwijkendNoot: "Een afwijkend bereik (of schaal, kleuren, logo) maakt Mid-West op maat: prijs en levertijd op aanvraag.", customNoot: "Ander bereik, dubbele schaal, kleurvlakken of uw logo op de wijzerplaat zijn op aanvraag mogelijk (custom dial).", afwijkend: "afwijkend bereik, op aanvraag", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
     },
     en: {
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Differential pressure gauge configurator",
@@ -51,7 +51,7 @@
       knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
       bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.",
       mislukt: "Sending failed", mailtoKnop: "Mail request", stap: "Step", groepen: "Gauge type",
-      werkdruk: "Working pressure", bereikUitleg2: "Choose the unit and then a standard range from the Mid-West price book.", eenheid: "Unit", standaardBereiken: "Standard ranges", tweezijdigNaam: "Bi-directional (±)", dubbelNaam: "Dual scale", anderBereik: "Other range", biNoot: "Bi-directional ranges require a bi-directional dial (choose it under Dial).", afwijkendNoot: "Mid-West makes a non-standard range (or scale, colours, logo) to order: price and lead time on request.", customNoot: "Other ranges, dual scales, colour bands or your logo on the dial are available on request (custom dial).", afwijkend: "non-standard range, on request", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
+      werkdruk: "Working pressure", bereik555: "Choose the range. The colour bands are shown (green = clean, yellow = change, red = dirty).", kleuren: "green {g} · yellow {y} · red {r} PSID", bereikUitleg2: "Choose the unit and then a standard range from the Mid-West price book.", eenheid: "Unit", standaardBereiken: "Standard ranges", tweezijdigNaam: "Bi-directional (±)", dubbelNaam: "Dual scale", anderBereik: "Other range", biNoot: "Bi-directional ranges require a bi-directional dial (choose it under Dial).", afwijkendNoot: "Mid-West makes a non-standard range (or scale, colours, logo) to order: price and lead time on request.", customNoot: "Other ranges, dual scales, colour bands or your logo on the dial are available on request (custom dial).", afwijkend: "non-standard range, on request", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
     },
     de: {
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Differenzdruckmanometer-Konfigurator",
@@ -73,7 +73,7 @@
       knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       mislukt: "Senden fehlgeschlagen", mailtoKnop: "Anfrage mailen", stap: "Schritt", groepen: "Manometertyp",
-      werkdruk: "Betriebsdruck", bereikUitleg2: "Wählen Sie die Einheit und dann einen Standard-Messbereich aus dem Mid-West-Preisbuch.", eenheid: "Einheit", standaardBereiken: "Standard-Messbereiche", tweezijdigNaam: "Zweiseitig (±)", dubbelNaam: "Doppelskala", anderBereik: "Anderer Bereich", biNoot: "Zweiseitige Bereiche nur mit zweiseitigem Zifferblatt (unter Zifferblatt wählen).", afwijkendNoot: "Einen abweichenden Bereich (oder Skala, Farben, Logo) fertigt Mid-West auf Bestellung: Preis und Lieferzeit auf Anfrage.", customNoot: "Andere Bereiche, Doppelskalen, Farbfelder oder Ihr Logo auf dem Zifferblatt sind auf Anfrage möglich (Custom Dial).", afwijkend: "abweichender Bereich, auf Anfrage", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
+      werkdruk: "Betriebsdruck", bereik555: "Wählen Sie den Messbereich. Die Farbbereiche stehen dabei (grün = sauber, gelb = wechseln, rot = verschmutzt).", kleuren: "grün {g} · gelb {y} · rot {r} PSID", bereikUitleg2: "Wählen Sie die Einheit und dann einen Standard-Messbereich aus dem Mid-West-Preisbuch.", eenheid: "Einheit", standaardBereiken: "Standard-Messbereiche", tweezijdigNaam: "Zweiseitig (±)", dubbelNaam: "Doppelskala", anderBereik: "Anderer Bereich", biNoot: "Zweiseitige Bereiche nur mit zweiseitigem Zifferblatt (unter Zifferblatt wählen).", afwijkendNoot: "Einen abweichenden Bereich (oder Skala, Farben, Logo) fertigt Mid-West auf Bestellung: Preis und Lieferzeit auf Anfrage.", customNoot: "Andere Bereiche, Doppelskalen, Farbfelder oder Ihr Logo auf dem Zifferblatt sind auf Anfrage möglich (Custom Dial).", afwijkend: "abweichender Bereich, auf Anfrage", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
     },
   };
   const BEREIK_VOORBEELD = {
@@ -120,6 +120,7 @@
   function stappen() {
     const lijst = ["model"];
     if (!model) return lijst;
+    if (model.vast) return ["model", "s", "bereik", "klaar"];     // 555A: vaste lijst bestelcodes
     ["md_mat", "md_dial", "s", "c", "o", "e1"].forEach((k) => { if (seg(k)) lijst.push(k); });
     if (keuzes.e1 && keuzes.e1 !== "O") ["e2", "e3"].forEach((k) => { if (seg(k)) lijst.push(k); });
     lijst.push("bereik", "klaar");
@@ -171,8 +172,13 @@
   }
 
   // ── code en prijs ──────────────────────────────────────────────────────────────────────────────
+  function vastCode() {
+    if (!model || !model.vast) return null;
+    return model.vast.find((c) => c.bereik === keuzes.bereikCode && c.afdichting === keuzes.s) || null;
+  }
   function codeDelen() {
     if (!model) return null;
+    if (model.vast) return [model.id, (keuzes.bereikCode || "?") + (keuzes.s === "V" ? "V" : keuzes.s ? "" : "?")];
     const o = Array.from(keuzes.o || []).sort().join("") || "O";
     const e = !keuzes.e1 || keuzes.e1 === "O" ? "O" : keuzes.e1 + (keuzes.e2 || "") + (keuzes.e3 || "");
     return [model.id + (keuzes.md_mat || "?") + (keuzes.md_dial || "?"), (keuzes.s || "?") + (keuzes.c || "?"), keuzes.o === undefined ? "?" : o,
@@ -182,6 +188,7 @@
   function compleet() { return model && !code().includes("?"); }
   function prijs() {
     if (!compleet()) return null;
+    if (model.vast) { const v = vastCode(); return v ? { bedrag: v.verkoop } : { aanvraag: true }; }
     return prijsVan(keuzes);
   }
   // Frank 16-12: meerprijs per optie. Prijs van een denkbeeldige configuratie (nog niet gekozen stappen = standaard).
@@ -237,6 +244,11 @@
   }
   function meerprijsTekst(sec, code) {
     if (!S.toonPrijs) return "";
+    if (model.vast) {
+      const b = model.vast.find((c) => c.afdichting === "B"), v = model.vast.find((c) => c.afdichting === "V" && c.bereik === b.bereik);
+      const m = code === "V" && b && v ? v.verkoop - b.verkoop : 0;
+      return m ? "+ " + euro(m) : t("geenMeerprijs");
+    }
     const m = meerprijs(sec, code);
     if (m === null) return t("opAanvraag");
     if (Math.abs(m) < 0.005) return t("geenMeerprijs");
@@ -416,6 +428,7 @@
   }
   function tekenBereik(doos) {
     $("stap-titel").textContent = lab(data.stapTitel.bereik);
+    if (model.vast) return tekenBereikVast(doos);
     const u = $("stap-uitleg"); u.hidden = false; u.textContent = t("bereikUitleg2");
     const bd = model.bereiken || {};
     const eenheden = Object.keys(bd.bereiken || {});
@@ -453,6 +466,19 @@
       doos.append(inv, el("p", "prijs-noot", t("afwijkendNoot")), v);
     }
     if (bd.opmerking && taal === "nl") doos.append(el("p", "prijs-noot", bd.opmerking));
+    doos.append(el("p", "prijs-noot", t("customNoot")));
+  }
+  function tekenBereikVast(doos) {
+    const u = $("stap-uitleg"); u.hidden = false; u.textContent = t("bereik555");
+    const kop = el("div", "kaart-kop-555");
+    model.vast.filter((c) => c.afdichting === (keuzes.s || "B")).forEach((c) => {
+      const b = c.bereik.replace(/\.0$/, "");
+      const titel = "0-" + getal(b) + " PSID";
+      const oms = t("kleuren", { g: getal(c.groen), y: getal(c.geel), r: getal(c.rood) });
+      doos.append(kaart(titel, oms, keuzes.bereikCode === c.bereik, () => {
+        keuzes.bereikCode = c.bereik; keuzes.bereik = titel; keuzes.bereikAfwijkend = false; volgende();
+      }, { meerprijs: S.toonPrijs ? euro(c.verkoop) : "" }));
+    });
     doos.append(el("p", "prijs-noot", t("customNoot")));
   }
   function samenvatting() {
@@ -506,7 +532,7 @@
       p2.append(a);
       kaartS.append(p2);
     }
-    doos.append(kaartS, S.intern ? internKaart() : aanvraagKaart());
+    doos.append(kaartS, S.intern && !model.vast ? internKaart() : aanvraagKaart());
   }
 
   // ── Voorraad (Frank 16-12): Midwest-meters van dit model die we op voorraad hebben, met de verschillen ──
