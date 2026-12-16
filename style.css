@@ -363,3 +363,6 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
   .uitleg-paneel { left: 0; top: 60px; width: 100vw; }
   .hulp-invoer { flex-wrap: wrap; }
 }
+.uitleg-img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 4px 0 10px; }
+.uitleg-lijst { margin: 0 0 8px; padding-left: 18px; font-size: .85rem; line-height: 1.5; }
+.uitleg-lijst li { margin-bottom: 3px; }
