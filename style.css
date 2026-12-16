@@ -322,3 +322,44 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .voorraad-lijst { margin: 4px 0 8px 18px; font-size: .82rem; color: var(--zacht); }
 
 .bereik-suggesties button.actief { background: var(--primair); border-color: var(--primair); color: #fff; }
+
+/* ── keuzehulp en uitlegpaneel (16-12) ─────────────────────────────────────────────────────────── */
+.link-knop { background: none; border: 0; padding: 0; color: var(--primair); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.hulp-voortgang { font-weight: 700; color: var(--donker); }
+.hulp-balk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+             margin-top: 10px; padding: 14px 18px; border-radius: 16px; background: var(--primair-zacht); }
+.hulp-teller { font-size: .9rem; color: var(--donker); }
+.hulp-teller strong { font-size: 1.3rem; }
+.hulp-knoppen { display: flex; align-items: center; gap: 18px; }
+.hulp-knoppen .knop-verder { margin: 0; }
+.hulp-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.hulp-id { border: 1px solid var(--rand); background: #fff; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: .8rem;
+           font-weight: 700; color: var(--donker); cursor: pointer; }
+.hulp-id:hover { border-color: var(--primair); color: var(--primair); }
+.hulp-al { grid-column: 1 / -1; justify-self: start; margin-top: 4px; font-size: .85rem; }
+.hulp-invoer { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+.hulp-invoer .form-invoer { max-width: 220px; }
+.hulp-invoer .hulp-eenheid { max-width: 130px; }
+.hulp-invoer .knop-verder { margin: 0; }
+.hulp-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 16px; }
+.hulp-chip { border: 0; background: var(--primair-zacht); color: var(--primair); border-radius: 999px; padding: 5px 12px; font: inherit;
+             font-size: .82rem; font-weight: 700; cursor: pointer; }
+.hulp-kop { color: var(--donker); }
+.kaart.hulp-ander { opacity: .55; }
+.kaart.hulp-ander:hover { opacity: 1; }
+.uitleg-paneel { position: fixed; top: 0; bottom: 0; left: var(--zij-breedte); width: min(460px, calc(100vw - var(--zij-breedte)));
+                 background: #fff; z-index: 900; box-shadow: 12px 0 40px rgba(13,34,56,.35); display: flex; flex-direction: column; }
+.uitleg-kop { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px 14px; border-bottom: 1px solid var(--rand); }
+.uitleg-kop h2 { font-size: 1.15rem; color: var(--donker); margin: 0; }
+.uitleg-sluit { border: 1px solid var(--rand); background: #fff; border-radius: 10px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.uitleg-inhoud { overflow-y: auto; padding: 8px 26px 30px; }
+.uitleg-blok { padding: 16px 0; border-bottom: 1px solid var(--rand); }
+.uitleg-blok h3 { font-size: 1rem; color: var(--donker); margin: 0 0 6px; }
+.uitleg-blok p { margin: 0 0 8px; font-size: .9rem; line-height: 1.55; color: var(--tekst); }
+.uitleg-blok.uitgelicht h3 { color: var(--accent); }
+.uitleg-modellen { font-size: .8rem; font-weight: 700; color: var(--zacht); margin-top: 4px; }
+.uitleg-blok .link-knop { margin-top: 10px; font-size: .85rem; }
+@media (max-width: 760px) {
+  .uitleg-paneel { left: 0; top: 60px; width: 100vw; }
+  .hulp-invoer { flex-wrap: wrap; }
+}

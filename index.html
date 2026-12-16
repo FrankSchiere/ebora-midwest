@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drukverschilmeter-configurator Mid-West — Ebora</title>
 <!-- Alles lokaal: geen Google Fonts of andere externe bronnen (DSGVO) -->
-<link rel="stylesheet" href="style.css?v=faa0765af7">
+<link rel="stylesheet" href="style.css?v=d89522e254">
 </head>
 <body>
 <div class="app">
@@ -22,6 +22,10 @@
       <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       <span class="zijlabel" data-t="opnieuw">Opnieuw beginnen</span>
     </button>
+    <button type="button" id="uitleg-knop" class="zijknop">
+      <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="zijlabel" data-t="uitlegTitel">Toepassingen en uitleg</span>
+    </button>
     <div class="zijbalk-onder">
       <a id="zij-mail" class="zijknop" href="mailto:info@ebora.nl">
         <svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -30,6 +34,13 @@
     </div>
   </nav>
 
+  <aside id="uitleg-paneel" class="uitleg-paneel" hidden>
+    <div class="uitleg-kop">
+      <h2 data-t="uitlegTitel">Toepassingen en uitleg</h2>
+      <button type="button" id="uitleg-sluit" class="uitleg-sluit" data-t="sluiten">Sluiten</button>
+    </div>
+    <div id="uitleg-inhoud" class="uitleg-inhoud"></div>
+  </aside>
   <section class="beeldpaneel" aria-hidden="true"></section>
   <div id="held" class="held"></div>
 
@@ -67,7 +78,7 @@
   </main>
 </div>
 
-<script src="instellingen.js?v=faa0765af7"></script>
-<script src="app.js?v=faa0765af7"></script>
+<script src="instellingen.js?v=d89522e254"></script>
+<script src="app.js?v=d89522e254"></script>
 </body>
 </html>
