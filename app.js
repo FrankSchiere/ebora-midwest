@@ -486,8 +486,10 @@
     const kop = el("div", "kaart-kop-555");
     if (!model.vast.some((c) => c.groen)) u.textContent = t("bereikVast");
     model.vast.filter((c) => vastPast(c, keuzes)).forEach((c) => {
-      const titel = c.bereikTekst || "0-" + getal(c.bereik.replace(/\.0$/, "")) + " PSID";
-      const oms = c.groen ? t("kleuren", { g: getal(c.groen), y: getal(c.geel), r: getal(c.rood) }) : "≈ 0-" + getal(String(Math.round(parseFloat(c.bereik) * 0.0689476 * 100) / 100)) + " bar";
+      const psid = parseFloat(c.bereik);
+      const bar = Math.round(psid * 0.0689476 * 100) / 100;     // Frank 16-12: naast PSI altijd ook bar
+      const titel = "0-" + getal(String(psid)) + " PSID (0-" + getal(String(bar)) + " bar)";
+      const oms = c.groen ? t("kleuren", { g: getal(c.groen), y: getal(c.geel), r: getal(c.rood) }) : "";
       doos.append(kaart(titel, oms, keuzes.bereikCode === c.bereik, () => {
         keuzes.bereikCode = c.bereik; keuzes.bereik = titel; keuzes.bereikAfwijkend = false; volgende();
       }, { meerprijs: S.toonPrijs ? euro(c.verkoop) : "" }));
