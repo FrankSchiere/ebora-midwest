@@ -320,3 +320,5 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .voorraad-kop { font-size: .9rem; margin-bottom: 4px; }
 .voorraad-regel { font-size: .85rem; color: var(--tekst); margin: 2px 0; }
 .voorraad-lijst { margin: 4px 0 8px 18px; font-size: .82rem; color: var(--zacht); }
+
+.bereik-suggesties button.actief { background: var(--primair); border-color: var(--primair); color: #fff; }
