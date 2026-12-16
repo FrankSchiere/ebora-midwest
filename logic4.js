@@ -47,9 +47,9 @@
   /* Plek van de configurator: dezelfde map als dit script (GitHub Pages) */
   var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || "";
   var KNOP = {
-    nl: "Andere uitvoering? Stel uw drukverschilmeter samen",
-    de: "Andere Ausführung? Differenzdruckmanometer konfigurieren",
-    en: "Other version? Configure your differential pressure gauge"
+    nl: "Andere uitvoering samenstellen",
+    de: "Andere Ausführung konfigurieren",
+    en: "Configure another version"
   };
   var SLUITEN = { nl: "Sluiten", de: "Schließen", en: "Close" };
 
