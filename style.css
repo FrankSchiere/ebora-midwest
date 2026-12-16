@@ -315,3 +315,8 @@ textarea.form-invoer { min-height: 140px; resize: vertical; }
 .bereik-suggesties button:hover { border-color: var(--primair); color: var(--primair); }
 .model-meta { font-size: .78rem; color: var(--zacht); margin-top: 6px; }
 .uitkomst-intern { margin-top: 14px; font-size: .9rem; color: var(--donker); white-space: pre-wrap; }
+
+.voorraad-item { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid #f3c6d2; }
+.voorraad-kop { font-size: .9rem; margin-bottom: 4px; }
+.voorraad-regel { font-size: .85rem; color: var(--tekst); margin: 2px 0; }
+.voorraad-lijst { margin: 4px 0 8px 18px; font-size: .82rem; color: var(--zacht); }

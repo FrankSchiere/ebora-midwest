@@ -29,7 +29,7 @@
       knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
       bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       mislukt: "Versturen is niet gelukt", mailtoKnop: "Aanvraag mailen", stap: "Stap", groepen: "Soort meter",
-      werkdruk: "Werkdruk", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
+      werkdruk: "Werkdruk", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
     },
     en: {
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Differential pressure gauge configurator",
@@ -51,7 +51,7 @@
       knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
       bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.",
       mislukt: "Sending failed", mailtoKnop: "Mail request", stap: "Step", groepen: "Gauge type",
-      werkdruk: "Working pressure", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
+      werkdruk: "Working pressure", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
     },
     de: {
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Differenzdruckmanometer-Konfigurator",
@@ -73,7 +73,7 @@
       knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       mislukt: "Senden fehlgeschlagen", mailtoKnop: "Anfrage mailen", stap: "Schritt", groepen: "Manometertyp",
-      werkdruk: "Betriebsdruck", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
+      werkdruk: "Betriebsdruck", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
     },
   };
   const BEREIK_VOORBEELD = {
@@ -182,12 +182,73 @@
   function compleet() { return model && !code().includes("?"); }
   function prijs() {
     if (!compleet()) return null;
+    return prijsVan(keuzes);
+  }
+  // Frank 16-12: meerprijs per optie. Prijs van een denkbeeldige configuratie (nog niet gekozen stappen = standaard).
+  function aanvullen(k) {
+    const r = Object.assign({}, k, { o: new Set(k.o || []) });
+    ["md_mat", "md_dial", "s", "c"].forEach((x) => { if (!r[x]) r[x] = (model.standaard || {})[x] || (seg(x) && seg(x).opties[0].code); });
+    if (!r.e1) r.e1 = "O";
+    return r;
+  }
+  function prijsMin(k) {
+    // bij een schakelaar/transmitter zonder gekozen specificatie: de goedkoopste geldige specificatie
+    if (!k.e1 || k.e1 === "O") return prijsVan(k);
+    const e2s = k.e2 ? [k.e2] : (seg("e2") ? seg("e2").opties.map((o) => o.code) : [""]);
+    let beste = null;
+    e2s.forEach((e2) => {
+      const mag = model.ingangUitgang[e2];
+      const e3s = k.e3 ? [k.e3] : (seg("e3") ? seg("e3").opties.map((o) => o.code).filter((c) => !mag || mag.includes(c)) : [""]);
+      e3s.forEach((e3) => {
+        const p = prijsVan(Object.assign({}, k, { e2, e3 }));
+        if (p && !p.aanvraag && (beste === null || p.bedrag < beste)) beste = p.bedrag;
+      });
+    });
+    return beste === null ? { aanvraag: true } : { bedrag: beste };
+  }
+  function meerprijs(sec, code) {
+    const basis = aanvullen(keuzes);
+    if (!model.geldigMd.includes(basis.md_mat + basis.md_dial) && sec !== "md_mat" && sec !== "md_dial") return null;
+    if (sec === "o") {
+      const met = new Set(basis.o); met.add(code);
+      const zonder = new Set(basis.o); zonder.delete(code);
+      const a = prijsMin(Object.assign({}, basis, { o: met })), b = prijsMin(Object.assign({}, basis, { o: zonder }));
+      return a.aanvraag || b.aanvraag ? null : Math.round((a.bedrag - b.bedrag) * 100) / 100;
+    }
+    const wis = sec === "e1" ? { e2: undefined, e3: undefined } : sec === "e2" ? { e3: undefined } : {};
+    const van = (c) => {
+      const k = Object.assign({}, basis, wis, { [sec]: c });
+      if (!model.geldigMd.includes(k.md_mat + k.md_dial)) {   // wijzerplaat/materiaal dat bij dit materiaal niet kan: ander kiezen
+        const ander = sec === "md_mat" ? seg("md_dial").opties.find((o) => model.geldigMd.includes(c + o.code))
+          : seg("md_mat").opties.find((o) => model.geldigMd.includes(o.code + c));
+        if (!ander) return null;
+        k[sec === "md_mat" ? "md_dial" : "md_mat"] = ander.code;
+      }
+      const p = prijsMin(k);
+      return p.aanvraag ? null : p.bedrag;
+    };
+    // meerprijs t.o.v. de standaarduitvoering (Mid-West-basis, bij elektrisch: geen); anders t.o.v. de goedkoopste
+    const ref = sec === "e1" ? "O" : (model.standaard || {})[sec];
+    const refPrijs = ref ? van(ref) : null;
+    const alle = seg(sec).opties.map((o) => van(o.code)).filter((x) => x !== null);
+    const eigen = van(code);
+    const basisPrijs = refPrijs !== null ? refPrijs : (alle.length ? Math.min(...alle) : null);
+    return eigen === null || basisPrijs === null ? null : Math.round((eigen - basisPrijs) * 100) / 100;
+  }
+  function meerprijsTekst(sec, code) {
+    if (!S.toonPrijs) return "";
+    const m = meerprijs(sec, code);
+    if (m === null) return t("opAanvraag");
+    if (Math.abs(m) < 0.005) return t("geenMeerprijs");
+    return (m > 0 ? "+ " : "− ") + euro(Math.abs(m));
+  }
+  function prijsVan(k) {
     const p = model.prijs, ix = {};
-    p.kolommen.forEach((k, i) => { ix[k] = i; });
+    p.kolommen.forEach((kol, i) => { ix[kol] = i; });
     const x = new Array(p.kolommen.length).fill(0);
-    const feat = ["md:" + keuzes.md_mat + keuzes.md_dial, "s:" + keuzes.s, "c:" + keuzes.c];
-    Array.from(keuzes.o || []).forEach((c) => feat.push("o:" + c));
-    if (keuzes.e1 && keuzes.e1 !== "O") (keuzes.e1 + (keuzes.e2 || "") + (keuzes.e3 || "")).split("").forEach((ch, i) => feat.push("e" + (i + 1) + ":" + ch));
+    const feat = ["md:" + k.md_mat + k.md_dial, "s:" + k.s, "c:" + k.c];
+    Array.from(k.o || []).forEach((c) => feat.push("o:" + c));
+    if (k.e1 && k.e1 !== "O") (k.e1 + (k.e2 || "") + (k.e3 || "")).split("").forEach((ch, i) => feat.push("e" + (i + 1) + ":" + ch));
     for (const f of feat) {
       if (f in ix) x[ix[f]] = 1;
       else if (f !== "s:0" && f !== "c:" + p.connRef) return { aanvraag: true };
@@ -271,6 +332,7 @@
     if (extra && extra.meta) d.append(el("div", "model-meta", extra.meta));
     if (extra && extra.blok) { k.classList.add("geblokkeerd"); d.append(el("div", "blokkade", extra.blok)); k.title = extra.blok; }
     k.append(d);
+    if (extra && extra.meerprijs) k.append(el("span", "meerprijs", extra.meerprijs));
     k.onclick = () => { if (!(extra && extra.blok)) klik(); };
     return k;
   }
@@ -282,7 +344,8 @@
       if (!ms.length) return;
       doos.append(el("div", "groep", lab(g.naam)));
       ms.forEach((m) => doos.append(kaart("Mid-West " + m.id, lab(m.toepassing), model && model.id === m.id, () => kiesModel(m),
-        { media: m.foto, meta: lab(m.bereik) + " · " + lab(m.nauwkeurigheid) })));
+        { media: m.foto, meta: lab(m.bereik) + " · " + lab(m.nauwkeurigheid) +
+          ((data.voorraad || []).some((v) => v.code.slice(0, 3) === m.id) ? " · " + t("voorraadTitel").toLowerCase() : "") })));
     });
   }
   function kiesModel(m) {
@@ -305,7 +368,7 @@
       const isGekozen = s.meer ? keuzes.o.has(o.code) : keuzes[s.key] === o.code;
       const info = (o.info || []).length ? "Mid-West: " + o.info.join("; ") : "";
       doos.append(kaart(lab(o.label), info, isGekozen, () => kies(s, o), { code: o.code === "O" ? "" : o.code, vinkje: s.meer,
-        blok: isGekozen ? "" : blok }));
+        blok: isGekozen ? "" : blok, meerprijs: blok && !isGekozen ? "" : meerprijsTekst(s.key, o.code) }));
       if (s.meer) doos.lastChild.classList.add("meer");
     });
     if (s.meer) {
@@ -404,6 +467,8 @@
       blok.append(a);
       kaartS.append(blok);
     }
+    const vb = voorraadBlok();
+    if (vb) kaartS.append(vb);
     if (model.datablad) {
       const p2 = el("p", "prijs-noot");
       const a = el("a", null, t("datablad"));
@@ -412,6 +477,60 @@
       kaartS.append(p2);
     }
     doos.append(kaartS, S.intern ? internKaart() : aanvraagKaart());
+  }
+
+  // ── Voorraad (Frank 16-12): Midwest-meters van dit model die we op voorraad hebben, met de verschillen ──
+  function delenVan(c) {
+    const m = /^(\d{3})([A-Z])([A-Z])-(\d)(\d)-([A-Z]+)-([A-Z]+)$/.exec(c);
+    if (!m) return null;
+    const e = m[7] === "O" ? "" : m[7];
+    return { md_mat: m[2], md_dial: m[3], s: m[4], c: m[5], o: m[6] === "O" ? [] : m[6].split(""), e1: e ? e[0] : "O", e2: e[1], e3: e[2] };
+  }
+  function labelVan(sec, c) { const o = optieVan(sec, c); return o ? lab(o.label) : c; }
+  function verschillen(v) {
+    const d = delenVan(v.code);
+    if (!d) return null;
+    const uit = [];
+    ["md_mat", "md_dial", "s", "c", "e1", "e2", "e3"].forEach((sec) => {
+      const mijn = keuzes[sec] || (sec === "e1" ? "O" : undefined);
+      if (!seg(sec) || d[sec] === undefined && mijn === undefined) return;
+      if (sec !== "e1" && sec.startsWith("e") && (d.e1 === "O" && (keuzes.e1 || "O") === "O")) return;
+      if ((d[sec] || "") !== (mijn || "")) uit.push(lab(seg(sec).titel) + ": " + (d[sec] ? labelVan(sec, d[sec]) : "-") + " " + t("inPlaats") + " " + (mijn ? labelVan(sec, mijn) : "-"));
+    });
+    const mijnO = Array.from(keuzes.o || []);
+    d.o.filter((c) => !mijnO.includes(c)).forEach((c) => uit.push(t("extraOptie") + ": " + labelVan("o", c)));
+    mijnO.filter((c) => !d.o.includes(c)).forEach((c) => uit.push(t("mistOptie") + ": " + labelVan("o", c)));
+    return uit;
+  }
+  function voorraadBlok() {
+    const lijst = (data.voorraad || []).filter((v) => v.code.slice(0, 3) === model.id)
+      .map((v) => Object.assign({}, v, { versch: verschillen(v) })).filter((v) => v.versch && v.versch.length <= 4)
+      .sort((a, b) => a.versch.length - b.versch.length).slice(0, 3);
+    if (!lijst.length) return null;
+    const blok = el("div", "webshop-blok");
+    blok.append(el("p", null, t("voorraadTitel") + " — " + t("voorraadIntro")));
+    lijst.forEach((v) => {
+      const kaartje = el("div", "voorraad-item");
+      const kop = el("div", "voorraad-kop");
+      kop.append(el("strong", null, v.code), " · " + v.aantal + " " + t("stuks") + (v.prijs ? " · " + euro(v.prijs) + " " + t("exBtw") : ""));
+      kaartje.append(kop);
+      const b = /(?:range|rang|bereik|scale|dial)\s*[:.]?\s*(.+)$/i.exec(v.naam);
+      if (b) kaartje.append(el("div", "voorraad-regel", t("bereikArtikel") + ": " + b[1].trim()));
+      if (!v.versch.length) kaartje.append(el("div", "voorraad-regel", t("gelijk")));
+      else {
+        kaartje.append(el("div", "voorraad-regel", t("verschil")));
+        const ul = el("ul", "voorraad-lijst");
+        v.versch.forEach((x) => ul.append(el("li", null, x)));
+        kaartje.append(ul);
+      }
+      if (S.artikelUrl) {
+        const a = el("a", "knop-bestellen", t("bekijk"));
+        a.href = S.artikelUrl.replace("{id}", v.id); a.target = "_top";
+        kaartje.append(a);
+      }
+      blok.append(kaartje);
+    });
+    return blok;
   }
 
   // ── Interne versie (dashboard op de Ebora-pc): artikel direct in Logic4 aanmaken ───────────────
