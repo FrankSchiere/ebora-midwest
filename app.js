@@ -13,13 +13,13 @@
   // teksten bij ons advies (Frank 26-12)
   const AT = {
     nl: { vanaf: "vanaf {p}", scheid: "Houdt beide kanten volledig gescheiden", nauw: "Heel nauwkeurig: ±{n}%", voorraad: "Uit voorraad leverbaar", zender: "Ook met schakelaar of 4-20 mA signaal", schakel: "Ook met schakelaar", atex: "Leverbaar voor een ATEX-zone", kleur: "In één oogopslag af te lezen: groen, geel, rood",
-      zuiger: "Er kan een klein beetje product langs de zuiger lopen", grof: "Minder nauwkeurig: ±{n}%", wijzer: "Alleen een wijzer, geen schakelaar of signaal", ex: "Explosieveilig gebouwd: duurder als dat niet nodig is", huis: "Kies als huis: {x}", dicht: "Kies als afdichting: {x}", o2: "Kies de optie voor zuurstof (zuurstofvrij gereinigd)",
+      warm: "De meter mag tot {n} °C worden. Uw product is warmer: laat het in de leiding naar de meter afkoelen. Wij controleren dit", vac: "Er kan vacuüm ontstaan: wij controleren of deze meter daartegen kan", zuiger: "Er kan een klein beetje product langs de zuiger lopen", grof: "Minder nauwkeurig: ±{n}%", wijzer: "Alleen een wijzer, geen schakelaar of signaal", ex: "Explosieveilig gebouwd: duurder als dat niet nodig is", huis: "Kies als huis: {x}", dicht: "Kies als afdichting: {x}", o2: "Kies de optie voor zuurstof (zuurstofvrij gereinigd)",
       brand: "{m} is brandbaar. Controleer of de meter in een ATEX-zone komt." },
     en: { vanaf: "from {p}", scheid: "Keeps both sides completely separate", nauw: "Very accurate: ±{n}%", voorraad: "Available from stock", zender: "Also with a switch or 4-20 mA signal", schakel: "Also with a switch", atex: "Available for an ATEX zone", kleur: "Read at a glance: green, yellow, red",
-      zuiger: "A small amount of product can pass the piston", grof: "Less accurate: ±{n}%", wijzer: "Dial only, no switch or signal", ex: "Built explosion-proof: more expensive if that is not needed", huis: "Choose as body: {x}", dicht: "Choose as seal: {x}", o2: "Choose the option for oxygen (cleaned for oxygen service)",
+      warm: "The gauge may reach {n} °C. Your product is hotter: let it cool down in the line to the gauge. We will check this", vac: "A vacuum can occur: we will check whether this gauge can withstand it", zuiger: "A small amount of product can pass the piston", grof: "Less accurate: ±{n}%", wijzer: "Dial only, no switch or signal", ex: "Built explosion-proof: more expensive if that is not needed", huis: "Choose as body: {x}", dicht: "Choose as seal: {x}", o2: "Choose the option for oxygen (cleaned for oxygen service)",
       brand: "{m} is flammable. Check whether the gauge will be in an ATEX zone." },
     de: { vanaf: "ab {p}", scheid: "Hält beide Seiten vollständig getrennt", nauw: "Sehr genau: ±{n}%", voorraad: "Ab Lager lieferbar", zender: "Auch mit Schalter oder 4-20-mA-Signal", schakel: "Auch mit Schalter", atex: "Für eine ATEX-Zone lieferbar", kleur: "Auf einen Blick ablesbar: grün, gelb, rot",
-      zuiger: "Eine kleine Menge Produkt kann am Kolben vorbeiströmen", grof: "Weniger genau: ±{n}%", wijzer: "Nur ein Zeiger, kein Schalter oder Signal", ex: "Explosionsgeschützt gebaut: teurer, wenn das nicht nötig ist", huis: "Als Gehäuse wählen: {x}", dicht: "Als Dichtung wählen: {x}", o2: "Wählen Sie die Option für Sauerstoff (für Sauerstoff gereinigt)",
+      warm: "Das Messgerät darf bis {n} °C warm werden. Ihr Produkt ist heißer: Lassen Sie es in der Leitung zum Messgerät abkühlen. Wir prüfen das", vac: "Es kann ein Vakuum entstehen: Wir prüfen, ob das Messgerät dem standhält", zuiger: "Eine kleine Menge Produkt kann am Kolben vorbeiströmen", grof: "Weniger genau: ±{n}%", wijzer: "Nur ein Zeiger, kein Schalter oder Signal", ex: "Explosionsgeschützt gebaut: teurer, wenn das nicht nötig ist", huis: "Als Gehäuse wählen: {x}", dicht: "Als Dichtung wählen: {x}", o2: "Wählen Sie die Option für Sauerstoff (für Sauerstoff gereinigt)",
       brand: "{m} ist entzündlich. Prüfen Sie, ob das Manometer in einer ATEX-Zone sitzt." },
   };
   const T = {
@@ -43,7 +43,8 @@
       knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
       bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       mislukt: "Versturen is niet gelukt", mailtoKnop: "Aanvraag mailen", stap: "Stap", groepen: "Soort meter",
-      werkdruk: "Werkdruk", uitlegMeet: "Wat wordt gemeten", uitlegBereik: "Bereik", uitlegAdvies: "Advies", hulpVolgende: "Volgende vraag →", nietAtex: "Niet ATEX-gecertificeerd", nietDiv: "Geen Class I Div. 1/2-uitvoering", hulpVraag: "Vraag {n} van {m}", watBetekent: "Wat betekent dit?", aantalModellen: "{n} modellen", hulpEigenWaarde: "Eigen waarde, bijv. 1,6", hulpOfVul: "Of vul zelf in", hulpPassen: "van de {m} modellen passen", hulpVorige: "← Vorige vraag", hulpOverslaan: "Overslaan", hulpToon: "Toon {n} modellen", hulpWeetModel: "Ik weet het model al: toon alle modellen", hulpAanpassen: "Keuzehulp aanpassen", hulpStart: "Hulp nodig bij het kiezen? Start de keuzehulp", hulpPast: "Past bij uw antwoorden", hulpOverig: "Overige modellen", uitlegTitel: "Toepassingen en uitleg", uitlegModellen: "Geschikte modellen:", uitlegKies: "Start de keuzehulp met deze toepassing", sluiten: "Sluiten", werkdrukTeLaag: "Werkdruk lager dan uw systeemdruk", hulpDp: "Uw opgave in de keuzehulp: drukverschil {w}", bereikVast: "Kies het meetbereik (driekleurige wijzerplaat: groen, geel, rood).", bereik555: "Kies het meetbereik. De kleurgrenzen staan erbij (groen = schoon, geel = vervangen, rood = vervuild).", kleuren: "groen {g} · geel {y} · rood {r} PSID", bereikUitleg2: "Kies de eenheid en daarna een standaard meetbereik uit het Mid-West-prijsboek.", eenheid: "Eenheid", standaardBereiken: "Standaard meetbereiken", tweezijdigNaam: "Tweezijdig (±)", dubbelNaam: "Dubbele schaal", anderBereik: "Ander bereik", biNoot: "Tweezijdige bereiken zijn alleen mogelijk met een tweezijdige wijzerplaat (kies die bij Wijzerplaat).", afwijkendNoot: "Een afwijkend bereik (of schaal, kleuren, logo) maakt Mid-West op maat: prijs en levertijd op aanvraag.", customNoot: "Ander bereik, dubbele schaal, kleurvlakken of uw logo op de wijzerplaat zijn op aanvraag mogelijk (custom dial).", afwijkend: "afwijkend bereik, op aanvraag", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
+      situatie: "Uw situatie", situatieUitleg: "Met uw antwoorden zoeken wij de beste meter. Weet u iets niet, sla het dan over.", toonAdvies: "Toon ons advies", signaalNiet: "Past niet bij het gekozen signaal", geenPast: "Geen enkel model past bij al uw antwoorden. Laat een van deze antwoorden weg:", modelNiet: "De {m} past niet bij al uw antwoorden. Dit zijn de modellen die wel passen.", geenModel: "Nog geen meter, of onbekend", neem: "Overnemen", kTemp: "Temperatuur", kVac: "Vacuüm mogelijk", kEx: "Explosiegevaar", kApp: "Toepassing",
+      werkdruk: "Werkdruk", uitlegMeet: "Wat wordt gemeten", uitlegBereik: "Bereik", uitlegAdvies: "Advies", nietAtex: "Niet ATEX-gecertificeerd", nietDiv: "Geen Class I Div. 1/2-uitvoering", watBetekent: "Wat betekent dit?", hulpEigenWaarde: "Eigen waarde, bijv. 1,6", hulpPassen: "van de {m} modellen passen", hulpWeetModel: "Ik weet het model al: toon alle modellen", hulpStart: "Hulp nodig bij het kiezen? Start de keuzehulp", hulpPast: "Past bij uw antwoorden", hulpOverig: "Overige modellen", uitlegTitel: "Toepassingen en uitleg", uitlegModellen: "Geschikte modellen:", uitlegKies: "Start de keuzehulp met deze toepassing", sluiten: "Sluiten", werkdrukTeLaag: "Werkdruk lager dan uw systeemdruk", hulpDp: "Uw opgave in de keuzehulp: drukverschil {w}", bereikVast: "Kies het meetbereik (driekleurige wijzerplaat: groen, geel, rood).", bereik555: "Kies het meetbereik. De kleurgrenzen staan erbij (groen = schoon, geel = vervangen, rood = vervuild).", kleuren: "groen {g} · geel {y} · rood {r} PSID", bereikUitleg2: "Kies de eenheid en daarna een standaard meetbereik uit het Mid-West-prijsboek.", eenheid: "Eenheid", standaardBereiken: "Standaard meetbereiken", tweezijdigNaam: "Tweezijdig (±)", dubbelNaam: "Dubbele schaal", anderBereik: "Ander bereik", biNoot: "Tweezijdige bereiken zijn alleen mogelijk met een tweezijdige wijzerplaat (kies die bij Wijzerplaat).", afwijkendNoot: "Een afwijkend bereik (of schaal, kleuren, logo) maakt Mid-West op maat: prijs en levertijd op aanvraag.", customNoot: "Ander bereik, dubbele schaal, kleurvlakken of uw logo op de wijzerplaat zijn op aanvraag mogelijk (custom dial).", afwijkend: "afwijkend bereik, op aanvraag", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
     },
     en: {
       opnieuw: "Start again", mailOns: "Questions? Mail us", distributeur: "Distributor of", titel: "Differential pressure gauge configurator",
@@ -65,7 +66,8 @@
       knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
       bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.",
       mislukt: "Sending failed", mailtoKnop: "Mail request", stap: "Step", groepen: "Gauge type",
-      werkdruk: "Working pressure", uitlegMeet: "What is measured", uitlegBereik: "Range", uitlegAdvies: "Recommendation", hulpVolgende: "Next question →", nietAtex: "Not ATEX certified", nietDiv: "No Class I Div. 1/2 version", hulpVraag: "Question {n} of {m}", watBetekent: "What does this mean?", aantalModellen: "{n} models", hulpEigenWaarde: "Own value, e.g. 25", hulpOfVul: "Or enter a value", hulpPassen: "of the {m} models fit", hulpVorige: "← Previous question", hulpOverslaan: "Skip", hulpToon: "Show {n} models", hulpWeetModel: "I know the model: show all models", hulpAanpassen: "Change answers", hulpStart: "Need help choosing? Start the guided finder", hulpPast: "Fits your answers", hulpOverig: "Other models", uitlegTitel: "Applications and explanation", uitlegModellen: "Suitable models:", uitlegKies: "Start the guided finder with this application", sluiten: "Close", werkdrukTeLaag: "Working pressure below your system pressure", hulpDp: "Your answer in the finder: differential {w}", bereikVast: "Choose the range (three-color dial: green, yellow, red).", bereik555: "Choose the range. The colour bands are shown (green = clean, yellow = change, red = dirty).", kleuren: "green {g} · yellow {y} · red {r} PSID", bereikUitleg2: "Choose the unit and then a standard range from the Mid-West price book.", eenheid: "Unit", standaardBereiken: "Standard ranges", tweezijdigNaam: "Bi-directional (±)", dubbelNaam: "Dual scale", anderBereik: "Other range", biNoot: "Bi-directional ranges require a bi-directional dial (choose it under Dial).", afwijkendNoot: "Mid-West makes a non-standard range (or scale, colours, logo) to order: price and lead time on request.", customNoot: "Other ranges, dual scales, colour bands or your logo on the dial are available on request (custom dial).", afwijkend: "non-standard range, on request", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
+      situatie: "Your situation", situatieUitleg: "Your answers help us find the best gauge. If you do not know something, just skip it.", toonAdvies: "Show our advice", signaalNiet: "Does not match the chosen signal", geenPast: "No model matches all your answers. Leave out one of these answers:", modelNiet: "The {m} does not match all your answers. These models do.", geenModel: "No gauge yet, or unknown", neem: "Apply", kTemp: "Temperature", kVac: "Vacuum possible", kEx: "Hazardous area", kApp: "Application",
+      werkdruk: "Working pressure", uitlegMeet: "What is measured", uitlegBereik: "Range", uitlegAdvies: "Recommendation", nietAtex: "Not ATEX certified", nietDiv: "No Class I Div. 1/2 version", watBetekent: "What does this mean?", hulpEigenWaarde: "Own value, e.g. 25", hulpPassen: "of the {m} models fit", hulpWeetModel: "I know the model: show all models", hulpStart: "Need help choosing? Start the guided finder", hulpPast: "Fits your answers", hulpOverig: "Other models", uitlegTitel: "Applications and explanation", uitlegModellen: "Suitable models:", uitlegKies: "Start the guided finder with this application", sluiten: "Close", werkdrukTeLaag: "Working pressure below your system pressure", hulpDp: "Your answer in the finder: differential {w}", bereikVast: "Choose the range (three-color dial: green, yellow, red).", bereik555: "Choose the range. The colour bands are shown (green = clean, yellow = change, red = dirty).", kleuren: "green {g} · yellow {y} · red {r} PSID", bereikUitleg2: "Choose the unit and then a standard range from the Mid-West price book.", eenheid: "Unit", standaardBereiken: "Standard ranges", tweezijdigNaam: "Bi-directional (±)", dubbelNaam: "Dual scale", anderBereik: "Other range", biNoot: "Bi-directional ranges require a bi-directional dial (choose it under Dial).", afwijkendNoot: "Mid-West makes a non-standard range (or scale, colours, logo) to order: price and lead time on request.", customNoot: "Other ranges, dual scales, colour bands or your logo on the dial are available on request (custom dial).", afwijkend: "non-standard range, on request", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
     },
     de: {
       opnieuw: "Neu beginnen", mailOns: "Fragen? Mailen Sie uns", distributeur: "Distributor von", titel: "Differenzdruckmanometer-Konfigurator",
@@ -87,7 +89,8 @@
       knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       mislukt: "Senden fehlgeschlagen", mailtoKnop: "Anfrage mailen", stap: "Schritt", groepen: "Manometertyp",
-      werkdruk: "Betriebsdruck", uitlegMeet: "Was gemessen wird", uitlegBereik: "Messbereich", uitlegAdvies: "Empfehlung", hulpVolgende: "Nächste Frage →", nietAtex: "Nicht ATEX-zertifiziert", nietDiv: "Keine Class I Div. 1/2-Ausführung", hulpVraag: "Frage {n} von {m}", watBetekent: "Was bedeutet das?", aantalModellen: "{n} Modelle", hulpEigenWaarde: "Eigener Wert, z. B. 1,6", hulpOfVul: "Oder selbst eingeben", hulpPassen: "der {m} Modelle passen", hulpVorige: "← Vorherige Frage", hulpOverslaan: "Überspringen", hulpToon: "{n} Modelle anzeigen", hulpWeetModel: "Ich kenne das Modell: alle Modelle anzeigen", hulpAanpassen: "Antworten ändern", hulpStart: "Hilfe bei der Auswahl? Auswahlhilfe starten", hulpPast: "Passt zu Ihren Antworten", hulpOverig: "Weitere Modelle", uitlegTitel: "Anwendungen und Erklärung", uitlegModellen: "Geeignete Modelle:", uitlegKies: "Auswahlhilfe mit dieser Anwendung starten", sluiten: "Schließen", werkdrukTeLaag: "Betriebsdruck unter Ihrem Systemdruck", hulpDp: "Ihre Angabe in der Auswahlhilfe: Differenzdruck {w}", bereikVast: "Wählen Sie den Messbereich (dreifarbiges Zifferblatt: grün, gelb, rot).", bereik555: "Wählen Sie den Messbereich. Die Farbbereiche stehen dabei (grün = sauber, gelb = wechseln, rot = verschmutzt).", kleuren: "grün {g} · gelb {y} · rot {r} PSID", bereikUitleg2: "Wählen Sie die Einheit und dann einen Standard-Messbereich aus dem Mid-West-Preisbuch.", eenheid: "Einheit", standaardBereiken: "Standard-Messbereiche", tweezijdigNaam: "Zweiseitig (±)", dubbelNaam: "Doppelskala", anderBereik: "Anderer Bereich", biNoot: "Zweiseitige Bereiche nur mit zweiseitigem Zifferblatt (unter Zifferblatt wählen).", afwijkendNoot: "Einen abweichenden Bereich (oder Skala, Farben, Logo) fertigt Mid-West auf Bestellung: Preis und Lieferzeit auf Anfrage.", customNoot: "Andere Bereiche, Doppelskalen, Farbfelder oder Ihr Logo auf dem Zifferblatt sind auf Anfrage möglich (Custom Dial).", afwijkend: "abweichender Bereich, auf Anfrage", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
+      situatie: "Ihre Situation", situatieUitleg: "Mit Ihren Antworten finden wir das beste Messgerät. Was Sie nicht wissen, überspringen Sie einfach.", toonAdvies: "Unsere Empfehlung zeigen", signaalNiet: "Passt nicht zum gewählten Signal", geenPast: "Kein Modell passt zu allen Ihren Antworten. Lassen Sie eine dieser Antworten weg:", modelNiet: "Das {m} passt nicht zu allen Ihren Antworten. Diese Modelle passen.", geenModel: "Noch kein Messgerät oder unbekannt", neem: "Übernehmen", kTemp: "Temperatur", kVac: "Vakuum möglich", kEx: "Explosionsgefahr", kApp: "Anwendung",
+      werkdruk: "Betriebsdruck", uitlegMeet: "Was gemessen wird", uitlegBereik: "Messbereich", uitlegAdvies: "Empfehlung", nietAtex: "Nicht ATEX-zertifiziert", nietDiv: "Keine Class I Div. 1/2-Ausführung", watBetekent: "Was bedeutet das?", hulpEigenWaarde: "Eigener Wert, z. B. 1,6", hulpPassen: "der {m} Modelle passen", hulpWeetModel: "Ich kenne das Modell: alle Modelle anzeigen", hulpStart: "Hilfe bei der Auswahl? Auswahlhilfe starten", hulpPast: "Passt zu Ihren Antworten", hulpOverig: "Weitere Modelle", uitlegTitel: "Anwendungen und Erklärung", uitlegModellen: "Geeignete Modelle:", uitlegKies: "Auswahlhilfe mit dieser Anwendung starten", sluiten: "Schließen", werkdrukTeLaag: "Betriebsdruck unter Ihrem Systemdruck", hulpDp: "Ihre Angabe in der Auswahlhilfe: Differenzdruck {w}", bereikVast: "Wählen Sie den Messbereich (dreifarbiges Zifferblatt: grün, gelb, rot).", bereik555: "Wählen Sie den Messbereich. Die Farbbereiche stehen dabei (grün = sauber, gelb = wechseln, rot = verschmutzt).", kleuren: "grün {g} · gelb {y} · rot {r} PSID", bereikUitleg2: "Wählen Sie die Einheit und dann einen Standard-Messbereich aus dem Mid-West-Preisbuch.", eenheid: "Einheit", standaardBereiken: "Standard-Messbereiche", tweezijdigNaam: "Zweiseitig (±)", dubbelNaam: "Doppelskala", anderBereik: "Anderer Bereich", biNoot: "Zweiseitige Bereiche nur mit zweiseitigem Zifferblatt (unter Zifferblatt wählen).", afwijkendNoot: "Einen abweichenden Bereich (oder Skala, Farben, Logo) fertigt Mid-West auf Bestellung: Preis und Lieferzeit auf Anfrage.", customNoot: "Andere Bereiche, Doppelskalen, Farbfelder oder Ihr Logo auf dem Zifferblatt sind auf Anfrage möglich (Custom Dial).", afwijkend: "abweichender Bereich, auf Anfrage", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
     },
   };
   const BEREIK_VOORBEELD = {
@@ -161,8 +164,14 @@
     return false;
   }
   function optieVan(sec, code) { const s = seg(sec); return s && s.opties.find((o) => o.code === code); }
+  // transmitter hoort bij lusvoeding en een 4-20 mA-uitgang, een schakelaar bij een contact (Frank 27-12: 121AA-00-O-TA bestaat niet)
+  const isZender = (o) => /4-20|transmitter/i.test(o.label.nl + " " + o.label.en);
+  function zenderBotst(e1, sec, optie) {
+    const a = optieVan("e1", e1); return !!a && e1 !== "O" && ["e2", "e3"].includes(sec) && seg(sec).opties.some(isZender) && isZender(a) !== isZender(optie);
+  }
   function blokkade(sec, optie) {
     if (model.vast) return !model.vast.some((c) => c.attrs[sec] === optie.code && vastPast(c, keuzes, sec));
+    if (keuzes.e1 && zenderBotst(keuzes.e1, sec, optie)) return true;
     // eigen regels
     if ((optie.regels || []).some((r) => regelBotst(r, sec))) return true;
     // regels van eerder gekozen opties die deze optie uitsluiten
@@ -219,11 +228,11 @@
   function prijsMin(k) {
     // bij een schakelaar/transmitter zonder gekozen specificatie: de goedkoopste geldige specificatie
     if (!k.e1 || k.e1 === "O") return prijsVan(k);
-    const e2s = k.e2 ? [k.e2] : (seg("e2") ? seg("e2").opties.map((o) => o.code) : [""]);
+    const e2s = k.e2 ? [k.e2] : (seg("e2") ? seg("e2").opties.filter((o) => !zenderBotst(k.e1, "e2", o)).map((o) => o.code) : [""]);
     let beste = null;
     e2s.forEach((e2) => {
       const mag = model.ingangUitgang[e2];
-      const e3s = k.e3 ? [k.e3] : (seg("e3") ? seg("e3").opties.map((o) => o.code).filter((c) => !mag || mag.includes(c)) : [""]);
+      const e3s = k.e3 ? [k.e3] : (seg("e3") ? seg("e3").opties.filter((o) => !zenderBotst(k.e1, "e3", o)).map((o) => o.code).filter((c) => !mag || mag.includes(c)) : [""]);
       e3s.forEach((e3) => {
         const p = prijsVan(Object.assign({}, k, { e2, e3 }));
         if (p && !p.aanvraag && (beste === null || p.bedrag < beste)) beste = p.bedrag;
@@ -377,7 +386,7 @@
     return k;
   }
   function tekenModellen(doos) {
-    if (!model && hulp.open && vragen().length) return tekenHulp(doos);
+    if (hulp.open && vragen().length) return tekenSituatie(doos);
     $("stap-titel").textContent = lab(data.stapTitel.model);
     if (vragen().length) hulpSamenvatting(doos);
     if (!hulpActief()) doos.append(X.codeVak());
@@ -407,14 +416,24 @@
   }
   function kiesModel(m) {
     if (!model || model.id !== m.id) { model = m; keuzes = {}; vulStandaard(); eisenVooraf(); }
-    volgende();
+    hulp.open = false; volgende();
   }
   function eisenVooraf() {
     (hulp.antw.eisen || []).forEach((e) => ((model.eisen || {})[e] || []).slice(0, 1).forEach((sc) => {
       const [sec, code] = sc.split(":");
       if (sec === "o") { keuzes.o = keuzes.o || new Set(); keuzes.o.add(code); }
     }));
+    const l = e1Vrij(); if (signaal().length && l.length === 1) { keuzes.e1 = l[0].code; vulEnig(); }      // gekozen signaal: maar een mogelijkheid, dus al ingevuld
   }
+  // ── schakelcontact of analoog signaal (Frank 27-12): het antwoord werkt door in model, prijs en de stap elektrisch ──
+  const e1Soort = (o) => (o.code === "O" ? "indicating" : /4-20/.test(o.label.nl) ? "transmitter" : /^Twee/.test(o.label.nl) ? "switch2" : "switch");
+  const signaal = () => hulp.antw.out || [];
+  const e1Van = (m) => (m.segmenten.find((x) => x.key === "e1") || { opties: [{ code: "O", label: { nl: "" } }] }).opties;
+  const e1Kan = (m, o) => { const omg = hulp.antw.omgeving; return (!signaal().length || signaal().includes(e1Soort(o))) && (o.code === "O" || !["atex", "div"].includes(omg) || ((m.eisen || {})[omg] || []).includes("e1:" + o.code)); };
+  const e1Vrij = () => (seg("e1") ? seg("e1").opties.filter((o) => e1Kan(model, o) && !blokkade("e1", o)) : []);
+  const vulEnig = () => { if (keuzes.e1 && keuzes.e1 !== "O") ["e2", "e3"].forEach((k) => { const sg = seg(k); if (!sg) return; const vrij = sg.opties.filter((x) => !blokkade(k, x)); if (vrij.length === 1) keuzes[k] = vrij[0].code; }); };
+  // hoogste temperatuur van de meter bij dit signaal, 0 = product is niet te warm
+  const teWarm = (m, soort) => { const w = { t65: 65, t93: 93, t150: 150, tmeer: 200 }[hulp.antw.temp], g = (m.finder || {}).temp; if (!w || !g) return 0; const n = g[soort === "transmitter" ? 2 : /^switch/.test(soort || "") ? 1 : 0]; return w > n ? n : 0; };
   function vulStandaard() {
     // segmenten met één mogelijkheid direct invullen; standaard basis (goedkoopste EZ-code) alleen als hint
     model.segmenten.forEach((s) => { if (s.key !== "o" && s.key !== "e1" && s.opties.length === 1) keuzes[s.key] = s.opties[0].code; });
@@ -424,6 +443,7 @@
     const omg = hulp.antw.omgeving, eis = (model.eisen || {})[omg];
     if (sec === "e1" && (omg === "atex" || omg === "div") && o.code !== "O" && !(eis || []).includes("e1:" + o.code))
       return omg === "atex" ? t("nietAtex") : t("nietDiv");
+    if (sec === "e1" && signaal().length && !signaal().includes(e1Soort(o))) return t("signaalNiet");
     if (sec !== "md_mat" || !hulp.antw.mwp) return "";
     const m = /([\d,]+)\s*PSIG/i.exec(o.label.en || "");
     const psig = m ? parseFloat(m[1].replace(/,/g, "")) : null;
@@ -471,14 +491,14 @@
     keuzes[s.key] = o.code;
     wisNa(s.key);
     if (s.key === "e1" && o.code !== "O") {   // enige mogelijkheid voor specificatie meteen invullen
-      ["e2", "e3"].forEach((k) => { const sg = seg(k); if (!sg) return; const vrij = sg.opties.filter((x) => !blokkade(k, x)); if (vrij.length === 1) keuzes[k] = vrij[0].code; });
+      vulEnig();
     }
     volgende();
   }
   function volgende() {
     const st = stappen();
     let i = stapNr + 1;
-    while (i < st.length - 1 && gekozen(st[i]) && st[i] !== "o" && st[i] !== "bereik" && seg(st[i]) && seg(st[i]).opties.length === 1) i++;
+    while (i < st.length - 1 && gekozen(st[i]) && st[i] !== "o" && st[i] !== "bereik" && seg(st[i]) && (seg(st[i]).opties.length === 1 || st[i] === "e1" && signaal().length && e1Vrij().length === 1)) i++;
     stapNr = Math.min(i, st.length - 1);
     teken();
     document.querySelector(".configpaneel").scrollTop = 0;
@@ -561,6 +581,7 @@
     });
     rijen.push([t("nauwkeurigheid"), lab(model.nauwkeurigheid)]);
     if (hulp.antw.med) rijen.push([X.t("product"), X.naam(hulp.antw.med)]);
+    [["temp", "kTemp"], ["mwp", "werkdruk"], ["vac", "kVac"], ["omgeving", "kEx"], ["app", "kApp"]].forEach(([k, n]) => { const v = vraagVan(k); if (v && hulp.antw[k] != null) rijen.push([t(n), hulpTekst(v)]); });
     if (keuzes.bereik) rijen.push([t("meetbereik"), getal(keuzes.bereik) + (keuzes.bereikAfwijkend ? " (" + t("afwijkend") + ")" : "")]);
     return rijen;
   }
@@ -689,6 +710,9 @@
     const oud = taal; taal = "nl";
     samenvatting().forEach(([k, v]) => r.push(k + ": " + v));
     taal = oud;
+    const heet = teWarm(model, keuzes.e1 && optieVan("e1", keuzes.e1) ? e1Soort(optieVan("e1", keuzes.e1)) : "");
+    if (heet) r.push("LET OP: product is warmer dan de meter mag worden (" + heet + " °C). Koelende leiding nodig, bij Mid-West navragen.");
+    if (hulp.antw.vac === "ja") r.push("LET OP: er kan vacuüm ontstaan. Bij Mid-West navragen of deze meter daartegen kan.");
     r.push("Prijs " + data.prijsjaar + ": " + (p && !p.aanvraag ? euro(p.bedrag) + " excl. btw (Ebora-verkoopprijs)" : "op aanvraag"));
     r.push("Referentie: " + maakKenmerk());
     if (data.webshop[code()]) r.push("Staat in de webshop: artikel " + data.webshop[code()].code);
@@ -806,15 +830,16 @@
     const l = besteOpties(model, sec).filter((o) => !blokkade(sec, o) && !werkdrukBlok(sec, o)); if (!l.length) return "";
     return (l.find((o) => o.code === (model.standaard || {})[sec]) || l[0]).code;
   }
-  function vanafPrijs(m) {             // goedkoopste prijs van dit model met een geschikt huis en geschikte afdichting, zonder schakelaar
+  function vanafPrijs(m) {             // goedkoopste prijs van dit model met een geschikt huis, geschikte afdichting en het gevraagde signaal (anders zonder schakelaar)
     const oud = [model, keuzes]; model = m; keuzes = {};
     try {
       vulStandaard(); eisenVooraf();
       ["md_mat", "s"].forEach((sec) => { const c = adviesOptie(sec); if (c) keuzes[sec] = c; });
-      if (m.vast) { const l = m.vast.filter((c) => vastPast(c, keuzes)).map((c) => c.verkoop).filter((x) => x > 0); return l.length ? Math.min(...l) : null; }
+      const uitgang = signaal().length ? e1Van(m).filter((o) => e1Kan(m, o)).map((o) => o.code) : [];
+      if (m.vast) { const l = m.vast.filter((c) => vastPast(c, keuzes) && (!uitgang.length || !c.attrs.e1 || uitgang.includes(c.attrs.e1))).map((c) => c.verkoop).filter((x) => x > 0); return l.length ? Math.min(...l) : null; }
       let k = aanvullen(keuzes);
       if (!m.geldigMd.includes(k.md_mat + k.md_dial)) { const d = seg("md_dial").opties.find((o) => m.geldigMd.includes(k.md_mat + o.code)); if (d) k = Object.assign({}, k, { md_dial: d.code }); }
-      const p = prijsVan(Object.assign({}, k, { e1: "O", e2: undefined, e3: undefined })); return p.aanvraag ? null : p.bedrag;
+      const ps = (uitgang.length ? uitgang : ["O"]).map((e1) => prijsMin(Object.assign({}, k, { e1, e2: undefined, e3: undefined }))).filter((p) => !p.aanvraag).map((p) => p.bedrag); return ps.length ? Math.min(...ps) : null;
     } catch (e) { return null; } finally { [model, keuzes] = oud; }
   }
   function adviesLijst() {
@@ -825,8 +850,8 @@
       x.plus = []; x.min = []; x.vw = [];
       if (f.sep) x.plus.push(at("scheid")); if (f.acc <= 1) x.plus.push(at("nauw", { n: pc(f.acc) })); if (eis.driekleurig) x.plus.push(at("kleur"));
       if (eis.atex && a.omgeving !== "nee") x.plus.unshift(at("atex")); if ((f.outputs || []).includes("transmitter")) x.plus.push(at("zender")); else if ((f.outputs || []).includes("switch")) x.plus.push(at("schakel")); if (voorraad) x.plus.push(at("voorraad"));
-      if (f.sep === false) x.min.push(at("zuiger")); if (f.acc >= 5) x.min.push(at("grof", { n: pc(f.acc) })); if ((f.outputs || []).length === 1) x.min.push(at("wijzer")); if (f.hazOnly && !["atex", "div"].includes(a.omgeving)) x.min.push(at("ex"));
-      let mits = 0;
+      if (f.sep === false) x.min.push(at("zuiger")); if (f.acc >= 5) x.min.push(at("grof", { n: pc(f.acc) })); if ((f.outputs || []).length === 1 && signaal()[0] !== "indicating") x.min.push(at("wijzer")); if (f.hazOnly && !["atex", "div"].includes(a.omgeving)) x.min.push(at("ex"));
+      let mits = 0; const heet = teWarm(x.m, signaal()[0]); if (heet) { mits += signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1; x.vw.push(at("warm", { n: heet })); } if (a.vac === "ja") x.vw.push(at("vac"));
       if (huisCijfer(x.m) === 1) { mits++; x.vw.push(X.t("mits", { m: X.inZin(a.med) })); }
       [["md_mat", "huis"], ["s", "dicht"]].forEach(([sec, tk]) => { const b = besteOpties(x.m, sec); if (!b.length) return; const c = bestendig(b[0]); if (c === 1) mits++; if (c === 1 || b.length < matOpties(x.m, sec).length) x.vw.push(at(tk, { x: [...new Set(b.map(kort))].join(" / ") }) + (c === 1 ? ". " + X.t("mits", { m: X.inZin(a.med) }) : "")); });
       if (a.med === "zuurstof") x.vw.push(at("o2"));
@@ -858,6 +883,7 @@
       if (vrij) { w.zet(vrij.length, 5); [...vrij].forEach((c) => w.zet(c.charCodeAt(0) & 127, 7)); } else w.uit("b:" + d.m, d.b || null);
       w.uit("eenheid", d.e || null);
     }
+    w.uit("h:temp", h.temp || null); w.uit("h:vac", h.vac || null);      // later toegevoegd: altijd achteraan
     return w.klaar();
   }
   function openKenmerk(code) {
@@ -874,6 +900,7 @@
         if (r.lees(1)) { const n = r.lees(5); d.a = true; d.b = ""; for (let i = 0; i < n; i++) d.b += String.fromCharCode(r.lees(7)); } else d.b = r.uit("b:" + m) || null;
         d.e = r.uit("eenheid") || "";
       }
+      try { ["temp", "vac"].forEach((k) => { const w = r.uit("h:" + k); if (w) h[k] = w; }); } catch (e) { /* referentie van voor deze vragen */ }
     } catch (e) { return X.t("fout"); }
     if (!zetStaat(d)) return X.t("fout");
     if (d.k.some(([s, c]) => keuzes[s] !== c) || (d.o || []).some((c) => !keuzes.o || !keuzes.o.has(c)) || d.b && !keuzes.bereik) { melding = X.t("oud"); teken(); }
@@ -913,7 +940,7 @@
     }
     if (zonder !== "mwp" && a.mwp && f.mwp < a.mwp.psi * 0.999) return false;
     if (zonder !== "acc" && a.acc != null && f.acc > a.acc) return false;
-    if (zonder !== "out" && a.out && a.out.length && a.out.some((o) => !f.outputs.includes(o))) return false;
+    if (zonder !== "out" && signaal().length && !e1Van(m).some((o) => signaal().includes(e1Soort(o)) && (zonder === "omgeving" || e1Kan(m, o)))) return false;
     // ATEX / Div: geldt voor de elektriek; met alleen een wijzer (uitgang 'alleen aanwijzen') geen beperking
     const alleenWijzer = a.out && a.out.length && a.out.every((o) => o === "indicating");
     const eis = m.eisen || {};
@@ -930,99 +957,81 @@
   function getalInvoer(x) { const v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v : null; }
   function bar(psi) { const b = psi / 14.5038; return getal(String(b < 1 ? Math.round(b * 1000) / 1000 : b < 10 ? Math.round(b * 10) / 10 : Math.round(b))); }
 
-  function tekenHulp(doos) {
-    const vs = vragen(), v = vs[hulp.vraag];
-    $("stap-titel").textContent = v ? lab(v.vraag) : "";
-    const u = $("stap-uitleg"); u.hidden = false; u.textContent = "";
-    u.append(el("span", "hulp-voortgang", t("hulpVraag", { n: hulp.vraag + 1, m: vs.length }) + " · "), lab(v.help) + " ");
-    const meer = el("button", "link-knop", t("watBetekent")); meer.type = "button"; meer.onclick = () => toonUitleg(v.uitleg);
-    u.append(meer);
-    doos.classList.add("raster-2");
-    const a = hulp.antw;
-    const verder = () => { if (hulp.vraag < vs.length - 1) hulp.vraag++; else hulp.open = false; teken(); };
-    if (hulp.vraag === 0) doos.append(X.codeVak());
-    if (v.key === "medium") {          // zoeken in alle media; de vier groepen eronder blijven voor wie het niet precies weet
-      const mv = X.zoekvak(a.med, (id) => { if (id) { a.med = id; a.medium = X.medium(id).groep; return verder(); } delete a.med; delete a.medium; teken(); const i = document.querySelector(".medium-vak input"); if (i) i.focus(); });
-      mv.style.gridColumn = "1 / -1"; doos.append(mv); if (a.med) doos.append(el("p", "prijs-noot", X.t("bron")));
+  const HULP_SCHERM = ["medium", "temp", "mwp", "vac", "dp", "out", "omgeving", "app", "sep", "acc", "eisen"];      // Frank 27-12: beginnen met medium, temperatuur en druk
+  const vraagVan = (k) => vragen().find((v) => v.key === k);
+  const maat = (s) => (s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s });
+  function hulpTekst(v) {              // antwoord in woorden
+    const w = hulp.antw[v.key]; if (v.key === "medium" && hulp.antw.med) return X.naam(hulp.antw.med);
+    return v.soort === "maat" ? (w.snel ? lab(w.snel.label) : getal(w.tekst) + " " + w.eenheid) : [].concat(w).map((x) => lab(v.opties.find((o) => o.v === x).label)).join(" + ");
+  }
+  function vraagBlok(id, opties, zet) {      // zelfde uiterlijk als bij Dinel en ACI; tip alleen voor Ebora
+    const b = (window.MIDWEST_VRAGEN || {})[id] || {}, [vraag, waarom] = TL.label(b, taal) || ["", ""], v = el("div", "vraag"), r = el("div", "bereik-suggesties");
+    v.setAttribute("role", "group"); v.setAttribute("aria-label", vraag); v.dataset.vraag = id;
+    opties.forEach(([w, naam, aan, uitleg]) => { const k = el("button", aan ? "actief" : "", naam); k.type = "button"; k.setAttribute("aria-pressed", String(!!aan)); if (uitleg) k.title = uitleg; k.onclick = () => zet(w); r.append(k); });
+    v.append(el("h4", null, vraag), el("p", "vraag-waarom", waarom)); if (S.intern && b.tip) v.append(el("p", "vraag-tip", "Tip: " + b.tip));
+    v.append(r); return v;
+  }
+  function tekenSituatie(doos) {       // alle vragen op een scherm; overslaan mag, nog een keer klikken = antwoord weg
+    const a = hulp.antw, desc = (o) => (typeof o.desc === "string" ? o.desc : lab(o.desc));
+    $("stap-titel").textContent = t("situatie"); doos.className = "situatie";
+    doos.append(X.codeVak(), el("p", "situatie-uitleg", t("situatieUitleg")));
+    HULP_SCHERM.map(vraagVan).filter(Boolean).forEach((v) => {
+      const k = v.key; let b;
+      if (k === "medium") {
+        b = vraagBlok("h-medium", [], null);
+        b.append(X.zoekvak(a.med, (id) => { if (id) { a.med = id; a.medium = X.medium(id).groep; } else { delete a.med; delete a.medium; } teken(); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
+        if (!a.med) { const r = el("div", "bereik-suggesties"); v.opties.forEach((o) => { const q = el("button", a.medium === o.v ? "actief" : "", lab(o.label)); q.type = "button"; q.title = desc(o); q.setAttribute("aria-pressed", String(a.medium === o.v)); q.onclick = () => { if (a.medium === o.v) delete a.medium; else a.medium = o.v; teken(); }; r.append(q); }); b.append(r); }
+        else b.append(el("p", "vraag-waarom", X.t("bron")));
+      } else if (v.soort === "maat") {
+        const eigen = a[k] && a[k].tekst;
+        b = vraagBlok("h-" + k, v.snel.map((s, i) => [i, lab(s.label), !!a[k] && a[k].snel === s, desc(s)]).concat(eigen ? [["eigen", hulpTekst(v), true]] : []), (w) => { if (w === "eigen" || a[k] && a[k].snel === v.snel[w]) delete a[k]; else a[k] = maat(v.snel[w]); teken(); });
+        hulp.eenheid = hulp.eenheid || {};
+        const f = el("form", "code-rij eigen-waarde"), i = el("input", "form-invoer"), s = el("select", "form-invoer hulp-eenheid"), ok = el("button", "knop-verder", t("neem"));
+        i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; i.placeholder = t("hulpEigenWaarde"); i.setAttribute("aria-label", t("hulpEigenWaarde")); s.setAttribute("aria-label", t("eenheid")); ok.type = "submit";
+        v.eenheden.forEach((e) => { const o = el("option", null, e.label); o.value = e.u; o.selected = e.u === hulp.eenheid[k]; s.append(o); }); s.onchange = () => { hulp.eenheid[k] = s.value; };
+        f.onsubmit = (ev) => { ev.preventDefault(); const w = getalInvoer(i.value), e = v.eenheden.find((x) => x.u === s.value); if (!w) return i.focus(); a[k] = { psi: w * e.mult, tekst: i.value.trim(), eenheid: e.label }; teken(); };
+        f.append(i, s, ok); b.append(f);
+      } else {
+        const lijst = k === "out" ? ["indicating", "switch", "switch2", "transmitter"].map((w) => v.opties.find((o) => o.v === w)) : v.opties, meer = v.meer && k !== "out";
+        b = vraagBlok("h-" + k, lijst.map((o) => [o.v, lab(o.label), v.meer ? (a[k] || []).includes(o.v) : a[k] === o.v, desc(o)]), (w) => {
+          if (meer) { const l = new Set(a[k] || []); if (l.has(w)) l.delete(w); else l.add(w); if (l.size) a[k] = [...l]; else delete a[k]; }
+          else if (v.meer ? (a[k] || []).includes(w) : a[k] === w) delete a[k]; else a[k] = v.meer ? [w] : w;
+          teken();
+        });
+        if (k === "vac" && a.vac === "ja") b.append(el("p", "let-op", at("vac") + "."));
+      }
+      if (v.uitleg && !["temp", "vac"].includes(k)) b.querySelector(".vraag-waarom").append(" ", X.knop("link-knop", t("watBetekent"), () => toonUitleg(v.uitleg)));
+      doos.append(b);
+    });
+    const vv = vraagBlok("k-model", [], null), s = el("select", "form-invoer form-select"), leeg = el("option", null, t("geenModel")); leeg.value = ""; s.append(leeg); s.setAttribute("aria-label", t("model"));
+    data.modellen.forEach((m) => { const o = el("option", null, "Mid-West " + m.id); o.value = m.id; o.selected = !!model && model.id === m.id; s.append(o); });
+    s.onchange = () => { model = data.modellen.find((m) => m.id === s.value) || null; keuzes = {}; if (model) vulStandaard(); teken(); };
+    vv.append(s); doos.append(vv);
+    const n = passend().length, balk = el("div", "hulp-balk"), teller = el("div", "hulp-teller"); teller.setAttribute("role", "status");
+    teller.append(el("strong", null, String(n)), " " + t("hulpPassen", { m: data.modellen.length })); balk.append(teller);
+    if (!n) {                          // welke antwoorden maken het onmogelijk?
+      const r = el("div", "bereik-suggesties");
+      HULP_SCHERM.map(vraagVan).filter((v) => v && a[v.key] != null && passend(v.key).length).forEach((v) => r.append(X.knop("", hulpTekst(v) + " ×", () => { delete a[v.key]; if (v.key === "medium") delete a.med; teken(); })));
+      balk.append(el("p", "let-op", t("geenPast")), r);
+    } else { const k = X.knop("knop-verder", hulpActief() && !(model && passend().includes(model)) ? t("toonAdvies") : t("verder"), naSituatie); balk.append(k); }
+    doos.append(balk, X.knop("link-knop hulp-al", t("hulpWeetModel"), () => { hulp.open = false; hulp.antw = {}; model = null; keuzes = {}; teken(); }));
+  }
+  function naSituatie() {
+    hulp.open = false; const boven = () => { document.querySelector(".configpaneel").scrollTop = 0; };
+    if (model && passend().includes(model)) {      // model was al bekend: alleen laten vervallen wat niet meer past
+      model.segmenten.forEach((s) => { if (s.key !== "o" && keuzes[s.key]) { const o = optieVan(s.key, keuzes[s.key]); if (!o || werkdrukBlok(s.key, o)) { delete keuzes[s.key]; if (s.key === "e1") { delete keuzes.e2; delete keuzes.e3; } } } });
+      eisenVooraf(); stapNr = 0; return volgende();
     }
-    if (v.soort === "maat") {
-      if (!hulp.eenheid || !hulp.eenheid[v.key]) hulp.eenheid = Object.assign(hulp.eenheid || {}, { [v.key]: v.eenheden[0].u });
-      const eh = v.eenheden.find((e) => e.u === hulp.eenheid[v.key]);
-      (v.snel || []).forEach((s) => {
-        const nu = a[v.key] && a[v.key].snel === s;
-        const n = data.modellen.filter((m) => { const oud = a[v.key]; a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s }; const r = hulpPast(m); a[v.key] = oud; return r; }).length;
-        doos.append(kaart(lab(s.label), typeof s.desc === "string" ? s.desc : lab(s.desc), nu, () => {
-          a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s }; verder();
-        }, { meerprijs: t("aantalModellen", { n }) }));
-      });
-      const rij = el("div", "hulp-invoer");
-      const inv = el("input", "form-invoer"); inv.type = "text"; inv.inputMode = "decimal"; inv.placeholder = t("hulpEigenWaarde");
-      if (a[v.key] && a[v.key].tekst) inv.value = a[v.key].tekst;
-      const sel = el("select", "form-invoer hulp-eenheid");
-      v.eenheden.forEach((e) => { const o = el("option", null, e.label); o.value = e.u; if (e === eh) o.selected = true; sel.append(o); });
-      sel.onchange = () => { hulp.eenheid[v.key] = sel.value; };
-      const ok = el("button", "knop-verder", t("verder")); ok.type = "button";
-      ok.onclick = () => {
-        const w = getalInvoer(inv.value), e = v.eenheden.find((x) => x.u === sel.value);
-        if (w) a[v.key] = { psi: w * e.mult, tekst: inv.value.trim(), eenheid: e.label };
-        verder();
-      };
-      inv.addEventListener("keydown", (ev) => { if (ev.key === "Enter") ok.click(); });
-      rij.append(inv, sel, ok);
-      doos.append(el("div", "groep", t("hulpOfVul")), rij);
-    } else {
-      v.opties.forEach((o) => {
-        const nu = v.meer ? (a[v.key] || []).includes(o.v) : a[v.key] === o.v;
-        const oud = a[v.key], oudMed = a.med; if (v.key === "medium") delete a.med;
-        a[v.key] = v.meer ? Array.from(new Set((oud || []).concat([o.v]))) : o.v;
-        const n = passend().length;
-        a[v.key] = oud; if (oudMed) a.med = oudMed;
-        doos.append(kaart(lab(o.label), lab(o.desc), nu && !(v.key === "medium" && a.med), () => {
-          if (v.key === "medium") delete a.med;
-          if (v.meer) {
-            const l = new Set(a[v.key] || []); if (l.has(o.v)) l.delete(o.v); else l.add(o.v);
-            a[v.key] = Array.from(l); teken();
-          } else { a[v.key] = o.v; verder(); }
-        }, { vinkje: !!v.meer, meerprijs: t("aantalModellen", { n }) }));
-        if (v.meer) doos.lastChild.classList.add("meer");
-      });
-    }
-    const balk = el("div", "hulp-balk");
-    const n = passend().length;
-    const teller = el("div", "hulp-teller");
-    teller.append(el("strong", null, String(n)), " " + t("hulpPassen", { m: data.modellen.length }));
-    const ids = el("div", "hulp-ids");
-    passend().slice(0, 12).forEach((m) => { const c = el("button", "hulp-id", m.id); c.type = "button"; c.title = lab(m.toepassing); c.onclick = () => { hulp.open = false; kiesModel(m); }; ids.append(c); });
-    teller.append(ids);
-    const knoppen = el("div", "hulp-knoppen");
-    const knop = (tekst, cls, fn) => { const b = el("button", cls, tekst); b.type = "button"; b.onclick = fn; knoppen.append(b); };
-    if (hulp.vraag > 0) knop(t("hulpVorige"), "link-knop", () => { hulp.vraag--; teken(); });
-    knop(t("hulpOverslaan"), "link-knop", () => { delete a[v.key]; if (v.key === "medium") delete a.med; verder(); });
-    const laatste = hulp.vraag >= vs.length - 1;
-    knop(t("hulpToon", { n }), v.meer && !laatste ? "link-knop" : "knop-verder", () => { hulp.open = false; teken(); });
-    if (v.meer && !laatste) knop(t("hulpVolgende"), "knop-verder", verder);
-    balk.append(teller, knoppen);
-    doos.append(balk);
-    const al = el("button", "link-knop hulp-al", t("hulpWeetModel")); al.type = "button";
-    al.onclick = () => { hulp.open = false; hulp.antw = {}; teken(); };
-    doos.append(al);
+    if (model) { melding = t("modelNiet", { m: "Mid-West " + model.id }); model = null; keuzes = {}; }
+    stapNr = 0; teken(); boven();
   }
   function hulpSamenvatting(doos) {
-    const vs = vragen(), a = hulp.antw, chips = el("div", "hulp-chips");
-    vs.forEach((v, i) => {
-      const w = a[v.key];
-      if (w == null || (Array.isArray(w) && !w.length)) return;
-      let tekst;
-      if (v.soort === "maat") tekst = w.snel ? lab(w.snel.label) : w.tekst + " " + w.eenheid;
-      else if (v.meer) tekst = w.map((x) => lab(v.opties.find((o) => o.v === x).label)).join(" + ");
-      else tekst = v.key === "medium" && a.med ? X.naam(a.med) : lab(v.opties.find((o) => o.v === w).label);
-      const c = el("button", "hulp-chip", tekst); c.type = "button"; c.title = lab(v.vraag);
-      c.onclick = () => { hulp.vraag = i; hulp.open = true; teken(); };
-      chips.append(c);
+    const a = hulp.antw, chips = el("div", "hulp-chips"), naam = { vac: "kVac", omgeving: "kEx" };
+    HULP_SCHERM.map(vraagVan).filter((v) => v && a[v.key] != null && !(Array.isArray(a[v.key]) && !a[v.key].length)).forEach((v) => {
+      const c = X.knop("hulp-chip", (naam[v.key] ? t(naam[v.key]) + ": " : "") + hulpTekst(v), () => { hulp.open = true; teken(); const q = document.querySelector('[data-vraag="h-' + v.key + '"]'); if (q) q.scrollIntoView({ block: "center" }); });
+      c.title = lab(v.vraag); chips.append(c);
     });
-    const aanpassen = el("button", "link-knop", hulpActief() ? t("hulpAanpassen") : t("hulpStart")); aanpassen.type = "button";
-    aanpassen.onclick = () => { hulp.open = true; if (!hulpActief()) hulp.vraag = 0; teken(); };
-    chips.append(aanpassen);
+    chips.append(X.knop("link-knop", hulpActief() ? X.t("wijzig") : t("hulpStart"), () => { hulp.open = true; teken(); }));
     doos.append(chips);
   }
 
@@ -1040,7 +1049,7 @@
           c.onclick = () => { sluitUitleg(); hulp.open = false; stapNr = 0; kiesModel(m); }; rij.append(c); });
         sec.append(el("div", "uitleg-modellen", t("uitlegModellen")), rij);
         const k = el("button", "link-knop", t("uitlegKies")); k.type = "button";
-        k.onclick = () => { sluitUitleg(); hulp.antw = { app: s.apps }; hulp.vraag = 1; hulp.open = true; model = null; keuzes = {}; stapNr = 0; teken(); };
+        k.onclick = () => { sluitUitleg(); hulp.antw = { app: s.apps }; hulp.open = true; model = null; keuzes = {}; stapNr = 0; teken(); };
         sec.append(k);
       }
       inh.append(sec);
@@ -1068,7 +1077,7 @@
           c.onclick = () => { sluitUitleg(); hulp.open = false; stapNr = 0; kiesModel(m); }; rij.append(c); });
         sec.append(el("div", "uitleg-modellen", t("uitlegModellen")), rij);
         const k = el("button", "link-knop", t("uitlegKies")); k.type = "button";
-        k.onclick = () => { sluitUitleg(); hulp.antw = { app: a.app }; hulp.vraag = 1; hulp.open = true; model = null; keuzes = {}; stapNr = 0; teken(); };
+        k.onclick = () => { sluitUitleg(); hulp.antw = { app: a.app }; hulp.open = true; model = null; keuzes = {}; stapNr = 0; teken(); };
         sec.append(k);
       }
       inh.append(sec);
@@ -1121,34 +1130,22 @@
     teken();
     return true;
   }
-  // mogelijke antwoorden op een vraag (zelfde lijst bij klant en Ebora); bij de keuzehulp vallen daarmee modellen af
-  const hulpVraag = (id) => (id.startsWith("h-") && !model && hulp.open ? vragen().find((v) => v.key === id.slice(2) && v === vragen()[hulp.vraag]) : null);
+  // mogelijke antwoorden op een vraag (zelfde lijst bij klant en Ebora)
   function vraagKnoppen(id) {
     if (!data) return [];
-    const v = hulpVraag(id), nu = stappen()[stapNr];
-    if (v) return v.soort === "maat" ? (v.snel || []).map((_, i) => "s" + i) : v.opties.map((q) => String(q.v));
-    if (id === "k-model") return nu === "model" ? passend().map((m) => m.id) : [];
+    const nu = stappen()[stapNr];
+    if (id === "k-model") return nu === "model" && !hulp.open ? passend().map((m) => m.id) : [];
     if (id !== "k-" + nu || !model) return [];
     if (nu === "bereik") return model.vast ? model.vast.filter((c) => vastPast(c, keuzes)).map((c) => c.bereik) : ((model.bereiken || {}).per_materiaal || {})[keuzes.md_mat] || (((model.bereiken || {}).bereiken || {})[keuzes.bereikEenheid] || []).map((r) => r + " " + keuzes.bereikEenheid);
     const s = seg(nu); return s ? s.opties.filter((q) => !blokkade(nu, q) && !werkdrukBlok(nu, q)).map((q) => q.code) : [];
   }
   function vraagTekstAntwoord(w, id) {
-    const v = hulpVraag(id);
-    if (v) return v.soort === "maat" ? lab(v.snel[+w.slice(1)].label) : lab(v.opties.find((q) => String(q.v) === w).label);
     if (id === "k-model") return "Mid-West " + w;
     if (id === "k-bereik") return getal(model.vast ? "0-" + w.replace(/^0-/, "") + (/psi/i.test(w) ? "" : " PSID") : w);
     const q = optieVan(id.slice(2), w); return q ? lab(q.label) : w;
   }
   function vraagAntwoord(id, w) {
     if (!vraagKnoppen(id).includes(w)) return;
-    const v = hulpVraag(id), a = hulp.antw, verder = () => { if (hulp.vraag < vragen().length - 1) hulp.vraag++; else hulp.open = false; teken(); };
-    if (v && v.soort === "maat") { const s = v.snel[+w.slice(1)]; a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s }; return verder(); }
-    if (v) {
-      const x = v.opties.find((q) => String(q.v) === w).v;
-      if (v.key === "medium") delete a.med;
-      if (!v.meer) { a[v.key] = x; return verder(); }
-      const l = new Set(a[v.key] || []); if (l.has(x)) l.delete(x); else l.add(x); a[v.key] = [...l]; return teken();
-    }
     if (id === "k-model") { hulp.open = false; stapNr = 0; return kiesModel(data.modellen.find((m) => m.id === w)); }
     if (id === "k-bereik") {
       if (model.vast) { const d = staatNu(); d.b = w; d.p = "klaar"; zetStaat(d); return; }
@@ -1156,11 +1153,11 @@
     }
     kies(seg(id.slice(2)), optieVan(id.slice(2), w));
   }
-  const isGekozen = (id) => (w) => { const v = hulpVraag(id); if (v) { const x = hulp.antw[v.key]; return v.soort === "maat" ? !!x && x.snel === v.snel[+w.slice(1)] : v.meer ? (x || []).map(String).includes(w) : x != null && String(x) === w; } return id === "k-model" ? !!model && model.id === w : id === "k-o" ? !!keuzes.o && keuzes.o.has(w) : id === "k-bereik" ? (model.vast ? keuzes.bereikCode : keuzes.bereik) === w : keuzes[id.slice(2)] === w; };
+  const isGekozen = (id) => (w) => (id === "k-model" ? !!model && model.id === w : id === "k-o" ? !!keuzes.o && keuzes.o.has(w) : id === "k-bereik" ? (model.vast ? keuzes.bereikCode : keuzes.bereik) === w : keuzes[id.slice(2)] === w);
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "midwest", naam: "Mid-West-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data && !$("app").hidden,
-    staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open && hulp.vraag], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
-    vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k !== "model" ? ["k-" + k] : !model && hulp.open && vragen().length ? ["h-" + vragen()[hulp.vraag].key].concat(hulp.vraag ? [] : ["k-model"]) : ["k-model"]).map((id) => ({ id, knoppen: vraagKnoppen(id), gekozen: isGekozen(id) })); }, knoppen: vraagKnoppen, antwoord: vraagAntwoord, antwoordTekst: vraagTekstAntwoord,
+    staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
+    vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k === "model" && hulp.open ? [] : ["k-" + k]).map((id) => ({ id, knoppen: vraagKnoppen(id), gekozen: isGekozen(id) })); }, knoppen: vraagKnoppen, antwoord: vraagAntwoord, antwoordTekst: vraagTekstAntwoord,
     anders: (x) => openInvoer(x), verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
     notitie: () => (model ? ["Bestelcode: " + code() + (keuzes.bereik ? ", bereik " + keuzes.bereik : "")] : []),
   }) : null;
@@ -1188,9 +1185,9 @@
     }
     const vast = new URLSearchParams(location.search).get("model");
     const m = vast && data.modellen.find((x) => x.id === vast);
-    if (m) { model = m; vulStandaard(); stapNr = 1; hulp.open = false; }
+    if (m) { model = m; vulStandaard(); }      // vanaf een productpagina: het model staat vast, de vragen komen eerst
     const app = new URLSearchParams(location.search).get("app");      // CMS-pagina: keuzehulp starten met deze toepassing
-    if (!m && app && ["filter", "flow", "tank", "other"].includes(app)) { hulp.antw = { app }; hulp.vraag = 1; }
+    if (!m && app && ["filter", "flow", "tank", "other"].includes(app)) { hulp.antw = { app }; }
     $("app").hidden = false;
     const km = new URLSearchParams(location.search).get("kenmerk");
     if (!(km && openKenmerk(km) === "")) teken();

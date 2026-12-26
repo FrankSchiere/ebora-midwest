@@ -15,9 +15,17 @@ window.MIDWEST_VRAGEN = {
     en: ["Is it a problem if a small amount of product passes from one side to the other?", "Some gauges keep both sides completely separate, others do not."],
     de: ["Ist es ein Problem, wenn ein wenig Produkt von einer Seite zur anderen gelangt?", "Manche Messgeräte halten beide Seiten vollständig getrennt, andere nicht."] },
   "h-medium": {
-    nl: ["Welk product gaat erdoorheen, en hoe warm is het?", "Het huis en de afdichtingen moeten daartegen kunnen."],
-    en: ["Which product passes through it, and how hot is it?", "The body and seals must be able to withstand it."],
-    de: ["Welches Produkt fließt hindurch, und wie heiß ist es?", "Gehäuse und Dichtungen müssen das vertragen."] },
+    nl: ["Welk product gaat erdoorheen?", "Het huis en de afdichtingen moeten daartegen kunnen."],
+    en: ["Which product passes through it?", "The body and seals must be able to withstand it."],
+    de: ["Welches Produkt fließt hindurch?", "Gehäuse und Dichtungen müssen das vertragen."] },
+  "h-temp": {
+    nl: ["Hoe warm wordt het product?", "De hele meter mag tot 93 °C, met een analoog signaal tot 65 °C."], tip: "Is het product warmer, dan kan een langere leiding naar de meter het laten afkoelen.",
+    en: ["How hot does the product get?", "The whole gauge may reach 93 °C, or 65 °C with an analogue signal."],
+    de: ["Wie heiß wird das Produkt?", "Das ganze Messgerät darf bis 93 °C warm werden, mit Analogsignal bis 65 °C."] },
+  "h-vac": {
+    nl: ["Kan er vacuüm ontstaan?", "Bijvoorbeeld als een pomp de leiding leegzuigt."],
+    en: ["Can a vacuum occur?", "For example when a pump sucks the pipe empty."],
+    de: ["Kann ein Vakuum entstehen?", "Zum Beispiel wenn eine Pumpe die Leitung leer saugt."] },
   "h-dp": {
     nl: ["Bij welk drukverschil moet u ingrijpen, bijvoorbeeld het filter vervangen?", "De schaal moet daar ruim boven uitkomen, dan leest u het goed af."], tip: "Weet de klant het niet, dan staat het vaak in de gegevens van het filter.",
     en: ["At what differential pressure do you need to act, for example replace the filter?", "The scale must go well above that, so that it is easy to read."],
@@ -31,9 +39,9 @@ window.MIDWEST_VRAGEN = {
     en: ["How precisely do you need to read the value?", "For filter monitoring, standard accuracy is usually sufficient. More precise costs more."],
     de: ["Wie genau müssen Sie ablesen können?", "Für die Filterüberwachung reicht meist eine normale Genauigkeit. Genauer ist teurer."] },
   "h-out": {
-    nl: ["Kijkt er iemand op de meter, of moet er vanzelf een melding komen?", "Voor een melding is een schakelaar of een signaal naar de besturing nodig."],
-    en: ["Does someone look at the gauge, or should there be an automatic alert?", "An alert requires a switch or a signal to the control system."],
-    de: ["Schaut jemand auf das Messgerät, oder soll automatisch eine Meldung kommen?", "Für eine Meldung ist ein Schalter oder ein Signal an die Steuerung nötig."] },
+    nl: ["Wilt u alleen aflezen, of ook een schakelcontact of een analoog signaal?", "Een schakelcontact geeft een melding bij een grens. Een signaal van 4-20 mA stuurt de waarde steeds door naar uw besturing."],
+    en: ["Do you only want to read the dial, or also need a switch contact or an analogue signal?", "A switch contact gives an alert at a limit. A 4-20 mA signal continuously sends the value to your control system."],
+    de: ["Möchten Sie nur ablesen, oder brauchen Sie auch einen Schaltkontakt oder ein Analogsignal?", "Ein Schaltkontakt meldet das Erreichen einer Grenze. Ein 4-20-mA-Signal sendet den Wert laufend an Ihre Steuerung."] },
   "h-eisen": {
     nl: ["Trilt de installatie, hangt de meter buiten of gaat het om zuurstof?", "Daar zijn speciale uitvoeringen voor."],
     en: ["Does the installation vibrate, is the gauge outdoors or does it involve oxygen?", "There are special versions for that."],
