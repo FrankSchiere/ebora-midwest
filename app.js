@@ -1012,10 +1012,45 @@
     teken();
     return true;
   }
+  // mogelijke antwoorden op een vraag (zelfde lijst bij klant en Ebora); bij de keuzehulp vallen daarmee modellen af
+  const hulpVraag = (id) => (id.startsWith("h-") && !model && hulp.open ? vragen().find((v) => v.key === id.slice(2) && v === vragen()[hulp.vraag]) : null);
+  function vraagKnoppen(id) {
+    if (!data) return [];
+    const v = hulpVraag(id), nu = stappen()[stapNr];
+    if (v) return v.soort === "maat" ? (v.snel || []).map((_, i) => "s" + i) : v.opties.map((q) => String(q.v));
+    if (id === "k-model") return nu === "model" ? passend().map((m) => m.id) : [];
+    if (id !== "k-" + nu || !model) return [];
+    if (nu === "bereik") return model.vast ? model.vast.filter((c) => vastPast(c, keuzes)).map((c) => c.bereik) : ((model.bereiken || {}).per_materiaal || {})[keuzes.md_mat] || (((model.bereiken || {}).bereiken || {})[keuzes.bereikEenheid] || []).map((r) => r + " " + keuzes.bereikEenheid);
+    const s = seg(nu); return s ? s.opties.filter((q) => !blokkade(nu, q) && !werkdrukBlok(nu, q)).map((q) => q.code) : [];
+  }
+  function vraagTekstAntwoord(w, id) {
+    const v = hulpVraag(id);
+    if (v) return v.soort === "maat" ? lab(v.snel[+w.slice(1)].label) : lab(v.opties.find((q) => String(q.v) === w).label);
+    if (id === "k-model") return "Mid-West " + w;
+    if (id === "k-bereik") return getal(model.vast ? "0-" + w.replace(/^0-/, "") + (/psi/i.test(w) ? "" : " PSID") : w);
+    const q = optieVan(id.slice(2), w); return q ? lab(q.label) : w;
+  }
+  function vraagAntwoord(id, w) {
+    if (!vraagKnoppen(id).includes(w)) return;
+    const v = hulpVraag(id), a = hulp.antw, verder = () => { if (hulp.vraag < vragen().length - 1) hulp.vraag++; else hulp.open = false; teken(); };
+    if (v && v.soort === "maat") { const s = v.snel[+w.slice(1)]; a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s }; return verder(); }
+    if (v) {
+      const x = v.opties.find((q) => String(q.v) === w).v;
+      if (!v.meer) { a[v.key] = x; return verder(); }
+      const l = new Set(a[v.key] || []); if (l.has(x)) l.delete(x); else l.add(x); a[v.key] = [...l]; return teken();
+    }
+    if (id === "k-model") { hulp.open = false; stapNr = 0; return kiesModel(data.modellen.find((m) => m.id === w)); }
+    if (id === "k-bereik") {
+      if (model.vast) { const d = staatNu(); d.b = w; d.p = "klaar"; zetStaat(d); return; }
+      keuzes.bereik = w; keuzes.bereikAfwijkend = false; return volgende();
+    }
+    kies(seg(id.slice(2)), optieVan(id.slice(2), w));
+  }
+  const isGekozen = (id) => (w) => { const v = hulpVraag(id); if (v) { const x = hulp.antw[v.key]; return v.soort === "maat" ? !!x && x.snel === v.snel[+w.slice(1)] : v.meer ? (x || []).map(String).includes(w) : x != null && String(x) === w; } return id === "k-model" ? !!model && model.id === w : id === "k-o" ? !!keuzes.o && keuzes.o.has(w) : id === "k-bereik" ? (model.vast ? keuzes.bereikCode : keuzes.bereik) === w : keuzes[id.slice(2)] === w; };
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "midwest", naam: "Mid-West-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data && !$("app").hidden,
     staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open && hulp.vraag], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
-    vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k !== "model" ? ["k-" + k] : !model && hulp.open && vragen().length ? ["h-" + vragen()[hulp.vraag].key].concat(hulp.vraag ? [] : ["k-model"]) : ["k-model"]).map((id) => ({ id })); },
+    vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k !== "model" ? ["k-" + k] : !model && hulp.open && vragen().length ? ["h-" + vragen()[hulp.vraag].key].concat(hulp.vraag ? [] : ["k-model"]) : ["k-model"]).map((id) => ({ id, knoppen: vraagKnoppen(id), gekozen: isGekozen(id) })); }, knoppen: vraagKnoppen, antwoord: vraagAntwoord, antwoordTekst: vraagTekstAntwoord,
     verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
     notitie: () => (model ? ["Bestelcode: " + code() + (keuzes.bereik ? ", bereik " + keuzes.bereik : "")] : []),
   }) : null;
