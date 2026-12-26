@@ -302,10 +302,11 @@
     const doos = $("opties");
     doos.textContent = "";
     doos.className = "opties";
-    if (key === "model") return tekenModellen(doos);
-    if (key === "bereik") return tekenBereik(doos);
-    if (key === "klaar") return tekenKlaar(doos);
-    tekenSegment(doos, seg(key));
+    if (key === "model") tekenModellen(doos);
+    else if (key === "bereik") tekenBereik(doos);
+    else if (key === "klaar") tekenKlaar(doos);
+    else tekenSegment(doos, seg(key));
+    if (samen) samen.naTeken();
   }
   function tekenStappen(st) {
     const nav = $("stappen");
@@ -484,7 +485,7 @@
     if ((bd.dubbel || []).length) groepen.push({ id: "dubbel", naam: t("dubbelNaam"), lijst: bd.dubbel });
     const perMat = (bd.per_materiaal || {})[keuzes.md_mat];
     if (perMat) groepen.splice(0, groepen.length, { id: "mat", naam: "PSID", lijst: perMat });
-    if (!keuzes.bereikEenheid || !groepen.some((g) => g.id === keuzes.bereikEenheid))
+    if (!keuzes.bereikEenheid || keuzes.bereikEenheid !== "anders" && !groepen.some((g) => g.id === keuzes.bereikEenheid))
       keuzes.bereikEenheid = groepen.length ? (isTweezijdig() && groepen.some((g) => g.alleenBi) ? "bi" : groepen[0].id) : "anders";
     const tabs = el("div", "bereik-suggesties");
     groepen.concat([{ id: "anders", naam: t("anderBereik") }]).forEach((g) => {
@@ -967,13 +968,65 @@
   }
   function sluitUitleg() { $("uitleg-paneel").hidden = true; $("uitleg-knop").classList.remove("actief"); }
 
+  // ── samen kijken en vragen voor de klant: gedeelde kern in configurator_samen/ (Frank 26-12) ──
+  const VRIJ_BEREIK = /^[-+]?\d[\d .,+\-\/]*(\s?[A-Za-z"]{1,6}(\s?[A-Za-z0-9"]{1,6})?)?$/;       // eigen bereik: alleen getallen met een eenheid, geen vrije tekst
+  const standaardBereiken = () => { const b = model.bereiken || {}; return Object.entries(b.bereiken || {}).flatMap(([e, l]) => l.map((r) => r + " " + e)).concat(b.tweezijdig || [], b.dubbel || [], Object.values(b.per_materiaal || {}).flat()); };
+  function staatNu() {
+    const h = {};
+    vragen().forEach((v) => {
+      const w = hulp.antw[v.key]; if (w == null) return;
+      h[v.key] = v.soort !== "maat" ? w : w.snel ? { s: (v.snel || []).findIndex((x) => x.label.nl === w.snel.label.nl) } : { w: String(getalInvoer(w.tekst)), u: w.eenheid };
+    });
+    const vrij = keuzes.bereikAfwijkend && !VRIJ_BEREIK.test(keuzes.bereik || "");
+    return { m: model ? model.id : null, k: model ? model.segmenten.filter((s) => s.key !== "o" && keuzes[s.key]).map((s) => [s.key, keuzes[s.key]]) : [], o: keuzes.o ? [...keuzes.o].sort() : null, e: keuzes.bereikEenheid || "",
+      b: keuzes.bereik === undefined ? null : model && model.vast ? keuzes.bereikCode || null : vrij ? "" : keuzes.bereik, a: !!keuzes.bereikAfwijkend, p: stappen()[stapNr], h: [hulp.vraag, hulp.open, h] };
+  }
+  function zetStaat(d) {               // alleen waarden die hier bestaan; al het andere valt weg
+    if (!d || !Array.isArray(d.k) || !Array.isArray(d.h) || !d.h[2] || typeof d.h[2] !== "object") return false;
+    const m = d.m == null ? null : data.modellen.find((x) => x.id === d.m);
+    if (m === undefined) return false;
+    const vs = vragen(), a = {};
+    vs.forEach((v) => {
+      const w = d.h[2][v.key]; if (w == null) return;
+      const mag = (x) => v.opties.some((q) => q.v === x);
+      if (v.soort === "maat") {
+        const s = (v.snel || [])[w.s], e = v.eenheden.find((x) => x.label === w.u), n = typeof w.w === "string" && w.w.length < 12 ? getalInvoer(w.w) : null;
+        if (s) a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s };
+        else if (n && e) a[v.key] = { psi: n * e.mult, tekst: String(n), eenheid: e.label };
+      } else if (v.meer) { if (Array.isArray(w)) a[v.key] = w.filter(mag); } else if (mag(w)) a[v.key] = w;
+    });
+    hulp.antw = a; hulp.vraag = Number.isInteger(d.h[0]) ? Math.max(0, Math.min(d.h[0], vs.length - 1)) : 0; hulp.open = d.h[1] === true;
+    model = m; keuzes = {};
+    if (m) {
+      d.k.forEach((x) => { if (Array.isArray(x) && x[0] !== "o" && optieVan(x[0], x[1])) keuzes[x[0]] = x[1]; });
+      if (Array.isArray(d.o)) keuzes.o = new Set(d.o.filter((c) => optieVan("o", c)));
+      m.segmenten.forEach((s) => { if (s.key !== "o" && keuzes[s.key] && blokkade(s.key, optieVan(s.key, keuzes[s.key]))) delete keuzes[s.key]; });
+      if (typeof d.e === "string" && (["bi", "dubbel", "mat", "anders"].includes(d.e) || Object.keys((m.bereiken || {}).bereiken || {}).includes(d.e))) keuzes.bereikEenheid = d.e;
+      if (m.vast) {
+        const c = m.vast.find((x) => x.bereik === d.b);
+        if (c) { const p = parseFloat(c.bereik); keuzes.bereikCode = c.bereik; keuzes.bereikAfwijkend = false; keuzes.bereik = "0-" + getal(String(p)) + " PSID (0-" + getal(String(Math.round(p * 0.0689476 * 100) / 100)) + " bar)"; }
+      } else if (d.b === "" || typeof d.b === "string" && (d.a === true ? d.b.length < 40 && VRIJ_BEREIK.test(d.b) : standaardBereiken().includes(d.b))) { keuzes.bereik = d.b; keuzes.bereikAfwijkend = d.a === true && !!d.b; }
+    }
+    const st = stappen(), p = st.indexOf(d.p), eerst = st.findIndex((x) => !gekozen(x));
+    stapNr = p < 0 || eerst >= 0 && p > eerst ? Math.max(0, eerst) : p;
+    teken();
+    return true;
+  }
+  const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
+    onderwerp: "midwest", naam: "Mid-West-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data && !$("app").hidden,
+    staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open && hulp.vraag], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
+    vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k !== "model" ? ["k-" + k] : !model && hulp.open && vragen().length ? ["h-" + vragen()[hulp.vraag].key].concat(hulp.vraag ? [] : ["k-model"]) : ["k-model"]).map((id) => ({ id })); },
+    verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
+    notitie: () => (model ? ["Bestelcode: " + code() + (keuzes.bereik ? ", bereik " + keuzes.bereik : "")] : []),
+  }) : null;
+
   // ── start ──────────────────────────────────────────────────────────────────────────────────────
   async function start() {
     taal = begintaal();
     vasteTeksten();
     taalMenu();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
-    $("opnieuw").onclick = () => { model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; teken(); };
+    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; teken(); };
     $("uitleg-knop").onclick = () => { if ($("uitleg-paneel").hidden) toonUitleg(); else sluitUitleg(); };
     $("uitleg-sluit").onclick = sluitUitleg;
     $("terug").onclick = () => { stapNr = Math.max(0, stapNr - 1); teken(); };
