@@ -313,6 +313,7 @@
 
   // ── tekenen ────────────────────────────────────────────────────────────────────────────────────
   function teken() {
+    if (window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.weg();
     const st = stappen();
     if (stapNr >= st.length) stapNr = st.length - 1;
     tekenStappen(st);
@@ -858,19 +859,39 @@
       if (med && med.brandbaar && !a.omgeving) x.vw.push(at("brand", { m: X.naam(a.med) }));
       // volgorde: goedkoper eerst, tenzij het product alleen onder voorwaarden kan of de uitvoering zwaarder is dan nodig
       x.deel = [["prijs", x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8, x.p ? "" : at("aPrijs")], ["heet", heet ? (signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1) : 0, at("aWarm", { n: heet })], ["mits", mits, a.med ? at("aMits", { m: X.inZin(a.med) }) : ""],
-        ["ex", f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0, at("aEx")], ["voorraad", voorraad ? 0 : 0.3, ""], ["flow", a.app === "flow" && !(f.acc <= 1) ? 0.4 : 0, at("aFlow")], ["tank", a.app === "tank" && !["114", "115", "116"].includes(x.m.id) ? 0.4 : 0, at("aTank")]];
-      x.straf = X.som(x.deel);      // voorraad telt mee, maar 'niet uit voorraad' vermelden we niet (Frank 26-12)
+        ["ex", f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0, at("aEx")], ["flow", a.app === "flow" && !(f.acc <= 1) ? 0.4 : 0, at("aFlow")], ["tank", a.app === "tank" && !["114", "115", "116"].includes(x.m.id) ? 0.4 : 0, at("aTank")]];
+      x.straf = X.som(x.deel);      // alleen techniek en prijs, voorraad telt niet mee (Frank 26-12)
     });
     l.sort((x, y) => x.straf - y.straf); const top = l[0], geld = (n) => euro(Math.round(n)).replace(/[.,]00$/, "");
     l.slice(1).forEach((x) => {
       const d = x.p && top.p && S.toonPrijs ? x.p - top.p : 0; if (d >= 1) x.deel[0][2] = X.t("duurder", { d: geld(d) });
-      x.achter = X.achter(x, top); if (d <= -1) x.achter.push(X.t("goedkoper", { d: geld(-d) }));
+      x.top = X.evenGoed(x, top); x.achter = X.achter(x, top); if (d <= -1) x.achter.push(X.t("goedkoper", { d: geld(-d) }));
     });
     return l;
   }
+  // alleen lokaal: ligt er iets dat bij deze antwoorden past? null = voldoet niet, anders aandachtspunten
+  function voorraadPast(v) {
+    const d = delenVan(v.code), m = data.modellen.find((x) => x.id === v.code.slice(0, 3)), a = hulp.antw, uit = [], oud = [model, keuzes]; if (!d || !m || !passend().includes(m)) return null;
+    model = m; keuzes = {};
+    try {
+      for (const sec of ["md_mat", "md_dial", "s", "c", "e1", "e2", "e3"]) { const o = d[sec] && optieVan(sec, d[sec]); if (o && werkdrukBlok(sec, o)) return null; if (o && bestendig(o) === 1) uit.push(X.t("mits", { m: X.inZin(a.med) }) + " (" + lab(o.label) + ")"); }
+      if ((a.eisen || []).some((e) => !((m.eisen || {})[e] || []).some((sc) => { const [sec, c] = sc.split(":"); return sec === "o" ? d.o.includes(c) : d[sec] === c; }))) return null;
+    } finally { [model, keuzes] = oud; }
+    if (a.dp) {                        // eindbereik van de schaal: groot genoeg, maar niet veel te groot
+      if (!v.psi) uit.push("meetbereik nakijken"); else if (a.dp.psi != null ? v.psi < a.dp.psi * 0.99 || v.psi > a.dp.psi * 3 : a.dp.lo != null && v.psi <= a.dp.lo || a.dp.hi != null && v.psi > a.dp.hi * 1.1) return null;
+    }
+    const heet = teWarm(m, d.e1 && optieVanModel(m, "e1", d.e1) ? e1Soort(optieVanModel(m, "e1", d.e1)) : ""); if (heet) uit.push(at("warm", { n: heet })); if (a.vac === "ja") uit.push(at("vac"));
+    return uit;
+  }
+  const optieVanModel = (m, sec, c) => (m.segmenten.find((x) => x.key === sec) || { opties: [] }).opties.find((o) => o.code === c);
+  function voorraadKies(v) {           // uitvoering overnemen, antwoorden blijven staan
+    const d = delenVan(v.code), n = staatNu();
+    zetStaat(Object.assign(n, { m: v.code.slice(0, 3), k: ["md_mat", "md_dial", "s", "c", "e1", "e2", "e3"].filter((s) => d[s]).map((s) => [s, d[s]]), o: d.o, b: v.psi ? "0-" + v.psi + " PSID" : null, a: !!v.psi, e: v.psi ? "anders" : "", p: "klaar", h: [0, false, n.h[2]] }));
+  }
   function tekenAdvies(doos) {
+    if (S.intern && window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.toon({ past: voorraadPast, kies: voorraadKies });
     const l = adviesLijst(); if (!l.length) return;
-    X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw, achter: x.achter,
+    X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw, achter: x.achter, top: x.top,
       meta: lab(x.m.soortNaam) + " · " + lab(x.m.bereik) + (S.toonPrijs && x.p ? " · " + at("vanaf", { p: euro(x.p) }) : ""), kies: () => kiesModel(x.m) })));
     if (hulp.antw.med) doos.append(el("p", "prijs-noot", X.t("bron")));
   }
