@@ -32,6 +32,11 @@
   };
   /* Landnamen zoals klanten ze typen -> tekst in de Logic4-landenlijst (Nederlands) */
   var LANDEN = {
+    "allemagne": "Duitsland", "alemania": "Duitsland", "germania": "Duitsland", "niemcy": "Duitsland", "pays-bas": "Nederland", "países bajos": "Nederland", "paises bajos": "Nederland", "paesi bassi": "Nederland", "olanda": "Nederland", "holandia": "Nederland", "niderlandy": "Nederland",
+    "bélgica": "België", "belgica": "België", "belgio": "België", "belgia": "België", "autriche": "Oostenrijk", "austriche": "Oostenrijk", "suiza": "Zwitserland", "svizzera": "Zwitserland", "szwajcaria": "Zwitserland",
+    "francia": "Frankrijk", "francja": "Frankrijk", "luxemburgo": "Luxemburg", "lussemburgo": "Luxemburg", "luksemburg": "Luxemburg", "polska": "Polen", "pologne": "Polen", "polonia": "Polen", "danemark": "Denemarken", "dinamarca": "Denemarken", "danimarca": "Denemarken", "dania": "Denemarken",
+    "spanje": "Spanje", "spain": "Spanje", "españa": "Spanje", "espana": "Spanje", "espagne": "Spanje", "spagna": "Spanje", "hiszpania": "Spanje", "spanien": "Spanje", "es": "Spanje",
+    "italië": "Italië", "italie": "Italië", "italy": "Italië", "italia": "Italië", "italien": "Italië", "włochy": "Italië", "wlochy": "Italië", "it": "Italië",
     "nederland": "Nederland", "niederlande": "Nederland", "netherlands": "Nederland", "the netherlands": "Nederland", "holland": "Nederland", "nl": "Nederland",
     "duitsland": "Duitsland", "deutschland": "Duitsland", "germany": "Duitsland", "de": "Duitsland",
     "belgie": "België", "belgië": "België", "belgien": "België", "belgium": "België", "belgique": "België", "be": "België",
@@ -52,6 +57,9 @@
     en: "Configure another version"
   };
   var SLUITEN = { nl: "Sluiten", de: "Schließen", en: "Close" };
+  /* Frans, Spaans, Italiaans en Pools: teksten komen uit de woordenlijsten (configurator_talen.py vult dit bij het bouwen) */
+  var EXTRA = {"fr": {"KNOP": "Configurer une autre version", "SLUITEN": "Fermer", "BLOK": {"titel": "Configurateur de manomètres différentiels", "tekst": "Configurez votre manomètre différentiel Mid-West en quelques étapes, avec code de commande et prix.", "knop": "Démarrer le configurateur"}, "BEDANKT": "Votre demande a été envoyée (référence {r}). Vous recevrez une offre de notre part dès que possible."}, "es": {"KNOP": "Configurar otra versión", "SLUITEN": "Cerrar", "BLOK": {"titel": "Configurador de manómetros diferenciales", "tekst": "Configure su manómetro diferencial Mid-West en unos pocos pasos, con código de pedido y precio.", "knop": "Iniciar el configurador"}, "BEDANKT": "Su solicitud se ha enviado (referencia {r}). Recibirá nuestra oferta lo antes posible."}, "it": {"KNOP": "Configura un'altra versione", "SLUITEN": "Chiudi", "BLOK": {"titel": "Configuratore di manometri differenziali", "tekst": "Configuri il Suo manometro differenziale Mid-West in pochi passi, con codice d'ordine e prezzo.", "knop": "Avvia il configuratore"}, "BEDANKT": "La Sua richiesta è stata inviata (riferimento {r}). Riceverà una nostra offerta il prima possibile."}, "pl": {"KNOP": "Skonfiguruj inną wersję", "SLUITEN": "Zamknij", "BLOK": {"titel": "Konfigurator manometrów różnicowych", "tekst": "Skonfiguruj manometr różnicowy Mid-West w kilku krokach, z kodem zamówieniowym i ceną.", "knop": "Uruchom konfigurator"}, "BEDANKT": "Zapytanie zostało wysłane (numer {r}). Ofertę otrzymają Państwo jak najszybciej."}};
+  Object.keys(EXTRA).forEach(function (t) { KNOP[t] = EXTRA[t].KNOP; SLUITEN[t] = EXTRA[t].SLUITEN; BEDANKT[t] = EXTRA[t].BEDANKT; });
 
   /* Midwest-productpagina van de Logic4-webshop: merk Mid-West Instrument en een Model in de specificatietabel */
   function midwestProduct() {
@@ -86,6 +94,9 @@
     var basisUrl = new URL(bron);
     var bronUrl = new URL(bron);
     var taal = (doos && doos.getAttribute("data-taal")) || (document.documentElement.lang || "nl").slice(0, 2);
+    /* de eigen taal van de klant als ebora.nl die niet heeft (Frank 26-12-2026) */
+    var eigenTaal = String(navigator.language || "").slice(0, 2).toLowerCase();
+    if (EXTRA[eigenTaal] && !(doos && doos.getAttribute("data-taal"))) taal = eigenTaal;
     if (!KNOP[taal]) taal = "en";
     bronUrl.searchParams.set("lang", taal);
     bronUrl.searchParams.set("ouder", location.origin);
@@ -190,7 +201,7 @@
       doos.appendChild(inlineFrame);
     } else if (doos) {
       /* Standaard: een opvallend blok met een grote knop; de configurator opent in een venster */
-      var bt = BLOK[taal] || BLOK.nl;
+      var bt = BLOK[taal] || (EXTRA[taal] && EXTRA[taal].BLOK) || BLOK.nl;
       var blok = document.createElement("div");
       blok.className = "eb-midwest-blok";
       blok.style.cssText = "display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:16px 0;padding:22px 26px;border-radius:12px;" +

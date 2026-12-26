@@ -7,7 +7,9 @@
 (function () {
   "use strict";
   const S = window.MIDWEST || {};
-  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]];
+  // extra talen (Frans, Spaans, Italiaans, Pools): configurator_samen/talen.js; zonder dat bestand blijft het bij Nederlands, Engels en Duits
+  const TL = window.EBORA_TALEN || { LIJST: {}, is: () => false, laad: () => Promise.resolve(), scherm: (T, x) => T[x] || T.nl, label: (o, x) => (o && (o[x] || o.nl || o.en)) || "", tekst: (x) => x, begin: (x) => (["nl", "en", "de"].includes(x) ? x : "en"), noot() {}, bel: () => "" };
+  const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]].concat(Object.entries(TL.LIJST));
   const T = {
     nl: {
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Drukverschilmeter-configurator",
@@ -88,20 +90,19 @@
   let data = null, taal = "nl", model = null, keuzes = {}, stapNr = 0;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
-  const t = (k, v) => { let s = (T[taal] || T.nl)[k]; if (s == null) s = T.nl[k]; if (typeof s === "string" && v) Object.keys(v).forEach((x) => { s = s.replace("{" + x + "}", v[x]); }); return s; };
-  const lab = (o) => (o && (o[taal] || o.nl || o.en)) || "";
+  const t = (k, v) => { let s = TL.scherm(T, taal)[k]; if (s == null) s = T.nl[k]; if (typeof s === "string" && v) Object.keys(v).forEach((x) => { s = s.replace("{" + x + "}", v[x]); }); return s; };
+  const lab = (o) => TL.label(o, taal);
   const euro = (x) => "€ " + x.toLocaleString(taal === "en" ? "en-GB" : "nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   // ── taal ───────────────────────────────────────────────────────────────────────────────────────
   function begintaal() {
     const u = new URLSearchParams(location.search);
-    const q = u.get("taal") || u.get("lang") || (navigator.language || "nl").slice(0, 2);
-    return T[q] ? q : "nl";
+    return TL.begin(u.get("taal") || u.get("lang"));
   }
   function vasteTeksten() {
     document.documentElement.lang = taal;
     document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.getAttribute("data-t")); });
-    $("taal-code").textContent = taal.toUpperCase();
+    $("taal-code").textContent = taal.toUpperCase(); TL.noot(taal);
   }
   function taalMenu() {
     const m = $("taal-menu");
@@ -110,7 +111,7 @@
       const b = el("button", c === taal ? "actief" : "");
       b.type = "button";
       b.append(el("span", "taal-code", c.toUpperCase()), n);
-      b.onclick = () => { taal = c; m.hidden = true; vasteTeksten(); taalMenu(); teken(); };
+      b.onclick = async () => { m.hidden = true; await TL.laad(c); taal = c; vasteTeksten(); taalMenu(); teken(); };
       m.append(b);
     });
   }
@@ -1031,7 +1032,7 @@
 
   // ── start ──────────────────────────────────────────────────────────────────────────────────────
   async function start() {
-    taal = begintaal();
+    const eerste = begintaal(); await TL.laad(eerste); taal = eerste;
     vasteTeksten();
     taalMenu();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
