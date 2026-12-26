@@ -43,6 +43,8 @@
       knop: "Offerte aanvragen", bezig: "Bezig met versturen…", bedankt: "Bedankt!",
       bedanktTekst: "Uw aanvraag is verstuurd (referentie {r}). U ontvangt zo snel mogelijk een offerte van ons.",
       mislukt: "Versturen is niet gelukt", mailtoKnop: "Aanvraag mailen", stap: "Stap", groepen: "Soort meter",
+      pastNietBij: "Past niet bij: {x}", bereikLaag: "Te klein voor uw drukverschil", bereikAdvies: "Blauw omrand: past bij uw drukverschil.",
+      weetNiet: "Weet ik niet",
       situatie: "Uw situatie", situatieUitleg: "Met uw antwoorden zoeken wij de beste meter. Weet u iets niet, sla het dan over.", toonAdvies: "Toon ons advies", signaalNiet: "Past niet bij het gekozen signaal", geenPast: "Geen enkel model past bij al uw antwoorden. Laat een van deze antwoorden weg:", modelNiet: "De {m} past niet bij al uw antwoorden. Dit zijn de modellen die wel passen.", geenModel: "Nog geen meter, of onbekend", neem: "Overnemen", kTemp: "Temperatuur", kVac: "Vacuüm mogelijk", kEx: "Explosiegevaar", kApp: "Toepassing",
       werkdruk: "Werkdruk", uitlegMeet: "Wat wordt gemeten", uitlegBereik: "Bereik", uitlegAdvies: "Advies", nietAtex: "Niet ATEX-gecertificeerd", nietDiv: "Geen Class I Div. 1/2-uitvoering", watBetekent: "Wat betekent dit?", hulpEigenWaarde: "Eigen waarde, bijv. 1,6", hulpPassen: "van de {m} modellen passen", hulpWeetModel: "Ik weet het model al: toon alle modellen", hulpStart: "Hulp nodig bij het kiezen? Start de keuzehulp", hulpPast: "Past bij uw antwoorden", hulpOverig: "Overige modellen", uitlegTitel: "Toepassingen en uitleg", uitlegModellen: "Geschikte modellen:", uitlegKies: "Start de keuzehulp met deze toepassing", sluiten: "Sluiten", werkdrukTeLaag: "Werkdruk lager dan uw systeemdruk", hulpDp: "Uw opgave in de keuzehulp: drukverschil {w}", bereikVast: "Kies het meetbereik (driekleurige wijzerplaat: groen, geel, rood).", bereik555: "Kies het meetbereik. De kleurgrenzen staan erbij (groen = schoon, geel = vervangen, rood = vervuild).", kleuren: "groen {g} · geel {y} · rood {r} PSID", bereikUitleg2: "Kies de eenheid en daarna een standaard meetbereik uit het Mid-West-prijsboek.", eenheid: "Eenheid", standaardBereiken: "Standaard meetbereiken", tweezijdigNaam: "Tweezijdig (±)", dubbelNaam: "Dubbele schaal", anderBereik: "Ander bereik", biNoot: "Tweezijdige bereiken zijn alleen mogelijk met een tweezijdige wijzerplaat (kies die bij Wijzerplaat).", afwijkendNoot: "Een afwijkend bereik (of schaal, kleuren, logo) maakt Mid-West op maat: prijs en levertijd op aanvraag.", customNoot: "Ander bereik, dubbele schaal, kleurvlakken of uw logo op de wijzerplaat zijn op aanvraag mogelijk (custom dial).", afwijkend: "afwijkend bereik, op aanvraag", geenMeerprijs: "geen meerprijs", voorraadTitel: "Uit voorraad leverbaar", voorraadIntro: "Deze Mid-West-meter(s) hebben wij op voorraad en zijn mogelijk ook geschikt:", gelijk: "Precies dezelfde uitvoering.", verschil: "Verschillen met uw keuze:", inPlaats: "in plaats van", extraOptie: "extra", mistOptie: "zonder", stuks: "op voorraad", bekijk: "Bekijk artikel", bereikArtikel: "Meetbereik", datablad: "Datablad (pdf) met alle maten en gegevens", nauwkeurigheid: "Nauwkeurigheid", bereik: "Meetbereik", meetbereik: "Meetbereik", schakelaar: "Schakelaar",
     },
@@ -66,6 +68,8 @@
       knop: "Request quotation", bezig: "Sending…", bedankt: "Thank you!",
       bedanktTekst: "Your request has been sent (reference {r}). You will receive a quotation from us as soon as possible.",
       mislukt: "Sending failed", mailtoKnop: "Mail request", stap: "Step", groepen: "Gauge type",
+      pastNietBij: "Does not match: {x}", bereikLaag: "Too small for your differential pressure", bereikAdvies: "Blue outline: suits your differential pressure.",
+      weetNiet: "I do not know",
       situatie: "Your situation", situatieUitleg: "Your answers help us find the best gauge. If you do not know something, just skip it.", toonAdvies: "Show our advice", signaalNiet: "Does not match the chosen signal", geenPast: "No model matches all your answers. Leave out one of these answers:", modelNiet: "The {m} does not match all your answers. These models do.", geenModel: "No gauge yet, or unknown", neem: "Apply", kTemp: "Temperature", kVac: "Vacuum possible", kEx: "Hazardous area", kApp: "Application",
       werkdruk: "Working pressure", uitlegMeet: "What is measured", uitlegBereik: "Range", uitlegAdvies: "Recommendation", nietAtex: "Not ATEX certified", nietDiv: "No Class I Div. 1/2 version", watBetekent: "What does this mean?", hulpEigenWaarde: "Own value, e.g. 25", hulpPassen: "of the {m} models fit", hulpWeetModel: "I know the model: show all models", hulpStart: "Need help choosing? Start the guided finder", hulpPast: "Fits your answers", hulpOverig: "Other models", uitlegTitel: "Applications and explanation", uitlegModellen: "Suitable models:", uitlegKies: "Start the guided finder with this application", sluiten: "Close", werkdrukTeLaag: "Working pressure below your system pressure", hulpDp: "Your answer in the finder: differential {w}", bereikVast: "Choose the range (three-color dial: green, yellow, red).", bereik555: "Choose the range. The colour bands are shown (green = clean, yellow = change, red = dirty).", kleuren: "green {g} · yellow {y} · red {r} PSID", bereikUitleg2: "Choose the unit and then a standard range from the Mid-West price book.", eenheid: "Unit", standaardBereiken: "Standard ranges", tweezijdigNaam: "Bi-directional (±)", dubbelNaam: "Dual scale", anderBereik: "Other range", biNoot: "Bi-directional ranges require a bi-directional dial (choose it under Dial).", afwijkendNoot: "Mid-West makes a non-standard range (or scale, colours, logo) to order: price and lead time on request.", customNoot: "Other ranges, dual scales, colour bands or your logo on the dial are available on request (custom dial).", afwijkend: "non-standard range, on request", geenMeerprijs: "no extra charge", voorraadTitel: "Available from stock", voorraadIntro: "We have these Mid-West gauge(s) in stock; they may also suit your application:", gelijk: "Exactly the same version.", verschil: "Differences from your choice:", inPlaats: "instead of", extraOptie: "extra", mistOptie: "without", stuks: "in stock", bekijk: "View item", bereikArtikel: "Range", datablad: "Data sheet (pdf) with all dimensions and data", nauwkeurigheid: "Accuracy", bereik: "Range", meetbereik: "Range", schakelaar: "Switch",
     },
@@ -89,6 +93,8 @@
       knop: "Angebot anfordern", bezig: "Wird gesendet…", bedankt: "Vielen Dank!",
       bedanktTekst: "Ihre Anfrage wurde gesendet (Referenz {r}). Sie erhalten schnellstmöglich ein Angebot von uns.",
       mislukt: "Senden fehlgeschlagen", mailtoKnop: "Anfrage mailen", stap: "Schritt", groepen: "Manometertyp",
+      pastNietBij: "Passt nicht zu: {x}", bereikLaag: "Zu klein für Ihren Differenzdruck", bereikAdvies: "Blau umrandet: passt zu Ihrem Differenzdruck.",
+      weetNiet: "Weiß ich nicht",
       situatie: "Ihre Situation", situatieUitleg: "Mit Ihren Antworten finden wir das beste Messgerät. Was Sie nicht wissen, überspringen Sie einfach.", toonAdvies: "Unsere Empfehlung zeigen", signaalNiet: "Passt nicht zum gewählten Signal", geenPast: "Kein Modell passt zu allen Ihren Antworten. Lassen Sie eine dieser Antworten weg:", modelNiet: "Das {m} passt nicht zu allen Ihren Antworten. Diese Modelle passen.", geenModel: "Noch kein Messgerät oder unbekannt", neem: "Übernehmen", kTemp: "Temperatur", kVac: "Vakuum möglich", kEx: "Explosionsgefahr", kApp: "Anwendung",
       werkdruk: "Betriebsdruck", uitlegMeet: "Was gemessen wird", uitlegBereik: "Messbereich", uitlegAdvies: "Empfehlung", nietAtex: "Nicht ATEX-zertifiziert", nietDiv: "Keine Class I Div. 1/2-Ausführung", watBetekent: "Was bedeutet das?", hulpEigenWaarde: "Eigener Wert, z. B. 1,6", hulpPassen: "der {m} Modelle passen", hulpWeetModel: "Ich kenne das Modell: alle Modelle anzeigen", hulpStart: "Hilfe bei der Auswahl? Auswahlhilfe starten", hulpPast: "Passt zu Ihren Antworten", hulpOverig: "Weitere Modelle", uitlegTitel: "Anwendungen und Erklärung", uitlegModellen: "Geeignete Modelle:", uitlegKies: "Auswahlhilfe mit dieser Anwendung starten", sluiten: "Schließen", werkdrukTeLaag: "Betriebsdruck unter Ihrem Systemdruck", hulpDp: "Ihre Angabe in der Auswahlhilfe: Differenzdruck {w}", bereikVast: "Wählen Sie den Messbereich (dreifarbiges Zifferblatt: grün, gelb, rot).", bereik555: "Wählen Sie den Messbereich. Die Farbbereiche stehen dabei (grün = sauber, gelb = wechseln, rot = verschmutzt).", kleuren: "grün {g} · gelb {y} · rot {r} PSID", bereikUitleg2: "Wählen Sie die Einheit und dann einen Standard-Messbereich aus dem Mid-West-Preisbuch.", eenheid: "Einheit", standaardBereiken: "Standard-Messbereiche", tweezijdigNaam: "Zweiseitig (±)", dubbelNaam: "Doppelskala", anderBereik: "Anderer Bereich", biNoot: "Zweiseitige Bereiche nur mit zweiseitigem Zifferblatt (unter Zifferblatt wählen).", afwijkendNoot: "Einen abweichenden Bereich (oder Skala, Farben, Logo) fertigt Mid-West auf Bestellung: Preis und Lieferzeit auf Anfrage.", customNoot: "Andere Bereiche, Doppelskalen, Farbfelder oder Ihr Logo auf dem Zifferblatt sind auf Anfrage möglich (Custom Dial).", afwijkend: "abweichender Bereich, auf Anfrage", geenMeerprijs: "kein Aufpreis", voorraadTitel: "Ab Lager lieferbar", voorraadIntro: "Diese Mid-West-Manometer haben wir auf Lager; sie sind eventuell auch geeignet:", gelijk: "Genau dieselbe Ausführung.", verschil: "Unterschiede zu Ihrer Auswahl:", inPlaats: "statt", extraOptie: "zusätzlich", mistOptie: "ohne", stuks: "auf Lager", bekijk: "Artikel ansehen", bereikArtikel: "Messbereich", datablad: "Datenblatt (pdf) mit allen Maßen und Daten", nauwkeurigheid: "Genauigkeit", bereik: "Messbereich", meetbereik: "Messbereich", schakelaar: "Schalter",
     },
@@ -328,7 +334,7 @@
     if (key === "model") tekenModellen(doos);
     else if (key === "bereik") tekenBereik(doos);
     else if (key === "klaar") tekenKlaar(doos);
-    else tekenSegment(doos, seg(key));
+    else { tekenSegment(doos, seg(key)); X.vast(doos, () => { stapNr = 0; hulp.open = true; teken(); }); }
     if (melding) { doos.prepend(el("p", "let-op", melding)); melding = ""; }
     if (samen) samen.naTeken();
   }
@@ -395,7 +401,7 @@
     const modelKaart = (m, ander) => {
       doos.append(kaart("Mid-West " + m.id, lab(m.toepassing), model && model.id === m.id, () => kiesModel(m),
         { media: m.foto, meta: lab(m.bereik) + " · " + lab(m.nauwkeurigheid) +
-          ((data.voorraad || []).some((v) => v.code.slice(0, 3) === m.id) ? " · " + t("voorraadTitel").toLowerCase() : "") }));
+          ((data.voorraad || []).some((v) => v.code.slice(0, 3) === m.id) ? " · " + t("voorraadTitel").toLowerCase() : ""), blok: ander ? pastNiet(m) : "" }));
       if (ander) doos.lastChild.classList.add("hulp-ander");
     };
     const actief = hulpActief();
@@ -415,6 +421,10 @@
       }
     }
   }
+  function pastNiet(m) {               // welk antwoord sluit dit model uit? Een expert zegt dat erbij (Frank 26-12)
+    const l = HULP_SCHERM.map(vraagVan).filter((v) => v && hulp.antw[v.key] != null && hulpPast(m, v.key)), alle = HULP_SCHERM.map(vraagVan).filter((v) => v && hulp.antw[v.key] != null);
+    return t("pastNietBij", { x: (l.length ? l : alle).map(hulpTekst).join(", ") });
+  }
   function kiesModel(m) {
     if (!model || model.id !== m.id) { model = m; keuzes = {}; vulStandaard(); eisenVooraf(); }
     hulp.open = false; volgende();
@@ -422,7 +432,7 @@
   function eisenVooraf() {
     (hulp.antw.eisen || []).forEach((e) => ((model.eisen || {})[e] || []).slice(0, 1).forEach((sc) => {
       const [sec, code] = sc.split(":");
-      if (sec === "o") { keuzes.o = keuzes.o || new Set(); keuzes.o.add(code); }
+      if (sec === "o" && optieVan("o", code)) { keuzes.o = keuzes.o || new Set(); keuzes.o.add(code); }
     }));
     const l = e1Vrij(); if (signaal().length && l.length === 1) { keuzes.e1 = l[0].code; vulEnig(); }      // gekozen signaal: maar een mogelijkheid, dus al ingevuld
   }
@@ -444,6 +454,10 @@
     const omg = hulp.antw.omgeving, eis = (model.eisen || {})[omg];
     if (sec === "e1" && (omg === "atex" || omg === "div") && o.code !== "O" && !(eis || []).includes("e1:" + o.code))
       return omg === "atex" ? t("nietAtex") : t("nietDiv");
+    // een eis die in deze stap wordt ingevuld (dubbele schaal, IP65/66): alleen de uitvoeringen die eraan voldoen
+    const mist = (hulp.antw.eisen || []).find((q) => { const l = (model.eisen || {})[q] || []; return l.length && l.every((x) => x.startsWith(sec + ":")) && sec !== "o" && o.code !== "O" && !l.includes(sec + ":" + o.code); });
+    if (mist) return t("pastNietBij", { x: lab(vraagVan("eisen").opties.find((q) => q.v === mist).label) });
+    if (sec === "md_mat" && (hulp.antw.eisen || []).includes("tweezijdig") && !((model.eisen || {}).tweezijdig || []).some((x) => x.startsWith("md_dial:") && model.geldigMd.includes(o.code + x.slice(8)))) return t("pastNietBij", { x: lab(vraagVan("eisen").opties.find((q) => q.v === "tweezijdig").label) });      // geen tweezijdige wijzerplaat bij dit huis
     if (sec === "e1" && signaal().length && !signaal().includes(e1Soort(o))) return t("signaalNiet");
     if (sec !== "md_mat" || !hulp.antw.mwp) return "";
     const m = /([\d,]+)\s*PSIG/i.exec(o.label.en || "");
@@ -536,13 +550,14 @@
     const g = groepen.find((x) => x.id === keuzes.bereikEenheid);
     if (g) {
       if (g.alleenBi && !isTweezijdig()) doos.append(el("p", "prijs-noot", t("biNoot")));
-      const lijst = el("div", "bereik-suggesties");
+      const lijst = el("div", "bereik-suggesties"); let tip = false;
       g.lijst.forEach((r) => {
-        const k = el("button", keuzes.bereik === r && !keuzes.bereikAfwijkend ? "actief" : "", getal(r)); k.type = "button";
+        const k = el("button", keuzes.bereik === r && !keuzes.bereikAfwijkend ? "actief" : "", getal(r)), dp = hulp.antw.dp, eind = dp ? eindbereik(r) : null; k.type = "button";
+        if (eind) { const lo = dp.psi != null ? dp.psi : dp.lo, hi = dp.psi != null ? dp.psi * 3 : dp.hi; if (lo != null && eind < lo * 0.99) { k.disabled = true; k.title = t("bereikLaag"); } else if (hi == null || eind <= hi * 1.1) { k.classList.add("bereik-past"); tip = true; } }
         k.onclick = () => { keuzes.bereik = r; keuzes.bereikAfwijkend = false; volgende(); };
         lijst.append(k);
       });
-      doos.append(el("div", "groep", t("standaardBereiken")), lijst);
+      doos.append(el("div", "groep", t("standaardBereiken")), lijst); if (tip) doos.append(el("p", "prijs-noot", t("bereikAdvies")));
     } else {
       const inv = el("input", "form-invoer bereik-invoer");
       inv.type = "text"; inv.placeholder = t("bereikPh"); inv.value = keuzes.bereikAfwijkend ? keuzes.bereik || "" : "";
@@ -565,7 +580,7 @@
       const oms = c.groen ? t("kleuren", { g: getal(c.groen), y: getal(c.geel), r: getal(c.rood) }) : "";
       doos.append(kaart(titel, oms, keuzes.bereikCode === c.bereik, () => {
         keuzes.bereikCode = c.bereik; keuzes.bereik = titel; keuzes.bereikAfwijkend = false; volgende();
-      }, { meerprijs: S.toonPrijs ? euro(c.verkoop) : "" }));
+      }, { meerprijs: S.toonPrijs ? euro(c.verkoop) : "", blok: hulp.antw.dp && psid < (hulp.antw.dp.psi != null ? hulp.antw.dp.psi : hulp.antw.dp.lo || 0) * 0.99 ? t("bereikLaag") : "" }));
     });
     doos.append(el("p", "prijs-noot", t("customNoot")));
   }
@@ -573,7 +588,7 @@
     const rijen = [[t("model"), "Mid-West " + model.id + " — " + lab(model.soortNaam)]];
     model.segmenten.forEach((s) => {
       if (s.key === "o") {
-        const os = Array.from(keuzes.o || []).sort().map((c) => lab(optieVan("o", c).label));
+        const os = Array.from(keuzes.o || []).sort().filter((c) => optieVan("o", c)).map((c) => lab(optieVan("o", c).label));
         rijen.push([lab(s.titel), os.length ? os.join("; ") : t("geenOpties")]);
       } else if (keuzes[s.key] && !(s.key !== "e1" && s.key.startsWith("e") && keuzes.e1 === "O")) {
         const o = optieVan(s.key, keuzes[s.key]);
@@ -586,11 +601,52 @@
     if (keuzes.bereik) rijen.push([t("meetbereik"), getal(keuzes.bereik) + (keuzes.bereikAfwijkend ? " (" + t("afwijkend") + ")" : "")]);
     return rijen;
   }
+  // ── technische eindcontrole (Frank 26-12): alles nog een keer uit de regels van Mid-West en de antwoorden ──
+  const C = window.EBORA_CONTROLE({ taal: () => taal });
+  function eindbereik(tekst) {         // eindwaarde van de schaal in PSI, of null
+    const m = /(\d+(?:[.,]\d+)?)\s*(psi|mbar|bar|kpa|inch|in\b|"|cm\s*h2o|mm\s*h2o)/i.exec(String(tekst || "")); if (!m) return null;
+    const e = m[2].toLowerCase().replace(/\s+/g, ""), f = e === "psi" ? 1 : e === "mbar" ? 0.0145038 : e === "bar" ? 14.5038 : e === "kpa" ? 0.145038 : e.startsWith("cm") ? 0.0142233 : e.startsWith("mm") ? 0.00142233 : 0.0361273;
+    return parseFloat(m[1].replace(",", ".")) * f;
+  }
+  function controle() {
+    const a = hulp.antw, uit = [], add = (soort, k, v, ga) => uit.push(C.punt(soort, k, v, ga)), naar = (k) => () => { stapNr = Math.max(0, stappen().indexOf(k)); teken(); }, sit = () => { stapNr = 0; hulp.open = true; teken(); };
+    const naam = (k) => { const o = optieVan(k, keuzes[k]); return o ? lab(o.label) : ""; }, mis = [], eisNaam = (q) => lab(vraagVan("eisen").opties.find((z) => z.v === q).label);
+    model.segmenten.filter((s) => s.key !== "o" && keuzes[s.key] && !(["e2", "e3"].includes(s.key) && (keuzes.e1 || "O") === "O")).forEach((s) => { const o = optieVan(s.key, keuzes[s.key]); if (!o || blokkade(s.key, o)) mis.push([s.key, lab(s.titel) + " (" + naam(s.key) + ")"]); });
+    Array.from(keuzes.o || []).forEach((c) => { const o = optieVan("o", c); if (!o || blokkade("o", o)) mis.push(["o", o ? lab(o.label) : c]); });
+    mis.forEach(([k, x]) => add("fout", "combiFout", { x }, naar(k))); if (!mis.length) add("ok", "combi");
+    stappen().slice(1, -1).filter((k) => !["o", "bereik"].includes(k) && !gekozen(k)).forEach((k) => add("fout", "openStap", { x: lab(data.stapTitel[k] || seg(k).titel) }, naar(k)));
+    // werkdruk van dit huis
+    const barT = (psi) => bar(psi) + " bar", m = /([\d,]+)\s*PSIG/i.exec((optieVan("md_mat", keuzes.md_mat) || { label: {} }).label.en || ""), huis = m ? parseFloat(m[1].replace(/,/g, "")) : (model.finder || {}).mwp;
+    if (huis) { if (!a.mwp) add("let", "drukOpen", { b: barT(huis) }, sit); else if (a.mwp.psi > huis * 1.001) add("fout", "drukFout", { a: barT(a.mwp.psi), b: barT(huis) }, seg("md_mat") ? naar("md_mat") : sit); else add("ok", "druk", { a: hulpTekst(vraagVan("mwp")), b: barT(huis) }); }
+    // temperatuur bij het gekozen signaal
+    const e1 = keuzes.e1 && optieVan("e1", keuzes.e1), srt = e1 ? e1Soort(e1) : "indicating", g = (model.finder || {}).temp, tMax = g ? g[srt === "transmitter" ? 2 : /^switch/.test(srt) ? 1 : 0] : 0;
+    if (tMax) { if (!a.temp) add("let", "tempOpen", { b: tMax + " °C" }, sit); else if (teWarm(model, srt)) add("let", "tempKoel", { b: tMax + " °C" }); else add("ok", "temp", { a: hulpTekst(vraagVan("temp")) }); }
+    if (!a.med) add("let", "productOpen", {}, sit);
+    else {
+      const p = X.inZin(a.med), l = ["md_mat", "s"].filter((k) => keuzes[k]).map((k) => [bestendig(optieVan(k, keuzes[k])), naam(k), k]).concat(model.huis ? [[huisCijfer(model), "Mid-West " + model.id, null]] : []).filter((x) => x[0] != null), min = l.filter((x) => x[0] < 2);
+      min.forEach(([c, x, k]) => add(c ? "let" : "fout", c ? "productMits" : "productFout", { x, m: p }, k ? naar(k) : null)); if (l.length && !min.length) add("ok", "product", { m: p });
+      if (a.med === "zuurstof" && !(a.eisen || []).includes("zuurstof") && !((model.eisen || {}).zuurstof || []).some((sc) => (keuzes.o || new Set()).has(sc.split(":")[1]))) add("fout", "eisFout", { x: eisNaam("zuurstof") }, naar("o"));
+    }
+    if (a.vac === "ja") add("let", "vacuumLet"); else if (!a.vac) add("let", "vacuumOpen", {}, sit);
+    const sNaam = (w) => lab(vraagVan("out").opties.find((q) => q.v === w).label), sOk = !signaal().length || signaal().includes(srt); add(sOk ? "ok" : "fout", sOk ? "signaal" : "signaalFout", { a: sNaam(srt), b: signaal().map(sNaam).join(" / ") }, seg("e1") ? naar("e1") : sit);
+    if (["atex", "div"].includes(a.omgeving)) { const ok = srt === "indicating" || e1Kan(model, e1); add(ok ? "ok" : "fout", ok ? "ex" : "exFout", {}, seg("e1") ? naar("e1") : sit); } else if (!a.omgeving && srt !== "indicating") add("let", "exOpen", {}, sit);
+    // meetbereik tegen het gevraagde drukverschil
+    const eind = eindbereik(keuzes.bereik);
+    if (!keuzes.bereik) add("let", "bereikOpen", {}, naar("bereik"));
+    else if (a.dp && eind) {
+      const lo = a.dp.psi != null ? a.dp.psi : a.dp.lo, hi = a.dp.psi != null ? a.dp.psi * 3 : a.dp.hi != null ? a.dp.hi * 1.6 : null, uitslag = lo != null && eind < lo * 0.99 ? ["fout", "bereikKlein"] : hi != null && eind > hi ? ["let", "bereikGroot"] : ["ok", "bereik"];
+      add(uitslag[0], uitslag[1], { a: getal(keuzes.bereik), b: hulpTekst(vraagVan("dp")) }, naar("bereik"));
+    }
+    (a.eisen || []).forEach((q) => { const lijst = (model.eisen || {})[q]; if (q === "ip66" && srt === "indicating") return; const ok = !!lijst && !lijst.length || (lijst || []).some((sc) => { const [sec, c] = sc.split(":"); return sec === "o" ? !!keuzes.o && keuzes.o.has(c) : keuzes[sec] === c; }); add(ok ? "ok" : "fout", ok ? "eis" : "eisFout", { x: eisNaam(q) }, naar("o")); });
+    const p = prijs(); if (!p || p.aanvraag) add("let", "prijsOpen");
+    return uit;
+  }
+  const controleNl = () => { const oud = taal; taal = "nl"; try { return C.regels(controle()); } finally { taal = oud; } };
   function tekenKlaar(doos) {
     $("stap-titel").textContent = t("configuratie");
     doos.className = "laatste-stap";
     const kaartS = el("div", "samenvatting-kaart");
-    kaartS.append(el("h3", null, t("bestelcode") + ": " + code()));
+    kaartS.append(el("h3", null, t("bestelcode") + ": " + code()), C.kaart(controle()));
     const ul = el("ul", "samenvatting-lijst");
     samenvatting().forEach(([k, v]) => { const li = el("li", "samenvatting-item"); li.append(el("span", "samenvatting-label", k), el("span", "samenvatting-waarde", v)); ul.append(li); });
     kaartS.append(ul);
@@ -684,7 +740,7 @@
   const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // scherm en offerte: configurator_samen/intern.js (alleen lokaal)
     S, lab, prijs: true, levertijd: "7", sleutel: () => code() + "|" + (keuzes.bereik || ""),
     body: () => ({ code: code(), bereik: keuzes.bereik || "", model: model.id }),
-    offerte: () => ({ code: code() + (keuzes.bereik ? " " + keuzes.bereik : ""), samenvatting: samenvatting(), gesprek: samen ? samen.gesprek() : [] }),
+    offerte: () => ({ code: code() + (keuzes.bereik ? " " + keuzes.bereik : ""), samenvatting: samenvatting().concat(controleNl().map((x) => ["Technische controle", x])), gesprek: samen ? samen.gesprek() : [] }),
     bestaand: () => { const w = model.vast && data.webshop[code()]; return w ? { product_id: w.id, artikelcode: w.code } : null; },
     uitleg: () => "Maakt een nieuw Mid-West-artikel aan met het eerste vrije artikelnummer: bestelcode en meetbereik, prijs 2027, leverancier Mid-West, foto, datablad, teksten NL/EN/DE en kenmerken." + (keuzes.bereik ? "" : " Tip: vul bij Meetbereik het bereik in, dat komt in de artikelnaam."),
     pdfMap: "Dashboard\\Midwest\\Configuraties bij offertes",
@@ -715,6 +771,7 @@
     if (heet) r.push("LET OP: product is warmer dan de meter mag worden (" + heet + " °C). Koelende leiding nodig, bij Mid-West navragen.");
     if (hulp.antw.vac === "ja") r.push("LET OP: er kan vacuüm ontstaan. Bij Mid-West navragen of deze meter daartegen kan.");
     r.push("Prijs " + data.prijsjaar + ": " + (p && !p.aanvraag ? euro(p.bedrag) + " excl. btw (Ebora-verkoopprijs)" : "op aanvraag"));
+    r.push("", "Technische controle:", ...controleNl().map((x) => "- " + x), "");
     r.push("Referentie: " + maakKenmerk());
     if (data.webshop[code()]) r.push("Staat in de webshop: artikel " + data.webshop[code()].code);
     r.push("", "Aantal: " + (c.aantal || "1"), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "),
@@ -822,6 +879,8 @@
   const bestendig = (o) => { const p = hulp.antw.med; if (!p || !o.mat || !o.mat.length) return null; const l = o.mat.map((m) => X.oordeel(p, m)).filter((x) => x != null); return l.length ? Math.min(...l) : null; };
   const matOpties = (m, sec) => { const s = m.segmenten.find((x) => x.key === sec); return s ? s.opties.filter((o) => o.mat && o.mat.length) : []; };
   const huisCijfer = (m) => (m.huis ? bestendig({ mat: m.huis }) : null);      // model zonder keuze van het huis (555A)
+  const huisDruk = (o) => { const x = /([\d,]+)\s*PSIG/i.exec(o.label.en || ""); return x ? parseFloat(x[1].replace(/,/g, "")) : Infinity; };
+  const drukKan = (m) => { const l = (m.segmenten.find((x) => x.key === "md_mat") || { opties: [] }).opties, w = hulp.antw.mwp; return !w || !l.length || l.some((o) => huisDruk(o) >= w.psi * 0.999 && bestendig(o) !== 0); };
   const matKan = (m) => huisCijfer(m) !== 0 && ["md_mat", "s"].every((sec) => { const l = matOpties(m, sec); return !l.length || l.some((o) => bestendig(o) !== 0); });
   function besteOpties(m, sec) {       // de opties die het best tegen het product kunnen, [] als het product niet bekend is
     if (!hulp.antw.med) return [];
@@ -858,7 +917,7 @@
       if (a.med === "zuurstof") x.vw.push(at("o2"));
       if (med && med.brandbaar && !a.omgeving) x.vw.push(at("brand", { m: X.naam(a.med) }));
       // volgorde: goedkoper eerst, tenzij het product alleen onder voorwaarden kan of de uitvoering zwaarder is dan nodig
-      x.deel = [["prijs", x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8, x.p ? "" : at("aPrijs")], ["heet", heet ? (signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1) : 0, at("aWarm", { n: heet })], ["mits", mits, a.med ? at("aMits", { m: X.inZin(a.med) }) : ""],
+      x.deel = [["prijs", x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8, x.p ? "" : at("aPrijs")], ["sep", overgeslagen.has("sep") && a.sep == null && f.sep === false ? 0.01 : 0, at("zuiger")], ["heet", heet ? (signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1) : 0, at("aWarm", { n: heet })], ["mits", mits, a.med ? at("aMits", { m: X.inZin(a.med) }) : ""],
         ["ex", f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0, at("aEx")], ["flow", a.app === "flow" && !(f.acc <= 1) ? 0.4 : 0, at("aFlow")], ["tank", a.app === "tank" && !["114", "115", "116"].includes(x.m.id) ? 0.4 : 0, at("aTank")]];
       x.straf = X.som(x.deel);      // alleen techniek en prijs, voorraad telt niet mee (Frank 26-12)
     });
@@ -888,11 +947,30 @@
     const d = delenVan(v.code), n = staatNu();
     zetStaat(Object.assign(n, { m: v.code.slice(0, 3), k: ["md_mat", "md_dial", "s", "c", "e1", "e2", "e3"].filter((s) => d[s]).map((s) => [s, d[s]]), o: d.o, b: v.psi ? "0-" + v.psi + " PSID" : null, a: !!v.psi, e: v.psi ? "anders" : "", p: "klaar", h: [0, false, n.h[2]] }));
   }
+  // gelijke stand: de open vraag die het meeste onderscheid maakt (Frank 26-12)
+  const overgeslagen = new Set();      // "Weet ik niet" op het adviesscherm: niet nog eens vragen
+  function verschilBlok(l) {
+    const a = hulp.antw, n = l.filter((x, i) => !i || x.top).length, weetNiet = () => ["?", t("weetNiet"), false], mist = ["medium", "temp", "mwp", "dp", "out"].map(vraagVan).find((q) => q && a[q.key] == null && !overgeslagen.has(q.key));
+    if (mist) {                        // eerst wat een expert altijd wil weten
+      const k = mist.key, kies = (i) => { if (i === "?") overgeslagen.add(k); else a[k] = mist.soort === "maat" ? maat(mist.snel[i]) : mist.meer ? [mist.opties[i].v] : mist.opties[i].v; teken(); };
+      const volg = k === "out" ? [0, 1, 3, 2] : (mist.snel || mist.opties).map((_, i) => i);
+      const v = vraagBlok("h-" + k, volg.filter((i) => { const oud = a[k]; a[k] = mist.soort === "maat" ? maat(mist.snel[i]) : mist.meer ? [mist.opties[i].v] : mist.opties[i].v; try { return passend().length; } finally { if (oud === undefined) delete a[k]; else a[k] = oud; } }).map((i) => [i, lab((mist.snel || mist.opties)[i].label), false]).concat([weetNiet()]), kies);
+      if (k === "medium") v.insertBefore(X.zoekvak(null, (id) => { a.med = id; a.medium = X.medium(id).groep; teken(); }), v.lastChild);
+      v.eerst = true; return v;
+    }
+    if (n < 2) return null;
+    const kan = HULP_SCHERM.map(vraagVan).filter((v) => v && v.key !== "medium" && a[v.key] == null && !overgeslagen.has(v.key)), wa = (v, i) => (v.soort === "maat" ? maat(v.snel[i]) : v.meer ? [v.opties[i].v] : v.opties[i].v);
+    const met = (v, i, doe) => { a[v.key] = wa(v, i); try { return doe(); } finally { delete a[v.key]; } }, zoek = (k) => kan.find((v) => v.key === k), groep = l.slice(0, n).map((x) => x.m.id);
+    const b = X.verschilVraag(n, kan.map((v) => [v.key, (v.snel || v.opties).map((_, i) => i)]), (k, i) => met(zoek(k), i, () => { const u = adviesLijst().filter((x) => groep.includes(x.m.id)); return u.length ? u.filter((x) => X.evenGoed(x, u[0])).length : 0; }));
+    if (!b) return null;
+    const v = zoek(b.k), mag = b.opties.filter((i) => b.over[i] || met(v, i, () => passend().length));
+    return vraagBlok("h-" + b.k, mag.map((i) => [i, lab((v.snel || v.opties)[i].label), false]).concat([weetNiet()]), (i) => { if (i === "?") overgeslagen.add(b.k); else a[b.k] = wa(v, i); teken(); });
+  }
   function tekenAdvies(doos) {
     if (S.intern && window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.toon({ past: voorraadPast, kies: voorraadKies });
     const l = adviesLijst(); if (!l.length) return;
     X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw, achter: x.achter, top: x.top,
-      meta: lab(x.m.soortNaam) + " · " + lab(x.m.bereik) + (S.toonPrijs && x.p ? " · " + at("vanaf", { p: euro(x.p) }) : ""), kies: () => kiesModel(x.m) })));
+      meta: lab(x.m.soortNaam) + " · " + lab(x.m.bereik) + (S.toonPrijs && x.p ? " · " + at("vanaf", { p: euro(x.p) }) : ""), kies: () => kiesModel(x.m) })), verschilBlok(l));
     if (hulp.antw.med) doos.append(el("p", "prijs-noot", X.t("bron")));
   }
 
@@ -954,9 +1032,16 @@
   // Antwoorden staan los van de modelkeuzes; elke vraag is over te slaan. Modelkenmerken: model.finder (midwest_finder.json).
   const hulp = { vraag: 0, antw: {}, open: true };
   const vragen = () => (data.keuzehulp || {}).vragen || [];
+  // is er een complete uitvoering die aan alle antwoorden samen voldoet (huis, eisen en signaal tegelijk)? Anders loopt de klant later vast
+  function uitvoerbaar(m) {
+    if (m.vast || !m.segmenten.some((x) => x.key === "md_mat")) return true;
+    const oud = [model, keuzes]; model = m; keuzes = {};
+    try { eisenVooraf(); const o = keuzes.o; return seg("md_mat").opties.some((x) => { keuzes = { o }; if (blokkade("md_mat", x) || werkdrukBlok("md_mat", x)) return false; keuzes.md_mat = x.code; return !seg("e1") || !signaal().length && !["atex", "div"].includes(hulp.antw.omgeving) || e1Vrij().some((y) => !werkdrukBlok("e1", y)); }); } finally { [model, keuzes] = oud; }
+  }
   function hulpPast(m, zonder) {
     const f = m.finder;
     if (!f) return true;
+    if (!zonder && !uitvoerbaar(m)) return false;
     const a = hulp.antw;
     if (zonder !== "app" && a.app && a.app !== "other" && !f.apps.includes(a.app)) return false;
     if (zonder !== "sep" && a.sep === "yes" && !f.sep) return false;
@@ -964,9 +1049,9 @@
     if (zonder !== "medium" && !a.med && a.medium === "agressief" && !f.body.some((b) => /stainless|monel/.test(b))) return false;
     if (zonder !== "dp" && a.dp) {
       const lo = a.dp.lo != null ? a.dp.lo : a.dp.psi, hi = a.dp.hi != null ? a.dp.hi : a.dp.psi;
-      if ((hi != null && f.dpMin > hi) || (lo != null && f.dpMax < lo)) return false;
+      if ((hi != null && f.dpMin > hi) || (lo != null && (a.dp.psi != null ? f.dpMax < lo : f.dpMax <= lo))) return false;
     }
-    if (zonder !== "mwp" && a.mwp && f.mwp < a.mwp.psi * 0.999) return false;
+    if (zonder !== "mwp" && a.mwp && (f.mwp < a.mwp.psi * 0.999 || zonder !== "medium" && !drukKan(m))) return false;
     if (zonder !== "acc" && a.acc != null && f.acc > a.acc) return false;
     if (zonder !== "out" && signaal().length && !e1Van(m).some((o) => signaal().includes(e1Soort(o)) && (zonder === "omgeving" || e1Kan(m, o)))) return false;
     // ATEX / Div: geldt voor de elektriek; met alleen een wijzer (uitgang 'alleen aanwijzen') geen beperking
@@ -1196,7 +1281,7 @@
     vasteTeksten();
     taalMenu();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
-    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; teken(); };
+    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; overgeslagen.clear(); teken(); };
     $("uitleg-knop").onclick = () => { if ($("uitleg-paneel").hidden) toonUitleg(); else sluitUitleg(); };
     $("uitleg-sluit").onclick = sluitUitleg;
     $("terug").onclick = () => { stapNr = Math.max(0, stapNr - 1); teken(); };
