@@ -10,6 +10,18 @@
   // extra talen (Frans, Spaans, Italiaans, Pools): configurator_samen/talen.js; zonder dat bestand blijft het bij Nederlands, Engels en Duits
   const TL = window.EBORA_TALEN || { LIJST: {}, is: () => false, laad: () => Promise.resolve(), scherm: (T, x) => T[x] || T.nl, label: (o, x) => (o && (o[x] || o.nl || o.en)) || "", tekst: (x) => x, begin: (x) => (["nl", "en", "de"].includes(x) ? x : "en"), noot() {}, bel: () => "" };
   const TALEN = [["nl", "Nederlands"], ["en", "English"], ["de", "Deutsch"]].concat(Object.entries(TL.LIJST));
+  // teksten bij ons advies (Frank 26-12)
+  const AT = {
+    nl: { vanaf: "vanaf {p}", scheid: "Houdt beide kanten volledig gescheiden", nauw: "Heel nauwkeurig: ±{n}%", voorraad: "Uit voorraad leverbaar", zender: "Ook met schakelaar of 4-20 mA signaal", schakel: "Ook met schakelaar", atex: "Leverbaar voor een ATEX-zone", kleur: "In één oogopslag af te lezen: groen, geel, rood",
+      zuiger: "Er kan een klein beetje product langs de zuiger lopen", grof: "Minder nauwkeurig: ±{n}%", wijzer: "Alleen een wijzer, geen schakelaar of signaal", ex: "Explosieveilig gebouwd: duurder als dat niet nodig is", huis: "Kies als huis: {x}", dicht: "Kies als afdichting: {x}", o2: "Kies de optie voor zuurstof (zuurstofvrij gereinigd)",
+      brand: "{m} is brandbaar. Controleer of de meter in een ATEX-zone komt." },
+    en: { vanaf: "from {p}", scheid: "Keeps both sides completely separate", nauw: "Very accurate: ±{n}%", voorraad: "Available from stock", zender: "Also with a switch or 4-20 mA signal", schakel: "Also with a switch", atex: "Available for an ATEX zone", kleur: "Read at a glance: green, yellow, red",
+      zuiger: "A small amount of product can pass the piston", grof: "Less accurate: ±{n}%", wijzer: "Dial only, no switch or signal", ex: "Built explosion-proof: more expensive if that is not needed", huis: "Choose as body: {x}", dicht: "Choose as seal: {x}", o2: "Choose the option for oxygen (cleaned for oxygen service)",
+      brand: "{m} is flammable. Check whether the gauge will be in an ATEX zone." },
+    de: { vanaf: "ab {p}", scheid: "Hält beide Seiten vollständig getrennt", nauw: "Sehr genau: ±{n}%", voorraad: "Ab Lager lieferbar", zender: "Auch mit Schalter oder 4-20-mA-Signal", schakel: "Auch mit Schalter", atex: "Für eine ATEX-Zone lieferbar", kleur: "Auf einen Blick ablesbar: grün, gelb, rot",
+      zuiger: "Eine kleine Menge Produkt kann am Kolben vorbeiströmen", grof: "Weniger genau: ±{n}%", wijzer: "Nur ein Zeiger, kein Schalter oder Signal", ex: "Explosionsgeschützt gebaut: teurer, wenn das nicht nötig ist", huis: "Als Gehäuse wählen: {x}", dicht: "Als Dichtung wählen: {x}", o2: "Wählen Sie die Option für Sauerstoff (für Sauerstoff gereinigt)",
+      brand: "{m} ist entzündlich. Prüfen Sie, ob das Manometer in einer ATEX-Zone sitzt." },
+  };
   const T = {
     nl: {
       opnieuw: "Opnieuw beginnen", mailOns: "Vragen? Mail ons", distributeur: "Distributeur van", titel: "Drukverschilmeter-configurator",
@@ -307,6 +319,7 @@
     else if (key === "bereik") tekenBereik(doos);
     else if (key === "klaar") tekenKlaar(doos);
     else tekenSegment(doos, seg(key));
+    if (melding) { doos.prepend(el("p", "let-op", melding)); melding = ""; }
     if (samen) samen.naTeken();
   }
   function tekenStappen(st) {
@@ -367,6 +380,7 @@
     if (!model && hulp.open && vragen().length) return tekenHulp(doos);
     $("stap-titel").textContent = lab(data.stapTitel.model);
     if (vragen().length) hulpSamenvatting(doos);
+    if (!hulpActief()) doos.append(X.codeVak());
     doos.classList.add("raster-2");
     const modelKaart = (m, ander) => {
       doos.append(kaart("Mid-West " + m.id, lab(m.toepassing), model && model.id === m.id, () => kiesModel(m),
@@ -376,8 +390,8 @@
     };
     const actief = hulpActief();
     const ja = actief ? passend() : data.modellen;
-    if (actief) doos.append(el("div", "groep hulp-kop", t("hulpPast") + " (" + ja.length + ")"));
-    data.groepen.forEach((g) => {
+    if (actief) tekenAdvies(doos);
+    else data.groepen.forEach((g) => {
       const ms = ja.filter((m) => m.soort === g.id);
       if (!ms.length) return;
       doos.append(el("div", "groep", lab(g.naam)));
@@ -406,6 +420,7 @@
     model.segmenten.forEach((s) => { if (s.key !== "o" && s.key !== "e1" && s.opties.length === 1) keuzes[s.key] = s.opties[0].code; });
   }
   function werkdrukBlok(sec, o) {
+    if (hulp.antw.med && bestendig(o) === 0) return X.t("niet", { m: X.inZin(hulp.antw.med) });
     const omg = hulp.antw.omgeving, eis = (model.eisen || {})[omg];
     if (sec === "e1" && (omg === "atex" || omg === "div") && o.code !== "O" && !(eis || []).includes("e1:" + o.code))
       return omg === "atex" ? t("nietAtex") : t("nietDiv");
@@ -421,6 +436,7 @@
       uitleg.hidden = false; uitleg.textContent = t("meerKeuze");
       if (!keuzes.o) keuzes.o = new Set();
     }
+    const aanrader = ["md_mat", "s"].includes(s.key) ? adviesOptie(s.key) : "";
     s.opties.forEach((o) => {
       const blok = blokkade(s.key, o) ? t("alleenBij") : werkdrukBlok(s.key, o);
       const isGekozen = s.meer ? keuzes.o.has(o.code) : keuzes[s.key] === o.code;
@@ -428,6 +444,7 @@
       doos.append(kaart(lab(o.label), info, isGekozen, () => kies(s, o), { code: o.code === "O" ? "" : o.code, vinkje: s.meer,
         blok: isGekozen ? "" : blok, meerprijs: blok && !isGekozen ? "" : meerprijsTekst(s.key, o.code) }));
       if (s.meer) doos.lastChild.classList.add("meer");
+      const best = bestendig(o); if (best && !blok) doos.lastChild.querySelector(".details").append(el("div", "bestendig bestendig-" + best, (aanrader === o.code ? X.t("onsAdvies") + ": " : "") + X.t(best === 2 ? "goed" : "mits", { m: X.inZin(hulp.antw.med) })));
     });
     if (s.meer) {
       const v = el("button", "knop-verder", t("verder"));
@@ -543,6 +560,7 @@
       }
     });
     rijen.push([t("nauwkeurigheid"), lab(model.nauwkeurigheid)]);
+    if (hulp.antw.med) rijen.push([X.t("product"), X.naam(hulp.antw.med)]);
     if (keuzes.bereik) rijen.push([t("meetbereik"), getal(keuzes.bereik) + (keuzes.bereikAfwijkend ? " (" + t("afwijkend") + ")" : "")]);
     return rijen;
   }
@@ -582,6 +600,7 @@
       p2.append(a);
       kaartS.append(p2);
     }
+    kaartS.append(X.kenmerkRegel(maakKenmerk()));
     doos.append(kaartS, l4 && (!model.vast || data.webshop[code()]) ? l4.kaart() : aanvraagKaart());
   }
 
@@ -671,6 +690,7 @@
     samenvatting().forEach(([k, v]) => r.push(k + ": " + v));
     taal = oud;
     r.push("Prijs " + data.prijsjaar + ": " + (p && !p.aanvraag ? euro(p.bedrag) + " excl. btw (Ebora-verkoopprijs)" : "op aanvraag"));
+    r.push("Referentie: " + maakKenmerk());
     if (data.webshop[code()]) r.push("Staat in de webshop: artikel " + data.webshop[code()].code);
     r.push("", "Aantal: " + (c.aantal || "1"), "Aanhef: " + (c.aanhef || "-"), "Naam: " + [c.voornaam, c.achternaam].filter(Boolean).join(" "),
       "Land: " + (c.land || "-"), "Taal klant: " + taal.toUpperCase(), "Privacy-akkoord: " + (c.akkoord === "ja" ? "ja" : "nee"));
@@ -769,6 +789,112 @@
     window.addEventListener("load", meld);
   }
 
+  // ── ons advies, medium, referentie en bestelcode (Frank 26-12: zoals bij Dinel) ──
+  const X = window.EBORA_EXTRA({ taal: () => taal, prefix: "MD", tabel: { lijst: {}, bits: {} }, codePh: "142AA-00-O-O / MD-…", open: (x) => openInvoer(x) });
+  let melding = "";
+  const at = (k, v) => { let x = TL.scherm(AT, taal)[k]; Object.keys(v || {}).forEach((n) => { x = x.replace("{" + n + "}", v[n]); }); return x; };
+  // hoe goed kan dit huis of deze afdichting tegen het product: het zwakste materiaal telt (media_bestendig.py, indicatie van Ebora)
+  const bestendig = (o) => { const p = hulp.antw.med; if (!p || !o.mat || !o.mat.length) return null; const l = o.mat.map((m) => X.oordeel(p, m)).filter((x) => x != null); return l.length ? Math.min(...l) : null; };
+  const matOpties = (m, sec) => { const s = m.segmenten.find((x) => x.key === sec); return s ? s.opties.filter((o) => o.mat && o.mat.length) : []; };
+  const huisCijfer = (m) => (m.huis ? bestendig({ mat: m.huis }) : null);      // model zonder keuze van het huis (555A)
+  const matKan = (m) => huisCijfer(m) !== 0 && ["md_mat", "s"].every((sec) => { const l = matOpties(m, sec); return !l.length || l.some((o) => bestendig(o) !== 0); });
+  function besteOpties(m, sec) {       // de opties die het best tegen het product kunnen, [] als het product niet bekend is
+    if (!hulp.antw.med) return [];
+    const l = matOpties(m, sec), top = Math.max(-1, ...l.map((o) => bestendig(o) ?? -1)); return top > 0 ? l.filter((o) => bestendig(o) === top) : [];
+  }
+  function adviesOptie(sec) {          // code die wij aanraden in deze stap: standaard als die goed is, anders de eerste goede
+    const l = besteOpties(model, sec).filter((o) => !blokkade(sec, o) && !werkdrukBlok(sec, o)); if (!l.length) return "";
+    return (l.find((o) => o.code === (model.standaard || {})[sec]) || l[0]).code;
+  }
+  function vanafPrijs(m) {             // goedkoopste prijs van dit model met een geschikt huis en geschikte afdichting, zonder schakelaar
+    const oud = [model, keuzes]; model = m; keuzes = {};
+    try {
+      vulStandaard(); eisenVooraf();
+      ["md_mat", "s"].forEach((sec) => { const c = adviesOptie(sec); if (c) keuzes[sec] = c; });
+      if (m.vast) { const l = m.vast.filter((c) => vastPast(c, keuzes)).map((c) => c.verkoop).filter((x) => x > 0); return l.length ? Math.min(...l) : null; }
+      let k = aanvullen(keuzes);
+      if (!m.geldigMd.includes(k.md_mat + k.md_dial)) { const d = seg("md_dial").opties.find((o) => m.geldigMd.includes(k.md_mat + o.code)); if (d) k = Object.assign({}, k, { md_dial: d.code }); }
+      const p = prijsVan(Object.assign({}, k, { e1: "O", e2: undefined, e3: undefined })); return p.aanvraag ? null : p.bedrag;
+    } catch (e) { return null; } finally { [model, keuzes] = oud; }
+  }
+  function adviesLijst() {
+    const a = hulp.antw, l = passend().map((m) => ({ m, p: vanafPrijs(m), f: m.finder || {} })), goedkoop = Math.min(...l.map((x) => x.p || 1e9)), med = X.medium(a.med);
+    l.forEach((x) => {
+      const f = x.f, eis = x.m.eisen || {}, voorraad = (data.voorraad || []).some((v) => v.code.slice(0, 3) === x.m.id), pc = (n) => getal(String(n));
+      const kort = (o) => { const n = lab(o.label), i = n.lastIndexOf(", "); return i > 0 && /PSIG/i.test(n) ? n.slice(0, i) : n; };
+      x.plus = []; x.min = []; x.vw = [];
+      if (f.sep) x.plus.push(at("scheid")); if (f.acc <= 1) x.plus.push(at("nauw", { n: pc(f.acc) })); if (eis.driekleurig) x.plus.push(at("kleur"));
+      if (eis.atex && a.omgeving !== "nee") x.plus.unshift(at("atex")); if ((f.outputs || []).includes("transmitter")) x.plus.push(at("zender")); else if ((f.outputs || []).includes("switch")) x.plus.push(at("schakel")); if (voorraad) x.plus.push(at("voorraad"));
+      if (f.sep === false) x.min.push(at("zuiger")); if (f.acc >= 5) x.min.push(at("grof", { n: pc(f.acc) })); if ((f.outputs || []).length === 1) x.min.push(at("wijzer")); if (f.hazOnly && !["atex", "div"].includes(a.omgeving)) x.min.push(at("ex"));
+      let mits = 0;
+      if (huisCijfer(x.m) === 1) { mits++; x.vw.push(X.t("mits", { m: X.inZin(a.med) })); }
+      [["md_mat", "huis"], ["s", "dicht"]].forEach(([sec, tk]) => { const b = besteOpties(x.m, sec); if (!b.length) return; const c = bestendig(b[0]); if (c === 1) mits++; if (c === 1 || b.length < matOpties(x.m, sec).length) x.vw.push(at(tk, { x: [...new Set(b.map(kort))].join(" / ") }) + (c === 1 ? ". " + X.t("mits", { m: X.inZin(a.med) }) : "")); });
+      if (a.med === "zuurstof") x.vw.push(at("o2"));
+      if (med && med.brandbaar && !a.omgeving) x.vw.push(at("brand", { m: X.naam(a.med) }));
+      // volgorde: goedkoper eerst, tenzij het product alleen onder voorwaarden kan of de uitvoering zwaarder is dan nodig
+      x.straf = (x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8) + mits + (f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0) - (voorraad ? 0.3 : 0) - (a.app === "flow" && f.acc <= 1 ? 0.4 : 0) - (a.app === "tank" && ["114", "115", "116"].includes(x.m.id) ? 0.4 : 0);
+    });
+    return l.sort((x, y) => x.straf - y.straf);
+  }
+  function tekenAdvies(doos) {
+    const l = adviesLijst(); if (!l.length) return;
+    X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw,
+      meta: lab(x.m.soortNaam) + " · " + lab(x.m.bereik) + (S.toonPrijs && x.p ? " · " + at("vanaf", { p: euro(x.p) }) : ""), kies: () => kiesModel(x.m) })));
+    if (hulp.antw.med) doos.append(el("p", "prijs-noot", X.t("bron")));
+  }
+
+  // Referentie: vaste volgorde, alleen achteraan aanvullen (midwest_kenmerk_tabel.json)
+  const KM_SEG = ["md_mat", "md_dial", "s", "c", "e1", "e2", "e3"], KM_36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", KM_HULP = ["app", "omgeving", "sep", "medium", "dp", "mwp", "acc"], KM_MEER = ["out", "eisen"];
+  function maakKenmerk() {
+    const w = X.schrijver(), d = staatNu(), h = d.h[2];
+    w.uit("med", hulp.antw.med || null);
+    KM_HULP.forEach((k) => w.uit("h:" + k, h[k] == null ? null : typeof h[k] === "object" ? (h[k].s >= 0 ? "s" + h[k].s : null) : String(h[k])));
+    KM_MEER.forEach((k) => { const l = h[k] || [], tb = X.lijst("h:" + k); w.zet(l.length ? 1 : 0, 1); if (l.length) for (let n = 0; n < 12; n++) w.zet(tb[n] && l.includes(tb[n]) ? 1 : 0, 1); });
+    w.uit("model", d.m);
+    if (d.m) {
+      const k = Object.fromEntries(d.k); KM_SEG.forEach((s) => { w.zet(k[s] ? 1 : 0, 1); if (k[s]) w.zet(KM_36.indexOf(k[s]), 6); });
+      w.zet(d.o ? 1 : 0, 1); if (d.o) { const l = d.o.slice(0, 15); w.zet(l.length, 4); l.forEach((c) => w.zet(KM_36.indexOf(c), 6)); }
+      const vrij = d.a && d.b ? d.b.slice(0, 31) : ""; w.zet(vrij ? 1 : 0, 1);
+      if (vrij) { w.zet(vrij.length, 5); [...vrij].forEach((c) => w.zet(c.charCodeAt(0) & 127, 7)); } else w.uit("b:" + d.m, d.b || null);
+      w.uit("eenheid", d.e || null);
+    }
+    return w.klaar();
+  }
+  function openKenmerk(code) {
+    let d, med;
+    try {
+      const r = X.lezer(code); if (!r) return X.t("fout");
+      const h = {}; med = r.uit("med");
+      KM_HULP.forEach((k) => { const w = r.uit("h:" + k); if (w != null) h[k] = /^s\d+$/.test(w) && ["dp", "mwp"].includes(k) ? { s: +w.slice(1) } : k === "acc" ? +w : w; });
+      KM_MEER.forEach((k) => { if (!r.lees(1)) return; const tb = X.lijst("h:" + k); h[k] = []; for (let n = 0; n < 12; n++) if (r.lees(1) && tb[n]) h[k].push(tb[n]); });
+      const m = r.uit("model") || null; d = { m, k: [], o: null, e: "", b: null, a: false, p: "klaar", h: [0, false, h], md: med || null };
+      if (m) {
+        KM_SEG.forEach((s) => { if (r.lees(1)) d.k.push([s, KM_36[r.lees(6)]]); });
+        if (r.lees(1)) { const n = r.lees(4); d.o = []; for (let i = 0; i < n; i++) d.o.push(KM_36[r.lees(6)]); }
+        if (r.lees(1)) { const n = r.lees(5); d.a = true; d.b = ""; for (let i = 0; i < n; i++) d.b += String.fromCharCode(r.lees(7)); } else d.b = r.uit("b:" + m) || null;
+        d.e = r.uit("eenheid") || "";
+      }
+    } catch (e) { return X.t("fout"); }
+    if (!zetStaat(d)) return X.t("fout");
+    if (d.k.some(([s, c]) => keuzes[s] !== c) || (d.o || []).some((c) => !keuzes.o || !keuzes.o.has(c)) || d.b && !keuzes.bereik) { melding = X.t("oud"); teken(); }
+    return "";
+  }
+  function openInvoer(x) {             // Meekijk-ID, referentie of bestelcode; "" = gelukt
+    if (samen && samen.isNummer(x)) { samen.open(x.trim()); return ""; }
+    if (X.lijkt(x)) return openKenmerk(x);
+    const c = x.trim().toUpperCase().replace(/[\u2010-\u2015]/g, "-").replace(/^MID-?WEST\s*/, ""), leeg = { o: null, e: "", b: null, a: false, p: "klaar", h: [0, false, {}] };
+    const vm = data.modellen.find((m) => m.vast && m.vast.some((v) => v.code.toUpperCase() === c.replace(/\s+/g, "")));
+    if (vm) { const v = vm.vast.find((y) => y.code.toUpperCase() === c.replace(/\s+/g, "")); zetStaat(Object.assign(leeg, { m: vm.id, k: Object.entries(v.attrs), b: v.bereik })); return ""; }
+    const g = /^(\d{3})-?([A-Z])([A-Z])\s*-\s*([A-Z0-9])([A-Z0-9])\s*-\s*([A-Z0]+)\s*-\s*([A-Z0]+)(?:[\s\/,]+(.*))?$/.exec(c), m = g && data.modellen.find((y) => y.id === g[1] && !y.vast);
+    if (!m) return X.t("codeFout");
+    const opt = g[6].replace(/0/g, "O"), e = g[7].replace(/0/g, "O"), k = [["md_mat", g[2]], ["md_dial", g[3]], ["s", g[4]], ["c", g[5]], ["e1", e === "O" ? "O" : e[0]]].concat(e !== "O" && e[1] ? [["e2", e[1]]] : [], e !== "O" && e[2] ? [["e3", e[2]]] : []);
+    const heeft = (sec, w) => { const sg = m.segmenten.find((y) => y.key === sec); return !!sg && sg.opties.some((o) => o.code === w); };
+    if (k.some(([sec, w]) => !heeft(sec, w) && !(sec === "e1" && w === "O"))) return X.t("codeFout");
+    const oud = model; model = m; const sb = standaardBereiken(); model = oud;
+    zetStaat(Object.assign(leeg, { m: m.id, k: k.filter(([sec, w]) => heeft(sec, w)), o: opt === "O" ? [] : opt.split(""), b: g[8] ? sb.find((y) => y.toUpperCase().replace(/\s/g, "") === g[8].replace(/\s/g, "")) || null : null }));
+    melding = X.t(k.some(([sec, w]) => heeft(sec, w) && keuzes[sec] !== w) ? "oud" : "codeDeel"); if (stappen()[stapNr] === "klaar") melding = ""; teken(); return "";
+  }
+
   // ── keuzehulp (Frank 16-12: "het moeilijkste is het typenummer selecteren"; naar de Mid-West Guided Gauge Finder) ──
   // Antwoorden staan los van de modelkeuzes; elke vraag is over te slaan. Modelkenmerken: model.finder (midwest_finder.json).
   const hulp = { vraag: 0, antw: {}, open: true };
@@ -779,7 +905,8 @@
     const a = hulp.antw;
     if (zonder !== "app" && a.app && a.app !== "other" && !f.apps.includes(a.app)) return false;
     if (zonder !== "sep" && a.sep === "yes" && !f.sep) return false;
-    if (zonder !== "medium" && a.medium === "agressief" && !f.body.some((b) => /stainless|monel/.test(b))) return false;
+    if (zonder !== "medium" && a.med && (!matKan(m) || a.med === "zuurstof" && !(m.eisen || {}).zuurstof)) return false;
+    if (zonder !== "medium" && !a.med && a.medium === "agressief" && !f.body.some((b) => /stainless|monel/.test(b))) return false;
     if (zonder !== "dp" && a.dp) {
       const lo = a.dp.lo != null ? a.dp.lo : a.dp.psi, hi = a.dp.hi != null ? a.dp.hi : a.dp.psi;
       if ((hi != null && f.dpMin > hi) || (lo != null && f.dpMax < lo)) return false;
@@ -813,6 +940,11 @@
     doos.classList.add("raster-2");
     const a = hulp.antw;
     const verder = () => { if (hulp.vraag < vs.length - 1) hulp.vraag++; else hulp.open = false; teken(); };
+    if (hulp.vraag === 0) doos.append(X.codeVak());
+    if (v.key === "medium") {          // zoeken in alle media; de vier groepen eronder blijven voor wie het niet precies weet
+      const mv = X.zoekvak(a.med, (id) => { if (id) { a.med = id; a.medium = X.medium(id).groep; return verder(); } delete a.med; delete a.medium; teken(); const i = document.querySelector(".medium-vak input"); if (i) i.focus(); });
+      mv.style.gridColumn = "1 / -1"; doos.append(mv); if (a.med) doos.append(el("p", "prijs-noot", X.t("bron")));
+    }
     if (v.soort === "maat") {
       if (!hulp.eenheid || !hulp.eenheid[v.key]) hulp.eenheid = Object.assign(hulp.eenheid || {}, { [v.key]: v.eenheden[0].u });
       const eh = v.eenheden.find((e) => e.u === hulp.eenheid[v.key]);
@@ -841,11 +973,12 @@
     } else {
       v.opties.forEach((o) => {
         const nu = v.meer ? (a[v.key] || []).includes(o.v) : a[v.key] === o.v;
-        const oud = a[v.key];
+        const oud = a[v.key], oudMed = a.med; if (v.key === "medium") delete a.med;
         a[v.key] = v.meer ? Array.from(new Set((oud || []).concat([o.v]))) : o.v;
         const n = passend().length;
-        a[v.key] = oud;
-        doos.append(kaart(lab(o.label), lab(o.desc), nu, () => {
+        a[v.key] = oud; if (oudMed) a.med = oudMed;
+        doos.append(kaart(lab(o.label), lab(o.desc), nu && !(v.key === "medium" && a.med), () => {
+          if (v.key === "medium") delete a.med;
           if (v.meer) {
             const l = new Set(a[v.key] || []); if (l.has(o.v)) l.delete(o.v); else l.add(o.v);
             a[v.key] = Array.from(l); teken();
@@ -864,7 +997,7 @@
     const knoppen = el("div", "hulp-knoppen");
     const knop = (tekst, cls, fn) => { const b = el("button", cls, tekst); b.type = "button"; b.onclick = fn; knoppen.append(b); };
     if (hulp.vraag > 0) knop(t("hulpVorige"), "link-knop", () => { hulp.vraag--; teken(); });
-    knop(t("hulpOverslaan"), "link-knop", () => { delete a[v.key]; verder(); });
+    knop(t("hulpOverslaan"), "link-knop", () => { delete a[v.key]; if (v.key === "medium") delete a.med; verder(); });
     const laatste = hulp.vraag >= vs.length - 1;
     knop(t("hulpToon", { n }), v.meer && !laatste ? "link-knop" : "knop-verder", () => { hulp.open = false; teken(); });
     if (v.meer && !laatste) knop(t("hulpVolgende"), "knop-verder", verder);
@@ -882,7 +1015,7 @@
       let tekst;
       if (v.soort === "maat") tekst = w.snel ? lab(w.snel.label) : w.tekst + " " + w.eenheid;
       else if (v.meer) tekst = w.map((x) => lab(v.opties.find((o) => o.v === x).label)).join(" + ");
-      else tekst = lab(v.opties.find((o) => o.v === w).label);
+      else tekst = v.key === "medium" && a.med ? X.naam(a.med) : lab(v.opties.find((o) => o.v === w).label);
       const c = el("button", "hulp-chip", tekst); c.type = "button"; c.title = lab(v.vraag);
       c.onclick = () => { hulp.vraag = i; hulp.open = true; teken(); };
       chips.append(c);
@@ -954,7 +1087,7 @@
     });
     const vrij = keuzes.bereikAfwijkend && !VRIJ_BEREIK.test(keuzes.bereik || "");
     return { m: model ? model.id : null, k: model ? model.segmenten.filter((s) => s.key !== "o" && keuzes[s.key]).map((s) => [s.key, keuzes[s.key]]) : [], o: keuzes.o ? [...keuzes.o].sort() : null, e: keuzes.bereikEenheid || "",
-      b: keuzes.bereik === undefined ? null : model && model.vast ? keuzes.bereikCode || null : vrij ? "" : keuzes.bereik, a: !!keuzes.bereikAfwijkend, p: stappen()[stapNr], h: [hulp.vraag, hulp.open, h] };
+      b: keuzes.bereik === undefined ? null : model && model.vast ? keuzes.bereikCode || null : vrij ? "" : keuzes.bereik, a: !!keuzes.bereikAfwijkend, p: stappen()[stapNr], h: [hulp.vraag, hulp.open, h], md: hulp.antw.med || null };
   }
   function zetStaat(d) {               // alleen waarden die hier bestaan; al het andere valt weg
     if (!d || !Array.isArray(d.k) || !Array.isArray(d.h) || !d.h[2] || typeof d.h[2] !== "object") return false;
@@ -970,6 +1103,7 @@
         else if (n && e) a[v.key] = { psi: n * e.mult, tekst: String(n), eenheid: e.label };
       } else if (v.meer) { if (Array.isArray(w)) a[v.key] = w.filter(mag); } else if (mag(w)) a[v.key] = w;
     });
+    if (X.medium(d.md)) { a.med = d.md; a.medium = X.medium(d.md).groep; }
     hulp.antw = a; hulp.vraag = Number.isInteger(d.h[0]) ? Math.max(0, Math.min(d.h[0], vs.length - 1)) : 0; hulp.open = d.h[1] === true;
     model = m; keuzes = {};
     if (m) {
@@ -1011,6 +1145,7 @@
     if (v && v.soort === "maat") { const s = v.snel[+w.slice(1)]; a[v.key] = s.v != null ? { psi: s.v, snel: s } : { lo: s.lo, hi: s.hi, snel: s }; return verder(); }
     if (v) {
       const x = v.opties.find((q) => String(q.v) === w).v;
+      if (v.key === "medium") delete a.med;
       if (!v.meer) { a[v.key] = x; return verder(); }
       const l = new Set(a[v.key] || []); if (l.has(x)) l.delete(x); else l.add(x); a[v.key] = [...l]; return teken();
     }
@@ -1026,7 +1161,7 @@
     onderwerp: "midwest", naam: "Mid-West-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data && !$("app").hidden,
     staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open && hulp.vraag], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
     vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k !== "model" ? ["k-" + k] : !model && hulp.open && vragen().length ? ["h-" + vragen()[hulp.vraag].key].concat(hulp.vraag ? [] : ["k-model"]) : ["k-model"]).map((id) => ({ id, knoppen: vraagKnoppen(id), gekozen: isGekozen(id) })); }, knoppen: vraagKnoppen, antwoord: vraagAntwoord, antwoordTekst: vraagTekstAntwoord,
-    verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
+    anders: (x) => openInvoer(x), verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
     notitie: () => (model ? ["Bestelcode: " + code() + (keuzes.bereik ? ", bereik " + keuzes.bereik : "")] : []),
   }) : null;
 
@@ -1044,6 +1179,8 @@
     try {
       const r = await fetch(S.dataUrl, { cache: "no-cache" });
       data = await r.json();
+      const json = (u) => fetch(u, { cache: "no-cache" }).then((q) => q.json()).catch(() => null), [md, km] = await Promise.all([json("data/media.json"), json("data/kenmerk.json")]);
+      X.media(md || {}); X.tabel(km);
     } catch (e) {
       $("offline").hidden = false;
       $("offline-contact").textContent = t("offline") + (S.contactEmail || "info@ebora.nl");
@@ -1055,7 +1192,8 @@
     const app = new URLSearchParams(location.search).get("app");      // CMS-pagina: keuzehulp starten met deze toepassing
     if (!m && app && ["filter", "flow", "tank", "other"].includes(app)) { hulp.antw = { app }; hulp.vraag = 1; }
     $("app").hidden = false;
-    teken();
+    const km = new URLSearchParams(location.search).get("kenmerk");
+    if (!(km && openKenmerk(km) === "")) teken();
   }
   start();
 })();
