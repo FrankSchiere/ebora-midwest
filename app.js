@@ -13,13 +13,13 @@
   // teksten bij ons advies (Frank 26-12)
   const AT = {
     nl: { vanaf: "vanaf {p}", scheid: "Houdt beide kanten volledig gescheiden", nauw: "Heel nauwkeurig: ±{n}%", voorraad: "Uit voorraad leverbaar", zender: "Ook met schakelaar of 4-20 mA signaal", schakel: "Ook met schakelaar", atex: "Leverbaar voor een ATEX-zone", kleur: "In één oogopslag af te lezen: groen, geel, rood",
-      warm: "De meter mag tot {n} °C worden. Uw product is warmer: laat het in de leiding naar de meter afkoelen. Wij controleren dit", vac: "Er kan vacuüm ontstaan: wij controleren of deze meter daartegen kan", zuiger: "Er kan een klein beetje product langs de zuiger lopen", grof: "Minder nauwkeurig: ±{n}%", wijzer: "Alleen een wijzer, geen schakelaar of signaal", ex: "Explosieveilig gebouwd: duurder als dat niet nodig is", huis: "Kies als huis: {x}", dicht: "Kies als afdichting: {x}", o2: "Kies de optie voor zuurstof (zuurstofvrij gereinigd)",
+      aWarm: "Mag minder warm worden, tot {n} °C", aMits: "Minder goed bestand tegen {m}", aEx: "Explosieveilig gebouwd, dat is hier niet nodig", aVoorraad: "Niet uit voorraad leverbaar", aFlow: "Minder nauwkeurig, dat telt bij debiet", aTank: "Niet speciaal gemaakt voor tankniveau", aPrijs: "Prijs alleen op aanvraag", warm: "De meter mag tot {n} °C worden. Uw product is warmer: laat het in de leiding naar de meter afkoelen. Wij controleren dit", vac: "Er kan vacuüm ontstaan: wij controleren of deze meter daartegen kan", zuiger: "Er kan een klein beetje product langs de zuiger lopen", grof: "Minder nauwkeurig: ±{n}%", wijzer: "Alleen een wijzer, geen schakelaar of signaal", ex: "Explosieveilig gebouwd: duurder als dat niet nodig is", huis: "Kies als huis: {x}", dicht: "Kies als afdichting: {x}", o2: "Kies de optie voor zuurstof (zuurstofvrij gereinigd)",
       brand: "{m} is brandbaar. Controleer of de meter in een ATEX-zone komt." },
     en: { vanaf: "from {p}", scheid: "Keeps both sides completely separate", nauw: "Very accurate: ±{n}%", voorraad: "Available from stock", zender: "Also with a switch or 4-20 mA signal", schakel: "Also with a switch", atex: "Available for an ATEX zone", kleur: "Read at a glance: green, yellow, red",
-      warm: "The gauge may reach {n} °C. Your product is hotter: let it cool down in the line to the gauge. We will check this", vac: "A vacuum can occur: we will check whether this gauge can withstand it", zuiger: "A small amount of product can pass the piston", grof: "Less accurate: ±{n}%", wijzer: "Dial only, no switch or signal", ex: "Built explosion-proof: more expensive if that is not needed", huis: "Choose as body: {x}", dicht: "Choose as seal: {x}", o2: "Choose the option for oxygen (cleaned for oxygen service)",
+      aWarm: "Has a lower temperature limit, up to {n} °C", aMits: "Less resistant to {m}", aEx: "Built explosion-proof, which is not needed here", aVoorraad: "Not available from stock", aFlow: "Less accurate, which matters for flow", aTank: "Not specially made for tank level", aPrijs: "Price on request only", warm: "The gauge may reach {n} °C. Your product is hotter: let it cool down in the line to the gauge. We will check this", vac: "A vacuum can occur: we will check whether this gauge can withstand it", zuiger: "A small amount of product can pass the piston", grof: "Less accurate: ±{n}%", wijzer: "Dial only, no switch or signal", ex: "Built explosion-proof: more expensive if that is not needed", huis: "Choose as body: {x}", dicht: "Choose as seal: {x}", o2: "Choose the option for oxygen (cleaned for oxygen service)",
       brand: "{m} is flammable. Check whether the gauge will be in an ATEX zone." },
     de: { vanaf: "ab {p}", scheid: "Hält beide Seiten vollständig getrennt", nauw: "Sehr genau: ±{n}%", voorraad: "Ab Lager lieferbar", zender: "Auch mit Schalter oder 4-20-mA-Signal", schakel: "Auch mit Schalter", atex: "Für eine ATEX-Zone lieferbar", kleur: "Auf einen Blick ablesbar: grün, gelb, rot",
-      warm: "Das Messgerät darf bis {n} °C warm werden. Ihr Produkt ist heißer: Lassen Sie es in der Leitung zum Messgerät abkühlen. Wir prüfen das", vac: "Es kann ein Vakuum entstehen: Wir prüfen, ob das Messgerät dem standhält", zuiger: "Eine kleine Menge Produkt kann am Kolben vorbeiströmen", grof: "Weniger genau: ±{n}%", wijzer: "Nur ein Zeiger, kein Schalter oder Signal", ex: "Explosionsgeschützt gebaut: teurer, wenn das nicht nötig ist", huis: "Als Gehäuse wählen: {x}", dicht: "Als Dichtung wählen: {x}", o2: "Wählen Sie die Option für Sauerstoff (für Sauerstoff gereinigt)",
+      aWarm: "Darf weniger warm werden, bis {n} °C", aMits: "Weniger beständig gegen {m}", aEx: "Explosionsgeschützt gebaut, das ist hier nicht nötig", aVoorraad: "Nicht ab Lager lieferbar", aFlow: "Weniger genau, das zählt beim Durchfluss", aTank: "Nicht speziell für Füllstand gebaut", aPrijs: "Preis nur auf Anfrage", warm: "Das Messgerät darf bis {n} °C warm werden. Ihr Produkt ist heißer: Lassen Sie es in der Leitung zum Messgerät abkühlen. Wir prüfen das", vac: "Es kann ein Vakuum entstehen: Wir prüfen, ob das Messgerät dem standhält", zuiger: "Eine kleine Menge Produkt kann am Kolben vorbeiströmen", grof: "Weniger genau: ±{n}%", wijzer: "Nur ein Zeiger, kein Schalter oder Signal", ex: "Explosionsgeschützt gebaut: teurer, wenn das nicht nötig ist", huis: "Als Gehäuse wählen: {x}", dicht: "Als Dichtung wählen: {x}", o2: "Wählen Sie die Option für Sauerstoff (für Sauerstoff gereinigt)",
       brand: "{m} ist entzündlich. Prüfen Sie, ob das Manometer in einer ATEX-Zone sitzt." },
   };
   const T = {
@@ -851,19 +851,26 @@
       if (f.sep) x.plus.push(at("scheid")); if (f.acc <= 1) x.plus.push(at("nauw", { n: pc(f.acc) })); if (eis.driekleurig) x.plus.push(at("kleur"));
       if (eis.atex && a.omgeving !== "nee") x.plus.unshift(at("atex")); if ((f.outputs || []).includes("transmitter")) x.plus.push(at("zender")); else if ((f.outputs || []).includes("switch")) x.plus.push(at("schakel")); if (voorraad) x.plus.push(at("voorraad"));
       if (f.sep === false) x.min.push(at("zuiger")); if (f.acc >= 5) x.min.push(at("grof", { n: pc(f.acc) })); if ((f.outputs || []).length === 1 && signaal()[0] !== "indicating") x.min.push(at("wijzer")); if (f.hazOnly && !["atex", "div"].includes(a.omgeving)) x.min.push(at("ex"));
-      let mits = 0; const heet = teWarm(x.m, signaal()[0]); if (heet) { mits += signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1; x.vw.push(at("warm", { n: heet })); } if (a.vac === "ja") x.vw.push(at("vac"));
+      let mits = 0; const heet = teWarm(x.m, signaal()[0]); if (heet) { x.vw.push(at("warm", { n: heet })); } if (a.vac === "ja") x.vw.push(at("vac"));
       if (huisCijfer(x.m) === 1) { mits++; x.vw.push(X.t("mits", { m: X.inZin(a.med) })); }
       [["md_mat", "huis"], ["s", "dicht"]].forEach(([sec, tk]) => { const b = besteOpties(x.m, sec); if (!b.length) return; const c = bestendig(b[0]); if (c === 1) mits++; if (c === 1 || b.length < matOpties(x.m, sec).length) x.vw.push(at(tk, { x: [...new Set(b.map(kort))].join(" / ") }) + (c === 1 ? ". " + X.t("mits", { m: X.inZin(a.med) }) : "")); });
       if (a.med === "zuurstof") x.vw.push(at("o2"));
       if (med && med.brandbaar && !a.omgeving) x.vw.push(at("brand", { m: X.naam(a.med) }));
       // volgorde: goedkoper eerst, tenzij het product alleen onder voorwaarden kan of de uitvoering zwaarder is dan nodig
-      x.straf = (x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8) + mits + (f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0) - (voorraad ? 0.3 : 0) - (a.app === "flow" && f.acc <= 1 ? 0.4 : 0) - (a.app === "tank" && ["114", "115", "116"].includes(x.m.id) ? 0.4 : 0);
+      x.deel = [["prijs", x.p ? Math.log2(x.p / goedkoop) * 0.5 : 0.8, x.p ? "" : at("aPrijs")], ["heet", heet ? (signaal()[0] === "transmitter" || heet < 93 ? 1.5 : 1) : 0, at("aWarm", { n: heet })], ["mits", mits, a.med ? at("aMits", { m: X.inZin(a.med) }) : ""],
+        ["ex", f.hazOnly && !["atex", "div"].includes(a.omgeving) ? 2 : 0, at("aEx")], ["voorraad", voorraad ? 0 : 0.3, at("aVoorraad")], ["flow", a.app === "flow" && !(f.acc <= 1) ? 0.4 : 0, at("aFlow")], ["tank", a.app === "tank" && !["114", "115", "116"].includes(x.m.id) ? 0.4 : 0, at("aTank")]];
+      x.straf = X.som(x.deel);
     });
-    return l.sort((x, y) => x.straf - y.straf);
+    l.sort((x, y) => x.straf - y.straf); const top = l[0], geld = (n) => euro(Math.round(n)).replace(/[.,]00$/, "");
+    l.slice(1).forEach((x) => {
+      const d = x.p && top.p && S.toonPrijs ? x.p - top.p : 0; if (d >= 1) x.deel[0][2] = X.t("duurder", { d: geld(d) });
+      x.achter = X.achter(x, top); if (d <= -1) x.achter.push(X.t("goedkoper", { d: geld(-d) }));
+    });
+    return l;
   }
   function tekenAdvies(doos) {
     const l = adviesLijst(); if (!l.length) return;
-    X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw,
+    X.advies(doos, l.map((x) => ({ titel: "Mid-West " + x.m.id, kort: x.m.id, oms: lab(x.m.toepassing), foto: x.m.foto, plus: x.plus, min: x.min, voorwaarden: x.vw, achter: x.achter,
       meta: lab(x.m.soortNaam) + " · " + lab(x.m.bereik) + (S.toonPrijs && x.p ? " · " + at("vanaf", { p: euro(x.p) }) : ""), kies: () => kiesModel(x.m) })));
     if (hulp.antw.med) doos.append(el("p", "prijs-noot", X.t("bron")));
   }
