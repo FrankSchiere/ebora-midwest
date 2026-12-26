@@ -430,8 +430,33 @@
     const l = HULP_SCHERM.map(vraagVan).filter((v) => v && hulp.antw[v.key] != null && hulpPast(m, v.key)), alle = HULP_SCHERM.map(vraagVan).filter((v) => v && hulp.antw[v.key] != null);
     return t("pastNietBij", { x: (l.length ? l : alle).map(hulpTekst).join(", ") });
   }
+  // Aanpassen mag geen andere keuzes kosten (Frank 26-12): bij een ander model gaat mee wat daar ook bestaat, en wie al bij het einde was komt daar terug
+  let bijEinde = false, vorig = null, adviesTop = ""; const gezien = new Set();
+  const eersteOpen = () => { const st = stappen(), i = st.findIndex((x) => !gekozen(x)); return i < 0 ? st.length - 1 : i; };
+  function bewaar() {
+    if (!model) return;
+    const naam = (k, c) => { const o = optieVan(k, c); return o ? o.label.nl : ""; };
+    vorig = { s: {}, o: keuzes.o && [...keuzes.o].map((c) => naam("o", c)), b: keuzes.bereikAfwijkend ? "" : keuzes.bereik, e: keuzes.bereikEenheid };
+    model.segmenten.forEach((x) => { if (x.key !== "o" && keuzes[x.key]) vorig.s[x.key] = naam(x.key, keuzes[x.key]); });
+  }
+  function neemOver() {
+    if (!vorig) return;
+    model.segmenten.forEach((x) => {
+      if (x.key === "o" || keuzes[x.key] || !vorig.s[x.key] || ["e2", "e3"].includes(x.key) && (keuzes.e1 || "O") === "O") return;
+      const o = x.opties.find((q) => q.label.nl === vorig.s[x.key]); if (o && !blokkade(x.key, o) && !werkdrukBlok(x.key, o)) keuzes[x.key] = o.code;
+    });
+    if (vorig.o && seg("o")) { keuzes.o = keuzes.o || new Set(); seg("o").opties.forEach((o) => { if (vorig.o.includes(o.label.nl) && !blokkade("o", o) && !werkdrukBlok("o", o)) keuzes.o.add(o.code); }); }
+    if (vorig.b && !model.vast && bereikKan(vorig.b)) { keuzes.bereik = vorig.b; keuzes.bereikEenheid = vorig.e; keuzes.bereikAfwijkend = false; }
+  }
+  const bereikKan = (b) => { const p = ((model.bereiken || {}).per_materiaal || {})[keuzes.md_mat]; return p ? p.includes(b) : standaardBereiken().includes(b); };
+  const keuzesNu = () => { const x = Object.assign({}, keuzes); x.o = keuzes.o ? [...keuzes.o].sort().join() : undefined; return x; };
+  function meldVerlies(oud, zonder) {
+    const nu = keuzesNu(), l = stappen().filter((k) => !["model", "klaar", zonder].includes(k) && oud[k] && nu[k] !== oud[k]);
+    if (l.length) melding = (melding ? melding + " " : "") + C.t("veranderd", { x: l.map((k) => lab(data.stapTitel[k] || seg(k).titel)).join(", ") });
+  }
   function kiesModel(m) {
-    if (!model || model.id !== m.id) { model = m; keuzes = {}; vulStandaard(); eisenVooraf(); }
+    if (!model || model.id !== m.id) { bewaar(); model = m; keuzes = {}; vulStandaard(); eisenVooraf(); neemOver(); }
+    if (hulpActief()) { const l = adviesLijst(); adviesTop = l.length ? l[0].m.id : ""; }
     hulp.open = false; volgende();
   }
   function eisenVooraf() {
@@ -501,7 +526,7 @@
       else if (keuzes[k] && k !== "bereik") { const o = optieVan(k, keuzes[k]); if (o && blokkade(k, o)) delete keuzes[k]; }
     });
     if (key === "e1" && keuzes.e1 === "O") { delete keuzes.e2; delete keuzes.e3; }
-    if (key === "e2") delete keuzes.e3;
+    if (keuzes.bereik && !keuzes.bereikAfwijkend && !model.vast && !bereikKan(keuzes.bereik)) delete keuzes.bereik;      // ander huis, ander meetbereik
   }
   function kies(s, o) {
     if (s.meer) {
@@ -509,17 +534,17 @@
       wisNa("o");
       return teken();
     }
-    keuzes[s.key] = o.code;
+    const oud = keuzesNu(); keuzes[s.key] = o.code;
     wisNa(s.key);
     if (s.key === "e1" && o.code !== "O") {   // enige mogelijkheid voor specificatie meteen invullen
       vulEnig();
     }
-    volgende();
+    meldVerlies(oud, s.key); volgende();
   }
   function volgende() {
-    const st = stappen();
+    const st = stappen(); gezien.add(st[stapNr]);
     let i = stapNr + 1;
-    while (i < st.length - 1 && gekozen(st[i]) && st[i] !== "o" && st[i] !== "bereik" && seg(st[i]) && (seg(st[i]).opties.length === 1 || st[i] === "e1" && signaal().length && e1Vrij().length === 1)) i++;
+    if (bijEinde) i = eersteOpen(); else while (i < st.length - 1 && gekozen(st[i]) && gezien.has(st[i]) || i < st.length - 1 && gekozen(st[i]) && st[i] !== "o" && st[i] !== "bereik" && seg(st[i]) && (seg(st[i]).opties.length === 1 || st[i] === "e1" && signaal().length && e1Vrij().length === 1)) i++;
     stapNr = Math.min(i, st.length - 1);
     teken();
     document.querySelector(".configpaneel").scrollTop = 0;
@@ -615,7 +640,7 @@
     return parseFloat(m[1].replace(",", ".")) * f;
   }
   function controle() {
-    const a = hulp.antw, uit = [], add = (soort, k, v, ga) => uit.push(C.punt(soort, k, v, ga)), naar = (k) => () => { stapNr = Math.max(0, stappen().indexOf(k)); teken(); }, sit = () => { stapNr = 0; hulp.open = true; teken(); };
+    const a = hulp.antw, uit = [], add = (soort, k, v, ga, vraag) => uit.push(C.punt(soort, k, v, ga, vraag)), vr = (k) => () => hulpVraag(vraagVan(k), () => naSituatie(true)), naar = (k) => () => { stapNr = Math.max(0, stappen().indexOf(k)); teken(); }, sit = () => { stapNr = 0; hulp.open = true; teken(); };
     const naam = (k) => { const o = optieVan(k, keuzes[k]); return o ? lab(o.label) : ""; }, mis = [], eisNaam = (q) => lab(vraagVan("eisen").opties.find((z) => z.v === q).label);
     model.segmenten.filter((s) => s.key !== "o" && keuzes[s.key] && !(["e2", "e3"].includes(s.key) && (keuzes.e1 || "O") === "O")).forEach((s) => { const o = optieVan(s.key, keuzes[s.key]); if (!o || blokkade(s.key, o)) mis.push([s.key, lab(s.titel) + " (" + naam(s.key) + ")"]); });
     Array.from(keuzes.o || []).forEach((c) => { const o = optieVan("o", c); if (!o || blokkade("o", o)) mis.push(["o", o ? lab(o.label) : c]); });
@@ -623,19 +648,19 @@
     stappen().slice(1, -1).filter((k) => !["o", "bereik"].includes(k) && !gekozen(k)).forEach((k) => add("fout", "openStap", { x: lab(data.stapTitel[k] || seg(k).titel) }, naar(k)));
     // werkdruk van dit huis
     const barT = (psi) => bar(psi) + " bar", m = /([\d,]+)\s*PSIG/i.exec((optieVan("md_mat", keuzes.md_mat) || { label: {} }).label.en || ""), huis = Math.min(m ? parseFloat(m[1].replace(/,/g, "")) : (model.finder || {}).mwp || Infinity, ...Array.from(keuzes.o || []).map((c) => optieDruk(optieVan("o", c))));
-    if (huis !== Infinity) { if (!a.mwp) add("let", "drukOpen", { b: barT(huis) }, sit); else if (a.mwp.psi > huis * 1.001) add("fout", "drukFout", { a: barT(a.mwp.psi), b: barT(huis) }, seg("md_mat") ? naar("md_mat") : sit); else add("ok", "druk", { a: hulpTekst(vraagVan("mwp")), b: barT(huis) }); }
+    if (huis !== Infinity) { if (!a.mwp) add("let", "drukOpen", { b: barT(huis) }, sit, vr("mwp")); else if (a.mwp.psi > huis * 1.001) add("fout", "drukFout", { a: barT(a.mwp.psi), b: barT(huis) }, seg("md_mat") ? naar("md_mat") : sit); else add("ok", "druk", { a: hulpTekst(vraagVan("mwp")), b: barT(huis) }); }
     // temperatuur bij het gekozen signaal
     const e1 = keuzes.e1 && optieVan("e1", keuzes.e1), srt = e1 ? e1Soort(e1) : "indicating", g = (model.finder || {}).temp, tMax = g ? g[srt === "transmitter" ? 2 : /^switch/.test(srt) ? 1 : 0] : 0;
-    if (tMax) { if (!a.temp) add("let", "tempOpen", { b: tMax + " °C" }, sit); else if (teWarm(model, srt)) add("let", "tempKoel", { b: tMax + " °C" }); else add("ok", "temp", { a: hulpTekst(vraagVan("temp")) }); }
-    if (!a.med) add("let", "productOpen", {}, sit);
+    if (tMax) { if (!a.temp) add("let", "tempOpen", { b: tMax + " °C" }, sit, vr("temp")); else if (teWarm(model, srt)) add("let", "tempKoel", { b: tMax + " °C" }); else add("ok", "temp", { a: hulpTekst(vraagVan("temp")) }); }
+    if (!a.med) add("let", "productOpen", {}, sit, vr("medium"));
     else {
       const p = X.inZin(a.med), l = ["md_mat", "s"].filter((k) => keuzes[k]).map((k) => [bestendig(optieVan(k, keuzes[k])), naam(k), k]).concat(model.huis ? [[huisCijfer(model), "Mid-West " + model.id, null]] : []).filter((x) => x[0] != null), min = l.filter((x) => x[0] < 2);
       min.forEach(([c, x, k]) => add(c ? "let" : "fout", c ? "productMits" : "productFout", { x, m: p }, k ? naar(k) : null)); if (l.length && !min.length) add("ok", "product", { m: p });
       if (a.med === "zuurstof" && !(a.eisen || []).includes("zuurstof") && !((model.eisen || {}).zuurstof || []).some((sc) => (keuzes.o || new Set()).has(sc.split(":")[1]))) add("fout", "eisFout", { x: eisNaam("zuurstof") }, naar("o"));
     }
-    if (a.vac === "ja") add("let", "vacuumLet"); else if (!a.vac) add("let", "vacuumOpen", {}, sit);
+    if (a.vac === "ja") add("let", "vacuumLet"); else if (!a.vac) add("let", "vacuumOpen", {}, sit, vr("vac"));
     const sNaam = (w) => lab(vraagVan("out").opties.find((q) => q.v === w).label), sOk = !signaal().length || signaal().includes(srt); add(sOk ? "ok" : "fout", sOk ? "signaal" : "signaalFout", { a: sNaam(srt), b: signaal().map(sNaam).join(" / ") }, seg("e1") ? naar("e1") : sit);
-    if (["atex", "div"].includes(a.omgeving)) { const ok = srt === "indicating" || e1Kan(model, e1); add(ok ? "ok" : "fout", ok ? "ex" : "exFout", {}, seg("e1") ? naar("e1") : sit); } else if (!a.omgeving && srt !== "indicating") add("let", "exOpen", {}, sit);
+    if (["atex", "div"].includes(a.omgeving)) { const ok = srt === "indicating" || e1Kan(model, e1); add(ok ? "ok" : "fout", ok ? "ex" : "exFout", {}, seg("e1") ? naar("e1") : sit); } else if (!a.omgeving && srt !== "indicating") add("let", "exOpen", {}, sit, vr("omgeving"));
     // meetbereik tegen het gevraagde drukverschil
     const eind = eindbereik(keuzes.bereik);
     if (!keuzes.bereik) add("let", "bereikOpen", {}, naar("bereik"));
@@ -649,6 +674,7 @@
   }
   const controleNl = () => { const oud = taal; taal = "nl"; try { return C.regels(controle()); } finally { taal = oud; } };
   function tekenKlaar(doos) {
+    bijEinde = true;
     $("stap-titel").textContent = t("configuratie");
     doos.className = "laatste-stap";
     const kaartS = el("div", "samenvatting-kaart");
@@ -1090,41 +1116,43 @@
     v.append(el("h4", null, vraag), el("p", "vraag-waarom", waarom)); if (S.intern && b.tip) v.append(el("p", "vraag-tip", "Tip: " + b.tip));
     v.append(r); return v;
   }
+  function hulpVraag(v, na) {          // een vraag met antwoordknoppen; na = wat er na het antwoord gebeurt
+    const a = hulp.antw, desc = (o) => (typeof o.desc === "string" ? o.desc : lab(o.desc));
+    const k = v.key; let b;
+    if (k === "medium") {
+      b = vraagBlok("h-medium", [], null);
+      b.append(X.zoekvak(a.med, (id) => { if (id) { a.med = id; a.medium = X.medium(id).groep; } else { delete a.med; delete a.medium; } na(); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
+      if (!a.med) { const r = el("div", "bereik-suggesties"); v.opties.forEach((o) => { const q = el("button", a.medium === o.v ? "actief" : "", lab(o.label)); q.type = "button"; q.title = desc(o); q.setAttribute("aria-pressed", String(a.medium === o.v)); q.onclick = () => { if (a.medium === o.v) delete a.medium; else a.medium = o.v; na(); }; r.append(q); }); b.append(r); }
+      else b.append(el("p", "vraag-waarom", X.t("bron")));
+    } else if (v.soort === "maat") {
+      const eigen = a[k] && a[k].tekst;
+      b = vraagBlok("h-" + k, v.snel.map((s, i) => [i, lab(s.label), !!a[k] && a[k].snel === s, desc(s)]).concat(eigen ? [["eigen", hulpTekst(v), true]] : []), (w) => { if (w === "eigen" || a[k] && a[k].snel === v.snel[w]) delete a[k]; else a[k] = maat(v.snel[w]); na(); });
+      hulp.eenheid = hulp.eenheid || {};
+      const f = el("form", "code-rij eigen-waarde"), i = el("input", "form-invoer"), s = el("select", "form-invoer hulp-eenheid"), ok = el("button", "knop-verder", t("neem"));
+      i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; i.placeholder = t("hulpEigenWaarde"); i.setAttribute("aria-label", t("hulpEigenWaarde")); s.setAttribute("aria-label", t("eenheid")); ok.type = "submit";
+      v.eenheden.forEach((e) => { const o = el("option", null, e.label); o.value = e.u; o.selected = e.u === hulp.eenheid[k]; s.append(o); }); s.onchange = () => { hulp.eenheid[k] = s.value; };
+      f.onsubmit = (ev) => { ev.preventDefault(); const w = getalInvoer(i.value), e = v.eenheden.find((x) => x.u === s.value); if (!w) return i.focus(); a[k] = { psi: w * e.mult, tekst: i.value.trim(), eenheid: e.label }; na(); };
+      f.append(i, s, ok); b.append(f);
+    } else {
+      const lijst = k === "out" ? ["indicating", "switch", "switch2", "transmitter"].map((w) => v.opties.find((o) => o.v === w)) : v.opties, meer = v.meer && k !== "out";
+      b = vraagBlok("h-" + k, lijst.map((o) => [o.v, lab(o.label), v.meer ? (a[k] || []).includes(o.v) : a[k] === o.v, desc(o)]), (w) => {
+        if (meer) { const l = new Set(a[k] || []); if (l.has(w)) l.delete(w); else l.add(w); if (l.size) a[k] = [...l]; else delete a[k]; }
+        else if (v.meer ? (a[k] || []).includes(w) : a[k] === w) delete a[k]; else a[k] = v.meer ? [w] : w;
+        na();
+      });
+      if (k === "vac" && a.vac === "ja") b.append(el("p", "let-op", at("vac") + "."));
+    }
+    if (v.uitleg && !["temp", "vac"].includes(k)) b.querySelector(".vraag-waarom").append(" ", X.knop("link-knop", t("watBetekent"), () => toonUitleg(v.uitleg)));
+    return b;
+  }
   function tekenSituatie(doos) {       // alle vragen op een scherm; overslaan mag, nog een keer klikken = antwoord weg
     const a = hulp.antw, desc = (o) => (typeof o.desc === "string" ? o.desc : lab(o.desc));
     $("stap-titel").textContent = t("situatie"); doos.className = "situatie";
     doos.append(X.codeVak(), el("p", "situatie-uitleg", t("situatieUitleg")));
-    HULP_SCHERM.map(vraagVan).filter(Boolean).forEach((v) => {
-      const k = v.key; let b;
-      if (k === "medium") {
-        b = vraagBlok("h-medium", [], null);
-        b.append(X.zoekvak(a.med, (id) => { if (id) { a.med = id; a.medium = X.medium(id).groep; } else { delete a.med; delete a.medium; } teken(); if (!id) { const i = document.querySelector(".medium-vak input"); if (i) i.focus(); } }));
-        if (!a.med) { const r = el("div", "bereik-suggesties"); v.opties.forEach((o) => { const q = el("button", a.medium === o.v ? "actief" : "", lab(o.label)); q.type = "button"; q.title = desc(o); q.setAttribute("aria-pressed", String(a.medium === o.v)); q.onclick = () => { if (a.medium === o.v) delete a.medium; else a.medium = o.v; teken(); }; r.append(q); }); b.append(r); }
-        else b.append(el("p", "vraag-waarom", X.t("bron")));
-      } else if (v.soort === "maat") {
-        const eigen = a[k] && a[k].tekst;
-        b = vraagBlok("h-" + k, v.snel.map((s, i) => [i, lab(s.label), !!a[k] && a[k].snel === s, desc(s)]).concat(eigen ? [["eigen", hulpTekst(v), true]] : []), (w) => { if (w === "eigen" || a[k] && a[k].snel === v.snel[w]) delete a[k]; else a[k] = maat(v.snel[w]); teken(); });
-        hulp.eenheid = hulp.eenheid || {};
-        const f = el("form", "code-rij eigen-waarde"), i = el("input", "form-invoer"), s = el("select", "form-invoer hulp-eenheid"), ok = el("button", "knop-verder", t("neem"));
-        i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; i.placeholder = t("hulpEigenWaarde"); i.setAttribute("aria-label", t("hulpEigenWaarde")); s.setAttribute("aria-label", t("eenheid")); ok.type = "submit";
-        v.eenheden.forEach((e) => { const o = el("option", null, e.label); o.value = e.u; o.selected = e.u === hulp.eenheid[k]; s.append(o); }); s.onchange = () => { hulp.eenheid[k] = s.value; };
-        f.onsubmit = (ev) => { ev.preventDefault(); const w = getalInvoer(i.value), e = v.eenheden.find((x) => x.u === s.value); if (!w) return i.focus(); a[k] = { psi: w * e.mult, tekst: i.value.trim(), eenheid: e.label }; teken(); };
-        f.append(i, s, ok); b.append(f);
-      } else {
-        const lijst = k === "out" ? ["indicating", "switch", "switch2", "transmitter"].map((w) => v.opties.find((o) => o.v === w)) : v.opties, meer = v.meer && k !== "out";
-        b = vraagBlok("h-" + k, lijst.map((o) => [o.v, lab(o.label), v.meer ? (a[k] || []).includes(o.v) : a[k] === o.v, desc(o)]), (w) => {
-          if (meer) { const l = new Set(a[k] || []); if (l.has(w)) l.delete(w); else l.add(w); if (l.size) a[k] = [...l]; else delete a[k]; }
-          else if (v.meer ? (a[k] || []).includes(w) : a[k] === w) delete a[k]; else a[k] = v.meer ? [w] : w;
-          teken();
-        });
-        if (k === "vac" && a.vac === "ja") b.append(el("p", "let-op", at("vac") + "."));
-      }
-      if (v.uitleg && !["temp", "vac"].includes(k)) b.querySelector(".vraag-waarom").append(" ", X.knop("link-knop", t("watBetekent"), () => toonUitleg(v.uitleg)));
-      doos.append(b);
-    });
+    HULP_SCHERM.map(vraagVan).filter(Boolean).forEach((v) => doos.append(hulpVraag(v, teken)));
     const vv = vraagBlok("k-model", [], null), s = el("select", "form-invoer form-select"), leeg = el("option", null, t("geenModel")); leeg.value = ""; s.append(leeg); s.setAttribute("aria-label", t("model"));
     data.modellen.forEach((m) => { const o = el("option", null, "Mid-West " + m.id); o.value = m.id; o.selected = !!model && model.id === m.id; s.append(o); });
-    s.onchange = () => { model = data.modellen.find((m) => m.id === s.value) || null; keuzes = {}; if (model) vulStandaard(); teken(); };
+    s.onchange = () => { bewaar(); model = data.modellen.find((m) => m.id === s.value) || null; keuzes = {}; if (model) { vulStandaard(); neemOver(); } teken(); };
     vv.append(s); doos.append(vv);
     const n = passend().length, balk = el("div", "hulp-balk"), teller = el("div", "hulp-teller"); teller.setAttribute("role", "status");
     teller.append(el("strong", null, String(n)), " " + t("hulpPassen", { m: data.modellen.length })); balk.append(teller);
@@ -1135,13 +1163,18 @@
     } else { const k = X.knop("knop-verder", hulpActief() && !(model && passend().includes(model)) ? t("toonAdvies") : t("verder"), naSituatie); balk.append(k); }
     doos.append(balk, X.knop("link-knop hulp-al", t("hulpWeetModel"), () => { hulp.open = false; hulp.antw = {}; model = null; keuzes = {}; teken(); }));
   }
-  function naSituatie() {
-    hulp.open = false; const boven = () => { document.querySelector(".configpaneel").scrollTop = 0; };
+  function naSituatie(blijf) {         // blijf = beantwoord vanuit de eindcontrole: dan ook op dezelfde plek blijven
+    const paneel = document.querySelector(".configpaneel"), plek = [paneel.scrollTop, window.scrollY], boven = () => { paneel.scrollTop = 0; }; hulp.open = false;
     if (model && passend().includes(model)) {      // model was al bekend: alleen laten vervallen wat niet meer past
+      const oud = keuzesNu(), l = hulpActief() ? adviesLijst() : [], nu = l.find((x) => x.m === model);
       model.segmenten.forEach((s) => { if (s.key !== "o" && keuzes[s.key]) { const o = optieVan(s.key, keuzes[s.key]); if (!o || werkdrukBlok(s.key, o)) { delete keuzes[s.key]; if (s.key === "e1") { delete keuzes.e2; delete keuzes.e3; } } } });
-      eisenVooraf(); stapNr = 0; return volgende();
+      if (keuzes.o) keuzes.o.forEach((c) => { const o = optieVan("o", c); if (!o || werkdrukBlok("o", o)) keuzes.o.delete(c); });
+      eisenVooraf(); meldVerlies(oud);
+      if (nu && adviesTop && l[0].m.id !== adviesTop && !X.evenGoed(nu, l[0])) melding = C.t("ander_advies", { x: "Mid-West " + model.id, b: "Mid-West " + l[0].m.id }) + (melding ? " " + melding : "");
+      if (l.length) adviesTop = l[0].m.id;
+      stapNr = 0; volgende(); if (blijf && stapNr === stappen().length - 1) { paneel.scrollTop = plek[0]; window.scrollTo(0, plek[1]); } return;
     }
-    if (model) { melding = t("modelNiet", { m: "Mid-West " + model.id }); model = null; keuzes = {}; }
+    if (model) { bewaar(); melding = C.t("past_niet", { x: "Mid-West " + model.id }); model = null; keuzes = {}; }
     stapNr = 0; teken(); boven();
   }
   function hulpSamenvatting(doos) {
@@ -1275,7 +1308,7 @@
   const isGekozen = (id) => (w) => (id === "k-model" ? !!model && model.id === w : id === "k-o" ? !!keuzes.o && keuzes.o.has(w) : id === "k-bereik" ? (model.vast ? keuzes.bereikCode : keuzes.bereik) === w : keuzes[id.slice(2)] === w);
   const samen = window.EBORA_SAMEN ? window.EBORA_SAMEN({
     onderwerp: "midwest", naam: "Mid-West-configurator", S, taal: () => taal, zetTaal: (x) => { taal = x; }, klaar: () => !!data && !$("app").hidden,
-    staat: staatNu, zet: zetStaat, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
+    staat: staatNu, zet: (d) => { vorig = null; return zetStaat(d); }, begin: (d) => !d.m && !Object.keys((d.h || [])[2] || {}).length, stap: () => [stappen()[stapNr], hulp.open], teken: () => teken(), teksten: window.MIDWEST_VRAGEN,
     vragen: () => { const k = stappen()[stapNr]; return (k === "klaar" ? ["stuks", "wanneer", "mail"] : k === "model" && hulp.open ? [] : ["k-" + k]).map((id) => ({ id, knoppen: vraagKnoppen(id), gekozen: isGekozen(id) })); }, knoppen: vraagKnoppen, antwoord: vraagAntwoord, antwoordTekst: vraagTekstAntwoord,
     anders: (x) => openInvoer(x), verder: () => (stappen()[stapNr] !== "klaar" ? [] : { filter: ["v-filterdeel", "v-leiding", "v-druktemp"], flow: ["v-flow", "v-afsluiter", "v-leiding"], tank: ["v-niveau", "v-veilig", "v-leiding"] }[hulp.antw.app] || ["v-filterdeel", "v-druktemp", "v-leiding"]),
     notitie: () => (model ? ["Bestelcode: " + code() + (keuzes.bereik ? ", bereik " + keuzes.bereik : "")] : []),
@@ -1287,7 +1320,7 @@
     vasteTeksten();
     taalMenu();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
-    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; overgeslagen.clear(); teken(); };
+    $("opnieuw").onclick = () => { bijEinde = false; vorig = null; adviesTop = ""; gezien.clear(); if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; overgeslagen.clear(); teken(); };
     $("uitleg-knop").onclick = () => { if ($("uitleg-paneel").hidden) toonUitleg(); else sluitUitleg(); };
     $("uitleg-sluit").onclick = sluitUitleg;
     $("terug").onclick = () => { stapNr = Math.max(0, stapNr - 1); teken(); };
