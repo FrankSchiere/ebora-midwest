@@ -581,7 +581,7 @@
       p2.append(a);
       kaartS.append(p2);
     }
-    doos.append(kaartS, S.intern && !model.vast ? internKaart() : aanvraagKaart());
+    doos.append(kaartS, l4 && (!model.vast || data.webshop[code()]) ? l4.kaart() : aanvraagKaart());
   }
 
   // ── Voorraad (Frank 16-12): Midwest-meters van dit model die we op voorraad hebben, met de verschillen ──
@@ -639,40 +639,14 @@
   }
 
   // ── Interne versie (dashboard op de Ebora-pc): artikel direct in Logic4 aanmaken ───────────────
-  function internKaart() {
-    const k = el("div", "aanvraag-kaart");
-    k.append(el("h3", null, "Artikel aanmaken in Logic4"),
-      el("p", null, "Maakt een nieuw Mid-West-artikel aan met het eerst vrije 1…-artikelnummer: naam = bestelcode + meetbereik, " +
-        "prijs 2027 (inkoop volgens de Midwest-korting), leverancier Mid-West, foto, datablad (Vrijveld 4), SEO NL/EN/DE en kenmerken."));
-    const uit = el("div", "uitkomst-intern");
-    const knop = el("button", "knop-aanvraag", "Artikel aanmaken in Logic4");
-    knop.type = "button";
-    if (!keuzes.bereik) uit.textContent = "Tip: vul bij Meetbereik het bereik in, dat komt in de artikelnaam.";
-    knop.onclick = async () => {
-      knop.disabled = true; knop.textContent = "Bezig…"; uit.textContent = "";
-      try {
-        const r = await fetch("api/artikel-aanmaken", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: code(), bereik: keuzes.bereik || "", model: model.id, bevestig: knop.dataset.bevestig === "1" }) });
-        const d = await r.json();
-        if (d.bestaat && !d.ok) {
-          uit.textContent = "Deze bestelcode staat al " + d.bestaat.length + "x in Logic4 (vaak met een ander meetbereik):\n" +
-            d.bestaat.slice(0, 8).map((x) => "• " + x.code + " — " + x.naam).join("\n") + (d.bestaat.length > 8 ? "\n• …" : "") +
-            "\nGebruik zo mogelijk een bestaand artikel met hetzelfde bereik. Klik nogmaals om tóch een nieuw artikel aan te maken.";
-          knop.dataset.bevestig = "1"; knop.disabled = false; knop.textContent = "Toch nieuw aanmaken";
-          return;
-        }
-        if (!d.ok) throw new Error(d.fout || r.statusText);
-        uit.textContent = "Aangemaakt: artikel " + d.artikelcode + " (ProductId " + d.product_id + "). " +
-          (d.todos && d.todos.length ? "Nog handmatig: " + d.todos.join("; ") : "");
-        knop.textContent = "Aangemaakt ✓";
-      } catch (e) {
-        uit.textContent = "Niet gelukt: " + e.message;
-        knop.disabled = false; knop.textContent = "Artikel aanmaken in Logic4";
-      }
-    };
-    k.append(knop, uit);
-    return k;
-  }
+  const l4 = window.EBORA_LOGIC4 ? window.EBORA_LOGIC4({      // scherm en offerte: configurator_samen/intern.js (alleen lokaal)
+    S, lab, prijs: true, levertijd: "7", sleutel: () => code() + "|" + (keuzes.bereik || ""),
+    body: () => ({ code: code(), bereik: keuzes.bereik || "", model: model.id }),
+    offerte: () => ({ code: code() + (keuzes.bereik ? " " + keuzes.bereik : ""), samenvatting: samenvatting(), gesprek: samen ? samen.gesprek() : [] }),
+    bestaand: () => { const w = model.vast && data.webshop[code()]; return w ? { product_id: w.id, artikelcode: w.code } : null; },
+    uitleg: () => "Maakt een nieuw Mid-West-artikel aan met het eerste vrije artikelnummer: bestelcode en meetbereik, prijs 2027, leverancier Mid-West, foto, datablad, teksten NL/EN/DE en kenmerken." + (keuzes.bereik ? "" : " Tip: vul bij Meetbereik het bereik in, dat komt in de artikelnaam."),
+    pdfMap: "Dashboard\\Midwest\\Configuraties bij offertes",
+  }) : null;
 
   // ── aanvraag ───────────────────────────────────────────────────────────────────────────────────
   function veld(label, invoer, verplicht) {
@@ -1061,7 +1035,7 @@
     vasteTeksten();
     taalMenu();
     $("taal-knop").onclick = () => { const m = $("taal-menu"); m.hidden = !m.hidden; };
-    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; teken(); };
+    $("opnieuw").onclick = () => { if (samen) samen.wisAntwoorden(); if (l4) l4.opnieuw(); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw = {}; hulp.vraag = 0; teken(); };
     $("uitleg-knop").onclick = () => { if ($("uitleg-paneel").hidden) toonUitleg(); else sluitUitleg(); };
     $("uitleg-sluit").onclick = sluitUitleg;
     $("terug").onclick = () => { stapNr = Math.max(0, stapNr - 1); teken(); };
