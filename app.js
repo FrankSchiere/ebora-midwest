@@ -325,6 +325,7 @@
   // ── tekenen ────────────────────────────────────────────────────────────────────────────────────
   function teken() {
     if (window.EBORA_VOORRAAD) window.EBORA_VOORRAAD.weg();
+    if (window.EBORA_DOCUMENTEN) window.EBORA_DOCUMENTEN.type(model ? model.id : "");
     const st = stappen();
     if (stapNr >= st.length) stapNr = st.length - 1;
     tekenStappen(st);
