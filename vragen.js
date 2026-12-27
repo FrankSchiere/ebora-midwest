@@ -14,6 +14,18 @@ window.MIDWEST_VRAGEN = {
     nl: ["Is het erg als er een klein beetje product van de ene naar de andere kant gaat?", "Sommige meters houden beide kanten volledig gescheiden, andere niet."], tip: "Bij een filter is het meestal geen probleem, bij twee verschillende vloeistoffen wel.",
     en: ["Is it a problem if a small amount of product passes from one side to the other?", "Some gauges keep both sides completely separate, others do not."],
     de: ["Ist es ein Problem, wenn ein wenig Produkt von einer Seite zur anderen gelangt?", "Manche Messgeräte halten beide Seiten vollständig getrennt, andere nicht."] },
+  "h-open": {
+    nl: ["Is de lage kant open naar de buitenlucht?", "Een zuigermeter mag dan niet, want er lekt altijd iets langs de zuiger."],
+    en: ["Is the low side open to the atmosphere?", "A piston gauge is then not allowed, because a little always leaks past the piston."],
+    de: ["Ist die Niederdruckseite zur Umgebung offen?", "Ein Kolbenmanometer ist dann nicht zulässig, weil am Kolben immer etwas vorbeileckt."] },
+  "h-vuil": {
+    nl: ["Zitten er vaste deeltjes in het product, of is het nat gas?", "Een membraanmeter kan daar beter tegen dan een zuiger."],
+    en: ["Does the product contain solid particles, or is it wet gas?", "A diaphragm gauge copes better with that than a piston."],
+    de: ["Enthält das Produkt Feststoffe, oder ist es Nassgas?", "Ein Membranmanometer verträgt das besser als ein Kolben."] },
+  "h-terug": {
+    nl: ["Kan de druk ook omdraaien, bijvoorbeeld bij terugspoelen?", "Niet elke meter mag omgekeerde druk krijgen."],
+    en: ["Can the pressure also reverse, for example during backwashing?", "Not every gauge may be exposed to reverse pressure."],
+    de: ["Kann sich der Druck auch umkehren, zum Beispiel beim Rückspülen?", "Nicht jedes Gerät darf umgekehrten Druck bekommen."] },
   "h-medium": {
     nl: ["Welk product gaat erdoorheen?", "Het huis en de afdichtingen moeten daartegen kunnen."],
     en: ["Which product passes through it?", "The body and seals must be able to withstand it."],
