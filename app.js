@@ -1370,6 +1370,7 @@
     $("app").hidden = false;
     const km = new URLSearchParams(location.search).get("kenmerk");
     if (!(km && openKenmerk(km) === "")) teken();
+    if (window.EBORA_MEDIUM) window.EBORA_MEDIUM.koppel("midwest", (r) => { const m = r.bestendig; X.voeg(m); model = null; keuzes = {}; stapNr = 0; hulp.open = true; hulp.antw.med = m.id; hulp.antw.medium = m.groep; teken(); });
   }
   start();
 })();
